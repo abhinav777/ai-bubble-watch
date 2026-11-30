@@ -842,6 +842,35 @@
     ],
     "resolve_if": "Two consecutive Treasury CSV closes with the 2-year yield minus 3.875% below 75bp (flips F5 to yellow), or the spread instead widens further, confirming red.",
     "deadline": "2026-12-11",
+    "status": "did_not",
+    "resolved": "2026-11-30",
+    "outcome": "The 2-year yield rose further to 4.74% (Nov30, Treasury CSV) minus the 3.875% midpoint = +86.5bp, widening further above the 75bp line rather than producing a second sub-75bp close; F5 stays red, confirming red per the concern's own resolve_if clause.",
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv"
+  },
+  {
+    "id": "c60",
+    "opened": "2026-11-30",
+    "concern": "Jensen Huang's Dec1-3 closed-door congressional appearances (House committees Dec1, Nvidia GC Tim Teter Dec2, reportedly Senate Banking Dec3) produce new disclosures on Chinese chip access or board knowledge of his personal-conduct review that escalate the SEC's reported civil probe (concern c50) or spark a fresh Nvidia-specific selloff.",
+    "signals": [
+      "A1",
+      "A6"
+    ],
+    "resolve_if": "A wire report on the substance or outcome of the testimony, an SEC filing, or 15 days passing with no escalation.",
+    "deadline": "2026-12-15",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c61",
+    "opened": "2026-11-30",
+    "concern": "E2's Google News RSS fill-pace for 'AI bubble' (now ~2.46x the implied baseline pace, up from ~1.4x on Nov27) keeps accelerating past 3x -- the red line -- within two weeks, rather than receding back under 1.5x, with GDELT's API still unreachable as the primary measure.",
+    "signals": [
+      "E2"
+    ],
+    "resolve_if": "The RSS fill-pace ratio (or a restored GDELT reading) crossing 3x (red) or falling back under 1.5x (green) on a later run, or 14 days passing without either.",
+    "deadline": "2026-12-14",
     "status": "open",
     "resolved": null,
     "outcome": null,

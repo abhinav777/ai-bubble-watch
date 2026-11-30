@@ -12313,5 +12313,243 @@
     },
     "run_url": "https://github.com/abhinav777/ai-bubble-watch/commit/d5d28ce",
     "brief": "briefs/2026-11-27.md"
+  },
+  {
+    "date": "2026-11-30",
+    "as_of": "close",
+    "close_date": "2026-11-30",
+    "stage": 1,
+    "stage_label": "Price break (Stage 1), with credit stress in the leveraged layer",
+    "credit_stress": true,
+    "reds": 5,
+    "yellows": 13,
+    "greens": 7,
+    "amplifier": "HIGH",
+    "amplifier_note": "Unchanged at HIGH: 2 red (F3, F5) / 2 yellow (F1, F4) / 1 green (F2). F5 widened further to +86.5bp (2yr 4.74% minus 3.875% midpoint, Nov30 Treasury CSV), confirming red and resolving concern c59 as did_not. F3 stays red on the unchallenged Nov10/Nov12 two-tail pattern; no new 10y/30y auction since.",
+    "circularity": "HIGH",
+    "circularity_note": "Unchanged at HIGH (G1 green; 2 yellow: G2, G4; G3 stays not-yet-scorable -- sec.gov remains unreachable (connection failure) on this network for an eighteenth-plus straight run). No new frontier-lab round, deferral or vendor filing dated today; Ramp's November AI Index (Nov11, Oct data) shows adoption still rising (56.8% of businesses, +1.0pt MoM) with no deferral signal.",
+    "read": "Two mechanical flips moved the scoreboard today without a change in the underlying thesis: A6 drops from red to yellow as Nov20's qualifying rout day rolls out of the trailing 5-session window, leaving only Nov24's sub-threshold day behind it, while E2 flips from green to yellow as Google News RSS's 7-day \"AI bubble\" fill-pace accelerated to roughly 2.46x its implied baseline (from ~1.4x on Nov27), with GDELT's API still unreachable. The AI-complex rally that began Friday extended into today's close -- NVDA +1.37%, SOX +2.74%, MU +6.73%, GOOGL +7.35%, and Anthropic +15.9% to $106.45 (28% above its IPO price) -- with no dated catalyst found beyond a broad oversold bounce and attention on former Nvidia CEO Jensen Huang's closed-door congressional appearances starting tomorrow (Dec1), newly tracked as concern c60. Credit gave a genuinely two-sided signal: whalequant's HY-tech-minus-10y spread pulled back to 3.48% on Nov27 (first close back under the 3.5% yellow line after Nov26's confirmed flip), while the 2-year Treasury yield pushed the Fed-path spread (F5) further into red at +86.5bp, resolving concern c59 as did_not. Oracle's and CoreWeave's CDS levels remain confirmable only through blocked or T4-only sources (cnbc.com, bloomberg.com, ifre.com and semafor.com all refused the connection), so C1 stays red and unconfirmed with concern c38's Dec2 deadline two days away; Census BTOS still shows cycle 202623 (25.0%) as the latest reading, with 202624 not yet published. Stage holds at 1 (price break) with credit stress in the leveraged layer; reds/yellows/greens move to 5/13/7; macro amplifier stays HIGH; circularity stays HIGH.",
+    "changed": [
+      {
+        "signal": "A6",
+        "from": "R",
+        "to": "Y",
+        "why": "Mechanical: Nov20's qualifying rout day (NVDA -14.01%/SOX -10.73%) rolled out of the trailing 5-session window (now Nov23,24,25,27,30); only Nov24's -5.86%/-7.88% day remains, below the two-day or single -10%/-8% threshold needed for red."
+      },
+      {
+        "signal": "E2",
+        "from": "G",
+        "to": "Y",
+        "why": "Google News RSS's 7-day 'AI bubble' query filled its 100-item cap in ~71.3 hours (Nov27-Nov30) versus ~119.5 hours on Nov27, a pickup to ~2.46x the implied baseline pace, crossing from under 1.5x into the 1.5-3x yellow band. GDELT's API remains unreachable."
+      }
+    ],
+    "signals": {
+      "A1": {
+        "c": "R",
+        "v": "NVDA $152.55 (Nov30, +1.37% day), -36.24% from $239.24 (Oct6) high"
+      },
+      "A2": {
+        "c": "R",
+        "v": "SOX 9,438.71 (Nov30, +2.74% day), -35.50% from 14,634.72 (Jun22) high"
+      },
+      "A3": {
+        "c": "Y",
+        "v": "NDX 27,065.43 (Nov30, +1.27% day), -13.32% from 31,224.47 (Oct6) high"
+      },
+      "A4": {
+        "c": "R",
+        "v": "20-session (Oct30-Nov30) return lag vs RSP (-0.28%): NVDA -25.45%, MU -21.96%, ORCL -15.48%, AMD -15.26%, CRWV -12.59%, SOX -11.70%, TSM -10.04% -- all trail RSP by >9.7pts (most >14pts) while RSP is flat"
+      },
+      "A5": {
+        "c": "Y",
+        "v": "VIX 21.96 (Nov30, -7.77% day), inside the 20-30 band"
+      },
+      "A6": {
+        "c": "Y",
+        "v": "FLIP: Nov20's qualifying rout day rolled out of the trailing 5-session window (Nov23,24,25,27,30); only Nov24's -5.86%/-7.88% day remains, below the red threshold"
+      },
+      "B1": {
+        "c": "G",
+        "v": "Carried: no new hyperscaler capex guidance found; next guidance not due until Q4 earnings in late Jan/early Feb 2027"
+      },
+      "B2": {
+        "c": "Y",
+        "v": "Carried: Project Jupiter's Dec7 hearing stays postponed with no new date set (abqjournal.com via search snippet, site blocked -- unconfirmed, concern c53); Texas's ERCOT/PUCT permit-issuance pause stays in force"
+      },
+      "B3": {
+        "c": "G",
+        "v": "Carried: Nvidia's Q3 FY27 beat-and-raise (Nov17) stands; no new earnings since"
+      },
+      "B4": {
+        "c": "G",
+        "v": "Carried: DRAM/HBM contract prices stay firm-to-rising per TrendForce; TSMC's November revenue not due until ~Dec10"
+      },
+      "B5": {
+        "c": "R",
+        "v": "Carried: Texas's Abbott-ordered TCEQ permit-issuance pause remains in force; Georgia and Ohio governors-elect' pause pledges still await January inauguration; Ohio's Nov3 ballot measures (14 of 18 municipalities approved bans/restrictions) stand"
+      },
+      "C1": {
+        "c": "R",
+        "v": "Carried, UNCONFIRMED for an eighteenth-plus straight run: aggregator pieces (fourweekmba, techspot, investing.com) describe Oracle 5y CDS near 288-298bp citing Reuters/CNBC/Deutsche Bank, but cnbc.com, bloomberg.com, ifre.com and semafor.com all refused the connection (403) on this network (concern c38, deadline Dec2)"
+      },
+      "C2": {
+        "c": "Y",
+        "v": "whalequant.io's HY-tech-minus-10y spread printed 3.48% on Nov27 (Tech HY 8.42% minus 10y 4.94%), the first close back below the 3.5% yellow line after Nov26's confirmed 3.60% flip -- hysteresis keeps C2 yellow pending a second confirming sub-3.5% close"
+      },
+      "C3": {
+        "c": "Y",
+        "v": "368bp (FRED fredgraph.csv fallback, Nov27 -- FRED's API secret injection failed again today); within the 350-500bp yellow band"
+      },
+      "C4": {
+        "c": "Y",
+        "v": "Carried: no new dated post-pricing secondary print found today"
+      },
+      "C5": {
+        "c": "Y",
+        "v": "CoreWeave equity $47.96 (Nov30, +8.63%); T4-sourced reports still describe its 2031/2032 bonds trading near 79-80 cents (one dated Nov2 print, ~15.8% yield) and CDS near 1,155bp in early November -- no going-concern language and no new directly-opened T1-T3 print found"
+      },
+      "D1": {
+        "c": "Y",
+        "v": "Carried: OpenAI's Nov10 investor call (Q3 revenue ~$10bn, adjusted operating margin -109%) stands; no new update found today"
+      },
+      "D2": {
+        "c": "G",
+        "v": "Anthropic's ANT closed $106.45 (Nov30, +15.9% day), +28.3% above its $83 IPO issue price, extending Friday's reversal"
+      },
+      "D3": {
+        "c": "G",
+        "v": "Carried: GPU-rental data stays mixed-to-rising (H100 medians ~$3.92-4.74/hr across sources, B200 ~$8.01-9.76/hr); no collapse found"
+      },
+      "D4": {
+        "c": "G",
+        "v": "Carried: Census BTOS National.xlsx still shows cycle 202623 (25.0%) as the latest (confirmed again via direct download today, Q7/A1, vs 24.2% in 202622 and 24.6% in 202621); cycle 202624 not yet published (due ~Dec3, concern c48)"
+      },
+      "D5": {
+        "c": "Y",
+        "v": "Carried: isolated/cluster-level cuts continue (Character.ai's Chapter 11 sale process expected to close late Nov/early Dec; Ollie's Nov6 shutdown) but still not a wave across frontier-scale players"
+      },
+      "E1": {
+        "c": "Y",
+        "v": "Carried: BofA's November FMS (published Nov17, 34% tail risk, cash 3.6%) stands; December survey not due until ~mid-Dec (concern c49)"
+      },
+      "E2": {
+        "c": "Y",
+        "v": "FLIP: GDELT's 7-day endpoint failed again (connection reset, mandated retry also failed); Google News RSS's 7-day 'AI bubble' query filled its 100-item cap in ~71.3 hours (Nov27 14:46-Nov30 14:02) vs ~119.5 hours on Nov27 -- a pickup to ~2.46x the implied baseline pace, crossing into the 1.5-3x yellow band (concern c61)"
+      },
+      "E3": {
+        "c": "G",
+        "v": "Trackers disagreed: aibubble.watch held flat at 84 'Extreme' and aibubblemonitor.com ticked up to 43.1 'Neutral' (from 41.8), while Polymarket's 'burst by Jun30 2027?' market eased to 40% (from 42%) and its nearer-dated 'burst in 2026?' market held flat at 18.1% (from 18.05%); boomorbubble.ai's gauge API stays retired (carried 0/5 red, Nov3)"
+      },
+      "E4": {
+        "c": "Y",
+        "v": "Carried: Oracle's Nov2 stock sale at $116 (~11% below its pre-deal reference) stays the operative discount; no new offering found today"
+      },
+      "F1": {
+        "c": "Y",
+        "v": "Treasury CSV 10yr 4.93% (Nov30); stays inside the 4.5-5.25% yellow band"
+      },
+      "F2": {
+        "c": "G",
+        "v": "MOVE 94.37 (Nov30, Yahoo ^MOVE), a fourth-plus consecutive close below 100"
+      },
+      "F3": {
+        "c": "R",
+        "v": "Carried: no new 10y/30y Treasury auction since Nov12's tailed 30-year; term premium (THREEFYTP10) last posted 0.8888% on Nov20, still lagging (concern c45)"
+      },
+      "F4": {
+        "c": "Y",
+        "v": "Breakeven 2.15% (Nov30, FRED T10YIE / Treasury real-yield CSV agree) stays under 2.4%; Brent $88.03 (Nov30, -7.76% day) stays inside the $80-100 yellow band; September's 3.7% YoY CPI stays the latest usable annual figure given the shutdown data gap"
+      },
+      "F5": {
+        "c": "R",
+        "v": "RESOLVED red: 2-year yield rose to 4.74% (Nov30, Treasury CSV) minus the 3.875% FOMC midpoint = +86.5bp, widening further above the 75bp red line rather than confirming Nov25's sub-75bp close; resolves concern c59 as did_not"
+      },
+      "G1": {
+        "c": "G",
+        "v": "Carried: Anthropic's round terms (IPO priced $83, majority outside capital) unchanged; OpenAI's $11bn first tranche (closed Nov6 at $1.25T, target $15-20bn) stays open"
+      },
+      "G2": {
+        "c": "Y",
+        "v": "Carried: Microsoft's reported winding-down of its 2023 Oracle AI-capacity rental deal and reassessment of >$80bn in neocloud commitments (Nov6-7) stands; Oracle disputes a demand slowdown; no company-confirmed cancellation"
+      },
+      "G3": {
+        "c": "N",
+        "v": "Not yet scorable; sec.gov remains unreachable (connection failure) on this network, so Nvidia's and Oracle's latest 10-Qs still cannot be confirmed"
+      },
+      "G4": {
+        "c": "Y",
+        "v": "Carried: Anthropic's Q3 2026 results (adjusted operating margin ~15%, still positive) and OpenAI's Nov10 investor call (adjusted operating margin -109%) both stand; Ramp's November AI Index (Nov11) shows adoption still rising, no deferral signal; no new filing found today"
+      }
+    },
+    "market": {
+      "spx": 7344.73,
+      "ndx": 27065.43,
+      "sox": 9438.71,
+      "sox_dd": -35.5,
+      "nvda": 152.55,
+      "nvda_dd": -36.24,
+      "ndx_dd": -13.32,
+      "tnx": 4.93,
+      "vix": 21.96,
+      "hy_oas": 368,
+      "move": 94.37,
+      "term_premium": 0.8888,
+      "breakeven": 2.15,
+      "brent": 88.03,
+      "orcl": 110.44,
+      "crwv": 47.96
+    },
+    "trackers": {
+      "aibubble_watch": {
+        "v": 84,
+        "label": "Extreme",
+        "date": "2026-11-30",
+        "carried": false
+      },
+      "aibubblemonitor": {
+        "v": 43.1,
+        "label": "Neutral",
+        "date": "2026-11-30",
+        "carried": false
+      },
+      "boomorbubble": {
+        "v": 0,
+        "label": "Boom",
+        "date": "2026-11-03",
+        "carried": true
+      },
+      "polymarket_burst": {
+        "v": 18.1,
+        "v2027": 40,
+        "date": "2026-11-30",
+        "carried": false
+      }
+    },
+    "top": [
+      {
+        "kind": "HARD",
+        "t": "A6 mechanically flips red to yellow as Nov20's qualifying rout day rolls out of the trailing 5-session window, while the AI-complex rally extends: NVDA +1.37%, SOX +2.74%, MU +6.73%, GOOGL +7.35%, and Anthropic +15.9% to $106.45 (28% above its IPO price), with no dated catalyst found.",
+        "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-p-500-131105513.html"
+      },
+      {
+        "kind": "HARD",
+        "t": "E2 flips green to yellow: Google News RSS's 7-day 'AI bubble' query filled its 100-item cap in ~71.3 hours (vs ~119.5 hours on Nov27), a pickup to ~2.46x the implied baseline narrative-volume pace; GDELT's API stayed unreachable.",
+        "url": "https://news.google.com/rss/search?q=%22AI+bubble%22+when:7d&hl=en-US&gl=US&ceid=US:en"
+      },
+      {
+        "kind": "HARD",
+        "t": "whalequant.io's HY-tech-minus-10y spread (C2) pulled back to 3.48% on Nov27, the first close back under the 3.5% yellow line after Nov26's confirmed flip; the hysteresis rule keeps C2 yellow pending a second confirming close.",
+        "url": "https://whalequant.io/en/tech-bubble-spread"
+      }
+    ],
+    "sources": {
+      "T1": 5,
+      "T2": 2,
+      "T3": 3,
+      "T4": 8,
+      "T5": 2
+    },
+    "run_url": null,
+    "brief": "briefs/2026-11-30.md"
   }
 ]

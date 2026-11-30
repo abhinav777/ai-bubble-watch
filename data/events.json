@@ -2055,5 +2055,47 @@
     "t": "Asian equities extended Friday's unexplained US chip rally into Monday's session: the Kospi closed up 6.22% to 5,221.17 (from 4,915.68) and SK Hynix surged 11.44% to 1,237,000 won, both crossing this watch's Asian-index (3%) and SK-Hynix-specific (7%) alert thresholds, while Taiwan's Taiex rose 4.61% and TSMC 4.59%, and Japan's Nikkei rose 2.32% and SoftBank 3.50% (both short of threshold). No dated T1-T3 catalyst was found despite searches on memory/HBM pricing, Fed policy and hyperscaler/AI-infrastructure earnings; Korea JoongAng Daily (undated snippet) attributed the move to Seoul tracking Friday's US semiconductor surge, which also triggered Kospi/Kosdaq buy-side sidecars.",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=5d&interval=1d",
     "tag": null
+  },
+  {
+    "date": "2026-11-30",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "A6"
+    ],
+    "t": "US equities extended Friday's AI-complex rally: NVDA +1.37% to $152.55, SOX +2.74% to 9,438.71, MU +6.73%, AVGO +3.83%, GOOGL +7.35%, and Anthropic (ANT) +15.9% to $106.45 (+28.3% above its $83 IPO price); Nasdaq Composite +1.5%, S&P 500 +0.7%. Mechanically, Nov20's qualifying -14.01%/-10.73% rout day has now rolled out of the trailing 5-session window, leaving only Nov24's -5.86%/-7.88% day inside it -- flipping A6 from red to yellow.",
+    "url": "https://finance.yahoo.com/markets/stocks/articles/stock-market-today-p-500-131105513.html",
+    "tag": null
+  },
+  {
+    "date": "2026-11-30",
+    "type": "hard",
+    "tier": "T3",
+    "signals": [
+      "E2"
+    ],
+    "t": "GDELT's API failed again (connection reset on both the 7-day call and the mandated retry), so Google News RSS is the operative read for E2: the 7-day \"AI bubble\" query filled its 100-item cap in about 71.3 hours (Nov27 14:46 - Nov30 14:02), versus about 119.5 hours on Nov27 -- a pickup to roughly 2.46x the implied baseline pace (175 hours per 100 items, derived from the Sep15 baseline of 96 items in 7 days), crossing E2 from green into the 1.5-3x yellow band.",
+    "url": "https://news.google.com/rss/search?q=%22AI+bubble%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+    "tag": null
+  },
+  {
+    "date": "2026-11-30",
+    "type": "hard",
+    "tier": "T3",
+    "signals": [
+      "C2"
+    ],
+    "t": "whalequant.io's HY-tech-minus-10y spread printed 3.48% on Nov27 (Tech HY 8.42% minus 10-year Treasury 4.94%), the first dated close back below the 3.5% yellow line after Nov26's confirmed 3.60% flip to yellow. Under the hysteresis rule C2 stays yellow pending a second consecutive confirming close below 3.5%.",
+    "url": "https://whalequant.io/en/tech-bubble-spread",
+    "tag": null
+  },
+  {
+    "date": "2026-11-30",
+    "type": "opinion",
+    "tier": "T2",
+    "signals": [],
+    "t": "Former Nvidia CEO Jensen Huang is scheduled to give closed-door, transcribed interviews to several US House committees on Dec1 over Chinese chip-access and national-security concerns tied to his personal-conduct review (Nvidia General Counsel Tim Teter follows Dec2); a Senate Banking appearance was separately reported for Dec3. No outcome yet -- see concern c60.",
+    "url": "https://axios.com/2026/11/17/nvidia-jensen-huang-congress-testify-dates",
+    "tag": "[engagement incentive: scandal headline]"
   }
 ]
