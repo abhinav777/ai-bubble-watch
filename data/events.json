@@ -2042,5 +2042,18 @@
     "t": "Mechanical/event-based notes: C2 flips green to yellow on whalequant's confirmed second close above 3.5% (resolves concern c57). F5's attempted hysteresis flip to yellow failed to confirm as the 2-year yield rose back to 81.5bp above the FOMC midpoint on Nov27 (resolves concern c56, did_not).",
     "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
     "tag": null
+  },
+  {
+    "date": "2026-11-30",
+    "type": "overnight",
+    "tier": "T1",
+    "signals": [
+      "A1",
+      "A2",
+      "A4"
+    ],
+    "t": "Asian equities extended Friday's unexplained US chip rally into Monday's session: the Kospi closed up 6.22% to 5,221.17 (from 4,915.68) and SK Hynix surged 11.44% to 1,237,000 won, both crossing this watch's Asian-index (3%) and SK-Hynix-specific (7%) alert thresholds, while Taiwan's Taiex rose 4.61% and TSMC 4.59%, and Japan's Nikkei rose 2.32% and SoftBank 3.50% (both short of threshold). No dated T1-T3 catalyst was found despite searches on memory/HBM pricing, Fed policy and hyperscaler/AI-infrastructure earnings; Korea JoongAng Daily (undated snippet) attributed the move to Seoul tracking Friday's US semiconductor surge, which also triggered Kospi/Kosdaq buy-side sidecars.",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EKS11?range=5d&interval=1d",
+    "tag": null
   }
 ]
