@@ -2097,5 +2097,53 @@
     "t": "Former Nvidia CEO Jensen Huang is scheduled to give closed-door, transcribed interviews to several US House committees on Dec1 over Chinese chip-access and national-security concerns tied to his personal-conduct review (Nvidia General Counsel Tim Teter follows Dec2); a Senate Banking appearance was separately reported for Dec3. No outcome yet -- see concern c60.",
     "url": "https://axios.com/2026/11/17/nvidia-jensen-huang-congress-testify-dates",
     "tag": "[engagement incentive: scandal headline]"
+  },
+  {
+    "date": "2026-12-01",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "A1",
+      "A2",
+      "A6",
+      "A5"
+    ],
+    "t": "Third straight day of a broad AI-complex rally: NVDA +2.70% to $156.67, SOX +4.71% to 9,883.19, MU +5.96%, AMD +8.40%, AVGO +5.42%, Anthropic (ANT) +4.05% to $110.76 (+33.4% above its $83 IPO price); VIX fell 12.3% to 19.26, its first close under 20 since mid-November -- under the hysteresis rule A5 stays yellow pending a second sub-20 close. No dated catalyst found beyond a continued oversold bounce.",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10d&interval=1d",
+    "tag": null
+  },
+  {
+    "date": "2026-12-01",
+    "type": "hard",
+    "tier": "T3",
+    "signals": [
+      "C2"
+    ],
+    "t": "whalequant.io's HY-tech-minus-10y spread printed 3.45% on Nov30 (Tech HY 8.38% minus 10-year Treasury 4.93%), a second consecutive close below the 3.5% yellow line after Nov27's 3.48% -- confirming the hysteresis flip to green and resolving concern c58 as did_not.",
+    "url": "https://whalequant.io/en/tech-bubble-spread",
+    "tag": null
+  },
+  {
+    "date": "2026-12-01",
+    "type": "hard",
+    "tier": "T3",
+    "signals": [
+      "E2"
+    ],
+    "t": "Google News RSS's 7-day 'AI bubble' query returned 78 items (Nov25 06:07-Dec1 21:33 span), below the Sep15 baseline of 96 items/7days (~0.81x) and down sharply from Nov30's ~2.46x pace reading -- flipping E2 from yellow to green and resolving concern c61 as did_not. GDELT's API stayed rate-limited (HTTP 429) on both the scheduled call and the mandated retry.",
+    "url": "https://news.google.com/rss/search?q=%22AI+bubble%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+    "tag": null
+  },
+  {
+    "date": "2026-12-01",
+    "type": "framework",
+    "tier": "T1",
+    "signals": [
+      "F1",
+      "F5"
+    ],
+    "t": "home.treasury.gov's daily-treasury-rates.csv endpoint began returning HTTP 404 on all tested path variants (including for 2025, ruling out a date-specific issue), an apparent site restructuring. F1 and F5 now source the 10-year and 2-year yields from Yahoo's ^TNX and FRED's fredgraph.csv fallback respectively.",
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+    "tag": null
   }
 ]

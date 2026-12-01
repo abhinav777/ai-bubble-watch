@@ -828,10 +828,10 @@
     ],
     "resolve_if": "A dated whalequant.io reading shows the spread above 5.0% (red) or back under 3.5% for two consecutive dated readings (green).",
     "deadline": "2026-12-27",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "did_not",
+    "resolved": "2026-12-01",
+    "outcome": "whalequant's spread fell to 3.45% on Nov30, a second consecutive close under 3.5% (after Nov27's 3.48%), confirming the hysteresis flip to green (C2) rather than rising toward the 5.0% red line.",
+    "url": "https://whalequant.io/en/tech-bubble-spread"
   },
   {
     "id": "c59",
@@ -871,6 +871,22 @@
     ],
     "resolve_if": "The RSS fill-pace ratio (or a restored GDELT reading) crossing 3x (red) or falling back under 1.5x (green) on a later run, or 14 days passing without either.",
     "deadline": "2026-12-14",
+    "status": "did_not",
+    "resolved": "2026-12-01",
+    "outcome": "Google News RSS's 7-day 'AI bubble' count fell to 78 items (below the 96-item Sep15 baseline, ~0.81x) on Dec1, falling back under the 1.5x line rather than accelerating past 3x; GDELT's API stayed unreachable.",
+    "url": "https://news.google.com/rss/search?q=%22AI+bubble%22+when:7d&hl=en-US&gl=US&ceid=US:en"
+  },
+  {
+    "id": "c62",
+    "opened": "2026-12-01",
+    "concern": "Today's broad AI-complex rally and the C2/E2 green flips (VIX falling to 19.26, first close under 20; whalequant's spread at 3.45%; RSS 'AI bubble' count at 78/7d) reverse within two weeks -- whalequant back above 3.5% for two consecutive closes, or RSS/GDELT narrative volume back above 1.5x baseline -- rather than the de-escalation holding.",
+    "signals": [
+      "C2",
+      "E2",
+      "A5"
+    ],
+    "resolve_if": "A dated whalequant.io reading above 3.5% for two consecutive closes, a GDELT/RSS reading above 1.5x baseline, or 14 days passing with both readings still below those lines.",
+    "deadline": "2026-12-15",
     "status": "open",
     "resolved": null,
     "outcome": null,
