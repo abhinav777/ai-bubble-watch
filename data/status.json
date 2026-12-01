@@ -6,9 +6,9 @@
     "as_of": "close"
   },
   "overnight": {
-    "last_run_utc": "2026-11-30T13:12:00Z",
-    "date": "2026-11-30",
-    "result": "alert",
-    "note": "Kospi +6.22% and SK Hynix +11.44% cross alert thresholds (Taiex +4.61%); no T1-T3 catalyst found; futures ES +0.5%/NQ +1.0%, Nikkei +2.3%."
+    "last_run_utc": "2026-12-01T13:09:48Z",
+    "date": "2026-12-01",
+    "result": "quiet",
+    "note": "Nothing crossed a threshold. ES=F +0.6%/NQ=F +0.8% vs Mon close; Asia firm (SoftBank +4.7%, Kospi +1.2%, Nikkei +0.5%); NVDA premkt not found."
   }
 }
