@@ -2145,5 +2145,60 @@
     "t": "home.treasury.gov's daily-treasury-rates.csv endpoint began returning HTTP 404 on all tested path variants (including for 2025, ruling out a date-specific issue), an apparent site restructuring. F1 and F5 now source the 10-year and 2-year yields from Yahoo's ^TNX and FRED's fredgraph.csv fallback respectively.",
     "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
     "tag": null
+  },
+  {
+    "date": "2026-12-02",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "A5"
+    ],
+    "t": "VIX closed 18.38 (Dec2, -4.57% day), a second consecutive close under the 20 line after Dec1's 19.26 -- confirming A5's hysteresis flip from yellow to green.",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?range=10d&interval=1d",
+    "tag": null
+  },
+  {
+    "date": "2026-12-02",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "A6"
+    ],
+    "t": "Nov24's qualifying -5.86%/-7.88% single-day rout finally rolled out of the trailing 5-session window (now Nov25, Nov27, Nov30, Dec1, Dec2), with no new qualifying rout day today (NVDA -3.16%, SOX -2.59%) -- flipping A6 from yellow to green.",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX?range=10d&interval=1d",
+    "tag": null
+  },
+  {
+    "date": "2026-12-02",
+    "type": "framework",
+    "tier": "T1",
+    "signals": [
+      "E3"
+    ],
+    "t": "boomorbubble.ai's /api/gauges endpoint now returns a permanent-retirement message (\"This dashboard has been retired. Updates have moved to the AI Investment Brief\", investmentbrief.ai) rather than a transient failure. E3 continues to carry its last known reading (0/5 red, \"Boom\", 2026-11-03) per the carry rule, since the framework specifies this exact endpoint.",
+    "url": "https://boomorbubble.ai/api/gauges",
+    "tag": null
+  },
+  {
+    "date": "2026-12-02",
+    "type": "hard",
+    "tier": "T3",
+    "signals": [
+      "C2"
+    ],
+    "t": "whalequant.io's HY-tech-minus-10y spread printed 3.36% on Dec1 (Tech HY 8.42% minus 10-year Treasury 5.06%), a third consecutive close below the 3.5% yellow line after Nov30's 3.45% and Nov27's 3.48%, extending C2's confirmed green flip.",
+    "url": "https://whalequant.io/en/tech-bubble-spread",
+    "tag": null
+  },
+  {
+    "date": "2026-12-02",
+    "type": "hard",
+    "tier": "T3",
+    "signals": [
+      "E2"
+    ],
+    "t": "Google News RSS's 7-day 'AI bubble' query returned 75 items (Nov30 23:31-Dec2 14:24 span), below the Sep15 baseline of 96 items/7days (~0.78x) and down slightly from Dec1's 78 items -- E2 stays green. GDELT's API returned HTTP 429 on both the scheduled 7d/12m calls and the mandated retry.",
+    "url": "https://news.google.com/rss/search?q=%22AI+bubble%22+when:7d&hl=en-US&gl=US&ceid=US:en",
+    "tag": null
   }
 ]

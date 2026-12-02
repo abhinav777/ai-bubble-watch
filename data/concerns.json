@@ -541,10 +541,10 @@
     ],
     "resolve_if": "A directly-opened T1-T3 source stating the level and date, or 15 trading days passing with none found",
     "deadline": "2026-12-02",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "expired",
+    "resolved": "2026-12-02",
+    "outcome": "No T1-T3 source confirming Oracle's or CoreWeave's 5-year CDS level was opened in the 15 trading days to the Dec2 deadline; cnbc.com, bloomberg.com, ifre.com and semafor.com remained connect_rejected (403) throughout. C1 stays red and unconfirmed; only T4 aggregators (techspot, tipranks, kucoin) describe levels near 200-300bp.",
+    "url": "briefs/2026-12-02.md"
   },
   {
     "id": "c39",

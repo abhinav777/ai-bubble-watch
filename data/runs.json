@@ -12789,5 +12789,243 @@
     },
     "run_url": "https://github.com/abhinav777/ai-bubble-watch/commit/4cdc5d0",
     "brief": "briefs/2026-12-01.md"
+  },
+  {
+    "date": "2026-12-02",
+    "as_of": "close",
+    "close_date": "2026-12-02",
+    "stage": 1,
+    "stage_label": "Price break (Stage 1), with credit stress in the leveraged layer",
+    "credit_stress": true,
+    "reds": 5,
+    "yellows": 9,
+    "greens": 11,
+    "amplifier": "HIGH",
+    "amplifier_note": "Unchanged at HIGH: 2 red (F3, F5) / 2 yellow (F1, F4) / 1 green (F2). Treasury's daily-treasury-rates.csv endpoint still 404s (reconfirmed today); F1/F5 sourced via Yahoo ^TNX and FRED's fredgraph.csv fallback (DGS2 now current to Dec1, 4.84%). No new 10y/30y auction found since Nov12's tailed 30-year (F3 stays red); term premium still last posted Nov27 (0.8733%, stale).",
+    "circularity": "HIGH",
+    "circularity_note": "Unchanged at HIGH (G1 green; 2 yellow: G2, G4; G3 stays not-yet-scorable -- sec.gov remains unreachable, connect_rejected 403, for a 20th-plus straight run). No new frontier-lab round, deferral, or vendor-filing fingerprint found today; Microsoft/Oracle capacity wind-down and Nvidia-OpenAI bet-shrink reports stand unchanged.",
+    "read": "Today's session reversed the three-day AI-complex rally -- NVDA -3.16% to $151.72 (-37.66% from its Oct6 high), SOX -2.59% to 9,626.80, no dated catalyst found beyond profit-taking -- but two signals quietly confirmed Monday's de-escalation rather than reversing it: VIX closed at 18.38, a second consecutive sub-20 print that confirms A5's hysteresis flip to green, and Nov24's -5.86%/-7.88% rout day finally rolled out of the trailing five-session window with no new qualifying day today, flipping A6 to green too. C2 (whalequant's HY-tech-minus-10y spread) extended its confirmed green flip to 3.36% (Dec1) and E2's Google News RSS count fell further to 75 items/7days, both consistent with concern c62's de-escalation holding rather than reversing. Oracle's CDS level remained confirmable only through blocked T1-T3 sources for a 20th-plus straight run, and concern c38's 15-trading-day deadline arrived today with still no confirming print, so it resolves as expired with C1 staying red/unconfirmed. Price-pillar reds (A1 NVDA, A2 SOX, A4 rotation) and B5 are unchanged and still deep in their bands; stage holds at 1 with credit stress in the leveraged layer, reds/yellows/greens move to 5/9/11, macro amplifier stays HIGH, circularity stays HIGH.",
+    "changed": [
+      {
+        "signal": "A5",
+        "from": "Y",
+        "to": "G",
+        "why": "VIX closed 18.38 (Dec2, -4.57% day), a second consecutive close under the 20 line after Dec1's 19.26 -- hysteresis confirms the flip to green."
+      },
+      {
+        "signal": "A6",
+        "from": "Y",
+        "to": "G",
+        "why": "Nov24's qualifying -5.86%/-7.88% rout day rolled out of the trailing 5-session window (now Nov25,27,30,Dec1,Dec2); no new qualifying day today (NVDA -3.16%, SOX -2.59%, both under the -5%/-8% thresholds)."
+      }
+    ],
+    "signals": {
+      "A1": {
+        "c": "R",
+        "v": "NVDA $151.72 (Dec2, -3.16% day), -37.66% from $243.37 (Oct6) high"
+      },
+      "A2": {
+        "c": "R",
+        "v": "SOX 9,626.80 (Dec2, -2.59% day), -34.31% from 14,655.29 (Jun22) high"
+      },
+      "A3": {
+        "c": "Y",
+        "v": "NDX 27,367.55 (Dec2, -0.57% day), -12.73% from 31,361.37 (Oct6) high"
+      },
+      "A4": {
+        "c": "R",
+        "v": "20-session (Nov3-Dec2) return lag vs RSP (+0.16%): NVDA -26.60%, MU -15.86% -- both trail RSP by >15.5pts while RSP is flat"
+      },
+      "A5": {
+        "c": "G",
+        "v": "FLIP, confirmed: VIX 18.38 (Dec2, -4.57% day), a second consecutive close under 20 after Dec1's 19.26"
+      },
+      "A6": {
+        "c": "G",
+        "v": "FLIP: Nov24's rout day rolled out of the trailing 5-session window (Nov25,27,30,Dec1,Dec2); no qualifying rout day remains"
+      },
+      "B1": {
+        "c": "G",
+        "v": "Carried: no new hyperscaler capex guidance found; next guidance due late Jan/early Feb 2027"
+      },
+      "B2": {
+        "c": "Y",
+        "v": "Carried: Project Jupiter's Dec7 hearing was postponed again at NMED's and the developer's joint request (reconfirmed today); no new date set. Texas's ERCOT/PUCT permit-issuance pause stays in force"
+      },
+      "B3": {
+        "c": "G",
+        "v": "Carried: Nvidia's Q3 FY27 beat-and-raise (Nov17) stands; no new earnings since"
+      },
+      "B4": {
+        "c": "G",
+        "v": "Carried: DRAM/HBM contract prices stay firm-to-rising per TrendForce; TSMC's November revenue not due until ~Dec10"
+      },
+      "B5": {
+        "c": "R",
+        "v": "Carried: Texas's Abbott-ordered TCEQ/ERCOT/PUCT permit-issuance pause remains in force; Georgia and Ohio governors-elect' pause pledges still await January inauguration; Pennsylvania's SB1359/HB2533 three-year moratorium bill stays introduced, not enacted"
+      },
+      "C1": {
+        "c": "R",
+        "v": "Carried, UNCONFIRMED for a 20th-plus straight run: aggregator pieces (techspot, tipranks, kucoin) describe Oracle 5y CDS near 200-300bp citing Reuters/CNBC/ICE, but cnbc.com, bloomberg.com, ifre.com and semafor.com all refused the connection (403) again today; concern c38's Dec2 deadline passed with no confirming T1-T3 print found, resolved as expired"
+      },
+      "C2": {
+        "c": "G",
+        "v": "Confirmed, extended: whalequant.io's HY-tech-minus-10y spread printed 3.36% on Dec1 (Tech HY 8.42% minus 10y 5.06%), a third consecutive close below 3.5% after Nov30's 3.45% and Nov27's 3.48%"
+      },
+      "C3": {
+        "c": "Y",
+        "v": "351bp (FRED fredgraph.csv fallback, Dec1 -- FRED's API secret injection failed again today); within the 350-500bp yellow band, just above the 350bp green line"
+      },
+      "C4": {
+        "c": "Y",
+        "v": "Carried: no new dated post-pricing secondary print found today"
+      },
+      "C5": {
+        "c": "Y",
+        "v": "CoreWeave equity $52.11 (Dec2, +2.12%); T4-sourced reports still describe its bonds trading near distressed levels (below 80c) and CDS near 1,000bp in October -- no going-concern language and no new directly-opened T1-T3 print found"
+      },
+      "D1": {
+        "c": "Y",
+        "v": "Carried: OpenAI's Nov10 investor call (Q3 revenue ~$10bn, adjusted operating margin -109%) stands; no new update found today"
+      },
+      "D2": {
+        "c": "G",
+        "v": "Anthropic's ANT closed $111.78 (Dec2, +0.92% day), +34.7% above its $83 IPO issue price, -2.9% off its Nov19 high"
+      },
+      "D3": {
+        "c": "G",
+        "v": "Carried: GPU-rental data stays mixed-to-rising (Uvik's index: H100 median ~$4.20/hr, B200 ~$8.19/hr as of early Oct); no collapse found"
+      },
+      "D4": {
+        "c": "G",
+        "v": "Carried: Census BTOS National.xlsx still shows cycle 202623 (25.0%) as the latest (confirmed again via direct download today, Q7/A1, vs 24.2% in 202622 and 24.6% in 202621); cycle 202624 not yet published (due ~Dec3, concern c48)"
+      },
+      "D5": {
+        "c": "Y",
+        "v": "Carried: isolated/cluster-level cuts continue (Ollie's Oct30 full shutdown, Character.ai's Chapter 11 sale process) but still not a wave across frontier-scale players"
+      },
+      "E1": {
+        "c": "Y",
+        "v": "Carried: BofA's November FMS (published Nov17, 34% tail risk, cash 3.6%) stands; December survey not due until ~mid-Dec (concern c49)"
+      },
+      "E2": {
+        "c": "G",
+        "v": "Confirmed, extended: Google News RSS's 7-day 'AI bubble' query returned 75 items (Nov30 23:31-Dec2 14:24 span), below the Sep15 baseline of 96 items/7days (~0.78x); GDELT's API failed again (HTTP 429 on both the scheduled 7d/12m calls and the mandated retry after 10s)"
+      },
+      "E3": {
+        "c": "G",
+        "v": "Trackers disagreed: aibubble.watch eased to 83.5 'Extreme' (from 85.9) while aibubblemonitor.com rose to 46.7 'Neutral' (from 44.2), and Polymarket's 'burst in 2026?' market firmed to 12.25% (from 10.45%) and its 'burst by Jun30 2027?' market to 32.5% (from 28.5%); boomorbubble.ai's gauge API now returns a permanent-retirement message (moved to investmentbrief.ai) -- carried 0/5 red, Nov3"
+      },
+      "E4": {
+        "c": "Y",
+        "v": "Carried: Oracle's Nov2 stock sale at $116 (~11% below its pre-deal reference) stays the operative discount; no new offering found today"
+      },
+      "F1": {
+        "c": "Y",
+        "v": "Yahoo ^TNX 5.076% (Dec2; Treasury CSV endpoint still 404s, FRED API secret injection failed); stays inside the 4.5-5.25% yellow band"
+      },
+      "F2": {
+        "c": "G",
+        "v": "MOVE 89.43 (Dec2, Yahoo ^MOVE), a sixth-plus consecutive close below 100"
+      },
+      "F3": {
+        "c": "R",
+        "v": "Carried: no new 10y/30y Treasury auction found since Nov12's tailed 30-year; term premium (THREEFYTP10) last posted 0.8733% on Nov27 via FRED CSV fallback (concern c45)"
+      },
+      "F4": {
+        "c": "Y",
+        "v": "Breakeven 2.16% (Dec2, FRED T10YIE CSV fallback) stays under 2.4%; Brent $93.01 (Dec2, -1.88% day) stays inside the $80-100 yellow band; September's 3.7% YoY CPI stays the latest usable annual figure given the shutdown data gap (November CPI due Dec10)"
+      },
+      "F5": {
+        "c": "R",
+        "v": "2-year yield 4.84% (Dec1, FRED DGS2 CSV fallback -- Treasury's own CSV endpoint still 404s) minus the 3.875% FOMC midpoint = +96.5bp, above the 75bp red line"
+      },
+      "G1": {
+        "c": "G",
+        "v": "Carried: Anthropic's IPO roadshow terms (launched Nov10, $70-78/share range, majority outside capital) unchanged; OpenAI's $11bn first tranche (closed Nov6 at $1.25T, target $15-20bn) stays open"
+      },
+      "G2": {
+        "c": "Y",
+        "v": "Carried: Microsoft's reported winding-down of its 2023 Oracle AI-capacity rental deal and reassessment of >$80bn in neocloud commitments (Nov6-7) stands; Oracle disputes a demand slowdown; no company-confirmed cancellation"
+      },
+      "G3": {
+        "c": "N",
+        "v": "Not yet scorable; sec.gov remains unreachable (connect_rejected, 403) on this network for a 20th-plus straight run, so Nvidia's and Oracle's latest 10-Qs still cannot be confirmed"
+      },
+      "G4": {
+        "c": "Y",
+        "v": "Carried: Anthropic's S-1/A (filed Nov10) shows run-rate ~$81bn (Oct31) with Q3 revenue $16,956mn and a positive adjusted operating margin; OpenAI's Nov10 investor call (adjusted operating margin -109%) stands; Ramp's October AI Index (56.8% adoption) shows no deferral signal; no new filing found today"
+      }
+    },
+    "market": {
+      "spx": 7401.26,
+      "ndx": 27367.55,
+      "sox": 9626.8,
+      "sox_dd": -34.31,
+      "nvda": 151.72,
+      "nvda_dd": -37.66,
+      "ndx_dd": -12.73,
+      "tnx": 5.076,
+      "vix": 18.38,
+      "hy_oas": 351,
+      "move": 89.43,
+      "term_premium": 0.8733,
+      "breakeven": 2.16,
+      "brent": 93.01,
+      "orcl": 107.19,
+      "crwv": 52.11
+    },
+    "trackers": {
+      "aibubble_watch": {
+        "v": 83.5,
+        "label": "Extreme",
+        "date": "2026-12-02",
+        "carried": false
+      },
+      "aibubblemonitor": {
+        "v": 46.7,
+        "label": "Neutral",
+        "date": "2026-12-02",
+        "carried": false
+      },
+      "boomorbubble": {
+        "v": 0,
+        "label": "Boom",
+        "date": "2026-11-03",
+        "carried": true
+      },
+      "polymarket_burst": {
+        "v": 12.25,
+        "v2027": 32.5,
+        "date": "2026-12-02",
+        "carried": false
+      }
+    },
+    "top": [
+      {
+        "kind": "HARD",
+        "t": "VIX closed 18.38 (Dec2), a second consecutive close under 20, confirming A5's hysteresis flip to green while NVDA (-3.16%) and SOX (-2.59%) pulled back after three days of gains with no dated catalyst found.",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?range=10d&interval=1d"
+      },
+      {
+        "kind": "HARD",
+        "t": "whalequant's HY-tech-minus-10y spread extended its confirmed flip to 3.36% (Dec1), a third straight close under 3.5%, while Google News RSS's 7-day 'AI bubble' count fell further to 75 items -- both signs Monday's de-escalation is holding, not reversing.",
+        "url": "https://whalequant.io/en/tech-bubble-spread"
+      },
+      {
+        "kind": "HARD",
+        "t": "Project Jupiter's Dec7 air-permit hearing was reconfirmed postponed (no new date set) and concern c38's 15-trading-day window for a confirmed Oracle/CoreWeave CDS print closed today with none found, so it resolves as expired; C1 stays red and unconfirmed.",
+        "url": "https://sourcenm.com/2026/10/19/data-center-project-jupiter-air-quality-permit-hearing-set-for-early-december/"
+      }
+    ],
+    "sources": {
+      "T1": 6,
+      "T2": 2,
+      "T3": 5,
+      "T4": 5,
+      "T5": 1
+    },
+    "run_url": null,
+    "brief": "briefs/2026-12-02.md"
   }
 ]
