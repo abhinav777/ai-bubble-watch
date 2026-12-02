@@ -6,9 +6,9 @@
     "as_of": "close"
   },
   "overnight": {
-    "last_run_utc": "2026-12-01T13:09:48Z",
-    "date": "2026-12-01",
+    "last_run_utc": "2026-12-02T13:11:27Z",
+    "date": "2026-12-02",
     "result": "quiet",
-    "note": "Nothing crossed a threshold. ES=F +0.6%/NQ=F +0.8% vs Mon close; Asia firm (SoftBank +4.7%, Kospi +1.2%, Nikkei +0.5%); NVDA premkt not found."
+    "note": "Nothing crossed a threshold. ES=F +0.1%, NQ=F -0.5% vs Dec1 settle; Asia mixed (Nikkei +0.5%, Kospi +1.2%, SoftBank -3.1%)."
   }
 }
