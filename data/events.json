@@ -2200,5 +2200,14 @@
     "t": "Google News RSS's 7-day 'AI bubble' query returned 75 items (Nov30 23:31-Dec2 14:24 span), below the Sep15 baseline of 96 items/7days (~0.78x) and down slightly from Dec1's 78 items -- E2 stays green. GDELT's API returned HTTP 429 on both the scheduled 7d/12m calls and the mandated retry.",
     "url": "https://news.google.com/rss/search?q=%22AI+bubble%22+when:7d&hl=en-US&gl=US&ceid=US:en",
     "tag": null
+  },
+  {
+    "date": "2026-12-03",
+    "type": "overnight",
+    "tier": "T1",
+    "signals": ["A1", "A2"],
+    "t": "SoftBank Group (9984.T) closed Tokyo trading Dec3 up 8.74% to ¥3,409 and South Korea's Kospi closed up 3.17% to 5,518.27 (Yahoo chart API), both crossing the overnight watch's single-name (7%) and Asian-index (3%) alert thresholds, even as NVDA traded roughly 2.9% lower premarket ($147.31 vs Dec2's $151.72 close) amid a same-day AP wire citing a widening SEC inquiry into Nvidia. This bears on Pillar A's price read (A1 NVDA, A2 SOX) and on the OpenAI-funding watch (G1/D1), since SoftBank is OpenAI's largest outside investor and its rally diverges from NVDA's own pre-market weakness tied to open concern c50 (SEC Nvidia probe, deadline Jan4 2027).",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/9984.T?range=5d&interval=1d&includePrePost=true",
+    "tag": null
   }
 ]
