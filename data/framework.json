@@ -368,12 +368,8 @@
   ],
   "calendar": [
     {
-      "when": "Dec 7",
-      "what": "Project Jupiter air-permit hearing: the Dec7 date itself has now been postponed again at NMED's and the developer's request; the Nov23 decision deadline was waived and no new hearing date or decision deadline has been set (B2, B5, concern c53)."
-    },
-    {
-      "when": "~Dec 3",
-      "what": "Next Census BTOS cycle (202624) -- tests whether D4's Nov19 green flip (25.0%) holds (concern c48)."
+      "when": "~Dec 10",
+      "what": "TSMC's November revenue release (B4)."
     },
     {
       "when": "Dec 9",
@@ -386,6 +382,10 @@
     {
       "when": "Mid-Dec",
       "what": "Oracle Q2 FY27: current vs total RPO (G3). OpenAI's round reaches 90 days open unless closed (G1); reported $11bn first tranche closed Nov6 at $1.25T, target reportedly $15-20bn. BofA's December FMS (E1, concern c49)."
+    },
+    {
+      "when": "~Dec 17",
+      "what": "Next Census BTOS cycle (202625) -- tests whether D4's Dec3 plateau (24.6%) extends or reverses (concern c63)."
     }
   ],
   "changelog": [
@@ -616,6 +616,14 @@
       "date": "2026-11-26",
       "signals": [],
       "t": "US cash equities, Treasuries and options markets were closed for Thanksgiving, so no Pillar A-C signal had a new close to test; all 25 Pillar A-E colors carry unchanged (6 red, 10 yellow, 9 green) for the first time since this tracker's hysteresis rules took effect. The session's news was composite-tracker movement and site maintenance: Polymarket's burst-odds markets eased to 18.6%/37.5% (from 20.95%/48%) and aibubblemonitor.com eased to 42.3 (from 43.2), while boomorbubble.ai's gauges API was found permanently retired (HTTP 410), so its reading now carries indefinitely from Nov3 pending a replacement source. A conflict surfaced on review: yesterday's brief's claim that Megaspeed was added to the Commerce Entity List on Nov24 could not be corroborated against Nov13-dated reporting that Commerce had instead delayed new additions and left Megaspeed off; that claim is now flagged unconfirmed. Stage holds at 1 (price break) with credit stress carried by Oracle's still-unconfirmed CDS print, now unconfirmed for a 13th straight run; macro amplifier stays HIGH; circularity stays HIGH."
+    },
+    {
+      "date": "2026-12-03",
+      "signals": [
+        "A4",
+        "D4"
+      ],
+      "t": "A3 straight session of AI-complex recovery (SOX +3.90% to 10,002.29, first close above 10,000 since mid-October; AMD +7.14%, Micron +5.78%, SoftBank +8.74%) coincided with Jensen Huang's Dec1 closed-door House testimony, which denied giving sensitive data to Alice Huang and produced no SEC-probe escalation. A4 (rotation) flips red to yellow: NVDA alone still lags RSP by 23.2pts over 20 sessions, but AMD and Broadcom now sit at or above RSP and Micron's lag narrowed to under 3pts -- the AI-leader cohort is no longer uniformly lagging. Separately, Census BTOS's newest cycle (202624) printed 24.6%, down from 25.0% and only matching an earlier cycle, flipping D4 green to yellow as the three-cycle adoption trend plateaus. Reds fall from 5 to 4 (A1, A2, B5, C1); yellows rise from 9 to 11; greens fall from 11 to 10. US HY OAS posted its first sub-350bp close (348bp, Dec2) but needs a second to flip C3 green. Stage holds at 1 (price break) with credit stress carried by Oracle's still-unconfirmed CDS print, now unconfirmed for a 20th-plus straight run; macro amplifier stays HIGH; circularity stays HIGH. Project Jupiter's Dec7 hearing was vacated again with no new date, resolving concern c53; the ~Dec3 BTOS calendar item resolved and is replaced by ~Dec17's next cycle."
     }
   ],
   "circularity": {

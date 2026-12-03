@@ -686,10 +686,10 @@
     ],
     "resolve_if": "The next published BTOS National.xlsx cycle (202624)",
     "deadline": "2026-12-10",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "did_not",
+    "resolved": "2026-12-03",
+    "outcome": "Census BTOS cycle 202624 printed 24.6%, down from 202623's 25.0% peak and only matching 202621's earlier level rather than holding above it; D4 flips from green to yellow as the three-cycle trend (24.2%->25.0%->24.6%) plateaus instead of sustaining a rise.",
+    "url": "https://www.census.gov/hfp/btos/downloads/National.xlsx"
   },
   {
     "id": "c49",
@@ -758,10 +758,10 @@
     ],
     "resolve_if": "A New Mexico environment-department ruling or an Oracle/Blue Owl/STACK statement",
     "deadline": "2026-12-10",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "did_not",
+    "resolved": "2026-12-03",
+    "outcome": "NMED and Project Jupiter's developer again postponed the Dec7 hearing's opening at joint request, with no new hearing date set; the hearing officer deferred to the Air Quality Bureau's forthcoming recommendation. No ruling or company statement materialized, and the vacated hearing makes one unlikely before the Dec10 deadline.",
+    "url": "https://www.abqjournal.com/news/project-jupiter-air-permit-faces-new-delay/3157572"
   },
   {
     "id": "c54",
@@ -887,6 +887,34 @@
     ],
     "resolve_if": "A dated whalequant.io reading above 3.5% for two consecutive closes, a GDELT/RSS reading above 1.5x baseline, or 14 days passing with both readings still below those lines.",
     "deadline": "2026-12-15",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c63",
+    "opened": "2026-12-03",
+    "concern": "Census BTOS's next cycle (202625, due roughly Dec17) extends today's 202624 plateau (24.6%) rather than resuming a clear rise above 25.0% or turning into a genuine decline, which would settle whether D4's yellow flip reflects a real adoption plateau",
+    "signals": [
+      "D4"
+    ],
+    "resolve_if": "The next published BTOS National.xlsx cycle (202625)",
+    "deadline": "2027-01-02",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c64",
+    "opened": "2026-12-03",
+    "concern": "NVDA's 20-session lag vs RSP (currently -23.2pts, tied to the SEC-probe and Huang-scandal overhang) narrows toward the rest of the AI-leader cohort within two weeks, confirming A4's flip to yellow was the start of a broader recovery, rather than widening back past 25pts with AMD/AVGO also turning negative vs RSP",
+    "signals": [
+      "A4"
+    ],
+    "resolve_if": "NVDA's and the AI-leader cohort's 20-session return vs RSP on a later run, or 14 days passing without a clear resolution",
+    "deadline": "2026-12-17",
     "status": "open",
     "resolved": null,
     "outcome": null,
