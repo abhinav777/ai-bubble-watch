@@ -2277,5 +2277,53 @@
     "t": "Overnight reversal of Dec3's AI-complex rally: CoreWeave -7.91% and SoftBank -7.04% (Tokyo close, Y3,169) in premarket/Asia trading, Kospi -5.02% to 5,241.55, SK Hynix -6.28%, Nasdaq-100 futures -1.60%; Oracle -5.90%, Nvidia -4.46%, AMD -4.65%, Micron -4.31% premarket (all vs Dec3 US closes, Yahoo chart API, as of 13:06 UTC Dec4). Multiple T4 aggregators (TipRanks, Business Upturn, CryptoBriefing) converge on a same-day Wall Street Journal report, not independently opened here, that OpenAI's annualized revenue stalled near $50bn at end-November, roughly flat for two months and about 20% below its internal Q4 target, attributed to a weak reception for GPT-6.2 -- bearing on D1 (lab revenue run-rate) and the open c11 concern (OpenAI's ~$30bn round, deadline Dec15).",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/CRWV?range=2d&interval=1m&includePrePost=true",
     "tag": null
+  },
+  {
+    "date": "2026-12-04",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "D1"
+    ],
+    "t": "The Wall Street Journal reported (via CNBC) that OpenAI's annualized revenue ended November near $50bn, roughly flat since September and about 20% below its internal Q4 target, with the stall attributed partly to a weak reception for GPT-6.2; the report triggered a global AI-stock selloff and flips D1 from yellow to red (growth 'flat' at a top lab), moving the framework's Stage from 1 to 3.",
+    "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html",
+    "tag": null
+  },
+  {
+    "date": "2026-12-04",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "A1",
+      "A2",
+      "A6",
+      "C5"
+    ],
+    "t": "Broad AI-complex selloff on the OpenAI revenue news: NVDA -7.81% to $138.81 (-41.98% from its Oct6 high), SOX -6.40% to 9,362.48 (-36.03% from its Jun22 high), AVGO -7.82%, AMD -8.01%, Oracle -9.44% to $97.52, CoreWeave -12.23% to $47.94 (-65.3% from high), SoftBank -7.04% in Tokyo; VIX +17.39% to 21.67, its first close back above 20.",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA",
+    "tag": null
+  },
+  {
+    "date": "2026-12-04",
+    "type": "hard",
+    "tier": "T4",
+    "signals": [
+      "G3",
+      "B3"
+    ],
+    "t": "Nvidia's Q3 FY27 10-Q missed its Dec4 SEC filing deadline (40 days after the Oct25 quarter-end for a large accelerated filer) with no filing or NT 10-Q extension notice found; CFO Colette Kress had said on the Nov17 earnings call it would come 'in the coming weeks,' which analysts tied to the ongoing Huang-related internal investigation and the SEC's reported civil probe into Nvidia's disclosures (WSJ, Nov17). sec.gov remains blocked at the proxy, so this rests on aggregator reporting, not a directly-opened EDGAR check.",
+    "url": "https://fourweekmba.com/ai-nvidia-holds-its-10-q-after-9-same-day-filings-due-dec-4/",
+    "tag": "[unverified via primary EDGAR]"
+  },
+  {
+    "date": "2026-12-04",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "E3"
+    ],
+    "t": "Polymarket's 'AI bubble burst in 2026?' market jumped to 25.75% Yes (from 11.9% Dec3) and its 'by June 30, 2027' market to 44.5% Yes (from 33%), the largest single-day move either market has recorded, on the OpenAI revenue news.",
+    "url": "https://gamma-api.polymarket.com/events?slug=ai-bubble-burst-by",
+    "tag": null
   }
 ]

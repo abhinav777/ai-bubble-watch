@@ -919,5 +919,35 @@
     "resolved": null,
     "outcome": null,
     "url": null
+  },
+  {
+    "id": "c65",
+    "opened": "2026-12-04",
+    "concern": "OpenAI's reported revenue stall (WSJ via CNBC, Dec4: ~$50bn annualized, flat since September, ~20% below internal Q4 target) is corroborated by a second T1-T3 source, by OpenAI's own commentary, or by a visible effect on its open funding round or compute commitments, rather than resting solely on one WSJ sourcing chain",
+    "signals": [
+      "D1",
+      "G2"
+    ],
+    "resolve_if": "A second independently-reported figure or company statement on OpenAI's run-rate, or a dated effect on the round/commitments, or 14 days passing with neither",
+    "deadline": "2026-12-18",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c66",
+    "opened": "2026-12-04",
+    "concern": "Nvidia files its overdue Q3 FY27 10-Q (or an NT 10-Q extension) within two weeks without new material risk-factor disclosures tied to the SEC probe or the Huang matter, rather than the Dec4 deadline passing with no filing, no extension, and no explanation",
+    "signals": [
+      "G3",
+      "B3"
+    ],
+    "resolve_if": "An SEC EDGAR filing (10-Q or NT 10-Q) for Nvidia, or a dated T1-T3 report of one, or 14 days passing with none found",
+    "deadline": "2026-12-18",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
   }
 ]

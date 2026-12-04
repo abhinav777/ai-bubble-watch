@@ -13265,5 +13265,249 @@
     },
     "run_url": "https://github.com/abhinav777/ai-bubble-watch/commit/d8d1961",
     "brief": "briefs/2026-12-03.md"
+  },
+  {
+    "date": "2026-12-04",
+    "as_of": "close",
+    "close_date": "2026-12-04",
+    "stage": 3,
+    "stage_label": "Revenue miss (Stage 3), with credit stress in the leveraged layer",
+    "credit_stress": true,
+    "reds": 5,
+    "yellows": 12,
+    "greens": 8,
+    "amplifier": "HIGH",
+    "amplifier_note": "Unchanged at HIGH: 2 red (F3, F5) / 2 yellow (F1, F4) / 1 green (F2). FRED API secret injection failed again and fred.stlouisfed.org's CSV host is now blocked outright by the proxy (403); Treasury's daily-yield-curve CSV used instead (2yr 4.86%, 10yr 5.08%, 30yr 5.42%, all Dec3 -- Dec4 not yet posted); term premium still carried at Nov27's 0.8733%.",
+    "circularity": "HIGH",
+    "circularity_note": "Unchanged at HIGH (G1 green; G2, G4 yellow; G3 stays not-yet-scorable). Nvidia's Q3 FY27 10-Q missed its Dec4 SEC deadline (40 days post quarter-end) with no filing or extension notice found and sec.gov still blocked at the proxy; no new frontier-lab round or vendor-filing fingerprint today.",
+    "read": "A Wall Street Journal report (via CNBC) that OpenAI's annualized revenue stalled near $50bn at the end of November -- roughly flat for two months and about 20% below its internal Q4 target, blamed partly on a weak reception for GPT-6.2 -- triggered a broad AI-complex selloff and flips D1 from yellow to red, moving the stage from 1 to 3 under the framework's 'red in D1 -> Stage 3' rule: this is the first dated, lab-level revenue-growth stall of the cycle rather than a price-only move. NVDA fell 7.81% to $138.81 (-41.98% from its Oct6 high), SOX fell 6.40% to 9,362.48 (-36.03% from high), Oracle -9.44%, CoreWeave -12.23%, and VIX jumped 17.4% to 21.67 (first close back above 20, held at green pending hysteresis confirmation). Credit and narrative signals have not yet caught up to the equity move: whalequant's HY-tech spread (3.34%, Dec3) and the Google News RSS 'AI bubble' pace (~97 items/6.4 days, ~1.0x baseline) both stay inside their green bands, and US HY OAS is stuck carried at 348bp (Dec2) with FRED fully blocked on both the API and CSV paths today. Separately, Nvidia's Q3 FY27 10-Q missed its Dec4 SEC filing deadline with no confirmation of a filing or an extension notice, compounding the Nov17-reported SEC civil probe into its disclosures. Net effect: five Pillar A-E reds (A1, A2, B5, C1, D1-new), macro amplifier and circularity both hold at HIGH, and the one-day move is large enough that tomorrow's credit and narrative readings are the ones to watch for confirmation or reversal.",
+    "changed": [
+      {
+        "signal": "D1",
+        "from": "Y",
+        "to": "R",
+        "why": "WSJ (via CNBC, Dec4): OpenAI's annualized revenue ~$50bn at end-November, roughly flat since September and ~20% below its internal Q4 target -- matches the framework's 'flat' R threshold for lab run-rate growth."
+      },
+      {
+        "signal": "A6",
+        "from": "G",
+        "to": "Y",
+        "why": "NVDA -7.81% and SOX -6.40% both single-day closes beyond the 5% line today (first such day this week for either name); neither hit the -10%/-8% R thresholds and no second qualifying day exists in the trailing week."
+      },
+      {
+        "signal": "E3",
+        "from": "G",
+        "to": "Y",
+        "why": "Two of three/four composite trackers deteriorated: Polymarket's 2026 burst-odds jumped 11.9%->25.75% (2027 market 33%->44.5%) and aibubblemonitor.com ticked up 45.1->46.3 'Neutral', while aibubble.watch held flat at 83 'Extreme' and boomorbubble.ai stayed carried."
+      }
+    ],
+    "signals": {
+      "A1": {
+        "c": "R",
+        "v": "NVDA $138.81 (Dec4, -7.81% day), -41.98% from $239.24 (Oct6) high"
+      },
+      "A2": {
+        "c": "R",
+        "v": "SOX 9,362.48 (Dec4, -6.40% day), -36.03% from 14,634.72 (Jun22) high"
+      },
+      "A3": {
+        "c": "Y",
+        "v": "NDX 26,895.39 (Dec4, -2.59% day), -13.86% from 31,224.47 (Oct6) high"
+      },
+      "A4": {
+        "c": "Y",
+        "v": "20-session (Nov5-Dec4) returns vs RSP (+1.34%): NVDA -23.56% (-24.9pts, severe idiosyncratic laggard) but AVGO +8.80%, AMD +11.56% and MU +10.77% all remain ahead of RSP -- cohort still not uniformly lagging"
+      },
+      "A5": {
+        "c": "G",
+        "v": "VIX 21.67 (Dec4, +17.39% day) -- first close above the 20 line after three closes below it; hysteresis holds A5 green pending a second confirming close"
+      },
+      "A6": {
+        "c": "Y",
+        "v": "FLIP: NVDA -7.81% and SOX -6.40% both single-day closes past the 5% line (first qualifying day this week for either); no -10%/-8% R trigger and no second 5%+ day in the trailing week"
+      },
+      "B1": {
+        "c": "G",
+        "v": "Carried: no new hyperscaler capex guidance; next due late Jan/early Feb 2027"
+      },
+      "B2": {
+        "c": "Y",
+        "v": "Carried: Project Jupiter's Dec7 hearing opening stays vacated pending NMED's Air Quality Bureau recommendation; no company-confirmed pause found today despite the OpenAI revenue news"
+      },
+      "B3": {
+        "c": "G",
+        "v": "Carried: Nvidia's Nov17 Q3 FY27 beat-and-raise stands; no new earnings since"
+      },
+      "B4": {
+        "c": "G",
+        "v": "Carried: TSMC's October revenue (+59.7% YoY) stands (Nov revenue due ~Dec10); TrendForce's Dec1 release projects Q4 DRAM contract prices up 10-15% QoQ and HBM/overall up 15-20% -- prices firm-to-rising, not falling"
+      },
+      "B5": {
+        "c": "R",
+        "v": "Carried: Texas's Abbott-ordered TCEQ/ERCOT/PUCT permit pause remains in force; Georgia/Ohio pause pledges await January inauguration; no enacted statewide pause elsewhere"
+      },
+      "C1": {
+        "c": "R",
+        "v": "Carried, UNCONFIRMED for a 21st-plus straight run: aggregator pieces describe a ~385bp print tied to today's selloff and conflicting multi-hundred-bp figures, but no directly-opened T1-T3 source states a dated level; cnbc.com (via WebFetch), bloomberg.com, reuters.com and sec.gov all unreachable again today"
+      },
+      "C2": {
+        "c": "G",
+        "v": "whalequant.io's HY-tech-minus-10y spread: 3.34% as of Dec3 (Tech HY 8.42% minus 10y 5.08%), a confirmed multi-day close under 3.5%"
+      },
+      "C3": {
+        "c": "Y",
+        "v": "Carried at 348bp (Dec2) -- FRED API secret injection failed again and fred.stlouisfed.org's CSV host is now blocked outright (403) by the proxy; no fresher web-sourced print found despite today's equity rout. Stays yellow, unconfirmed whether it has re-widened past 350bp"
+      },
+      "C4": {
+        "c": "Y",
+        "v": "Carried: no new dated post-pricing secondary print found today"
+      },
+      "C5": {
+        "c": "Y",
+        "v": "CoreWeave equity $47.94 (Dec4, -12.23% day), -65.26% from its May6 high; T4-sourced reports (FourWeekMBA, citing TRACE) describe Nov25 bond prints near 74c/$18% yield, but no directly-opened T1-T3 confirmation found -- stays yellow on the stock-drawdown leg alone, short of the confirmed-bonds-under-80 red threshold"
+      },
+      "D1": {
+        "c": "R",
+        "v": "FLIP: WSJ via CNBC (Dec4): OpenAI's annualized revenue ended November near $50bn, roughly flat since September and ~20% below its internal Q4 target, blamed partly on GPT-6.2's weak reception -- the framework's 'flat' R criterion for lab run-rate growth"
+      },
+      "D2": {
+        "c": "G",
+        "v": "Anthropic's ANT last closed $121.04 (Dec3, no new print found for Dec4 at data-pull time), still well above its $83 IPO price; no down round or cancelled tender found"
+      },
+      "D3": {
+        "c": "G",
+        "v": "Carried: GPU-rental prices stay firm-to-rising (H100 ~$4.20-6.16/hr, B200 ~$7.69-9.86/hr per late-Nov vendor/index prices); IREN reported re-leasing older H100s at double original contract price"
+      },
+      "D4": {
+        "c": "Y",
+        "v": "Carried: Census BTOS cycle 202624 (24.6%) stands; next cycle (202625) due ~Dec17"
+      },
+      "D5": {
+        "c": "Y",
+        "v": "Carried: Rocket's planned Dec31 shutdown and Character.ai's Chapter 11 sale process continue; still isolated/cluster-level, not yet a wave"
+      },
+      "E1": {
+        "c": "Y",
+        "v": "Carried: BofA's November FMS (34% tail risk, cash 3.6%) stands; December survey not yet published"
+      },
+      "E2": {
+        "c": "G",
+        "v": "Google News RSS's 7-day 'AI bubble' query held ~97 items over a ~6.4-day span (Nov28 10:25-Dec4 20:59), ~1.0x the Sep15 baseline pace -- still inside the <1.5x green band even after today's news, since the RSS window has not yet absorbed the story. GDELT's 7d and 12m calls both hit HTTP 429 despite 6s/10s waits"
+      },
+      "E3": {
+        "c": "Y",
+        "v": "FLIP: Polymarket's 2026 burst-odds jumped 11.9%->25.75% and its 2027 market 33%->44.5%; aibubblemonitor.com ticked up 45.1->46.3 'Neutral'; aibubble.watch held flat at 83 'Extreme'; boomorbubble.ai stays carried retired (0/5, Nov3) -- two of the trackers deteriorated"
+      },
+      "E4": {
+        "c": "Y",
+        "v": "Carried: Oracle's Nov2 stock sale at $116 (~11% below reference) stays the operative discount; no new offering found today"
+      },
+      "F1": {
+        "c": "Y",
+        "v": "Yahoo ^TNX 5.022% (Dec4); stays inside the 4.5-5.25% yellow band"
+      },
+      "F2": {
+        "c": "G",
+        "v": "MOVE 90.43 (Dec4, Yahoo ^MOVE, -2.47% day) -- bond volatility eased even as equity volatility (VIX) spiked; another close below 100"
+      },
+      "F3": {
+        "c": "R",
+        "v": "Carried: no new 10y/30y Treasury auction found since Nov12's tailed 30-year; term premium (THREEFYTP10) last posted 0.8733% on Nov27 via FRED CSV fallback, now itself blocked at the host level"
+      },
+      "F4": {
+        "c": "Y",
+        "v": "Breakeven 2.13% (Dec3, Treasury CSV: 10yr nominal 5.08% minus 10yr real 2.95%) stays under 2.4%; Brent $91.44 (Dec4, -1.61% day) stays inside the $80-100 yellow band; September's 3.7% YoY CPI stays the latest usable annual figure (November CPI due Dec10)"
+      },
+      "F5": {
+        "c": "R",
+        "v": "2-year yield 4.86% (Dec3, Treasury daily-yield-curve CSV) minus the 3.875% FOMC midpoint = +98.5bp, above the 75bp red line"
+      },
+      "G1": {
+        "c": "G",
+        "v": "Carried: Anthropic's completed IPO and OpenAI's partial $11bn tranche (closed Nov6 at $1.25T, target $15-20bn, remainder unclosed) unchanged"
+      },
+      "G2": {
+        "c": "Y",
+        "v": "Carried: Microsoft's reported wind-down of its Oracle AI-capacity rental deal stands; today's OpenAI revenue-stall report sharpens the commitments-vs-revenue gap but no company-confirmed deferral or restructuring found yet"
+      },
+      "G3": {
+        "c": "N",
+        "v": "Not yet scorable: sec.gov remains blocked (403) at the proxy for a 21st-plus straight run, and Nvidia's Q3 FY27 10-Q itself missed its Dec4 SEC deadline with no filing or NT 10-Q extension found"
+      },
+      "G4": {
+        "c": "Y",
+        "v": "Carried: Anthropic's positive adjusted operating margin stands; OpenAI's reported revenue stall (see D1) does not itself meet G4's 'quarterly revenue decline' R criterion since OpenAI files no quarterlies -- no new filing found today"
+      }
+    },
+    "market": {
+      "spx": 7297.07,
+      "ndx": 26895.39,
+      "sox": 9362.48,
+      "sox_dd": -36.03,
+      "nvda": 138.81,
+      "nvda_dd": -41.98,
+      "ndx_dd": -13.86,
+      "tnx": 5.022,
+      "vix": 21.67,
+      "hy_oas": 348,
+      "move": 90.43,
+      "term_premium": 0.8733,
+      "breakeven": 2.13,
+      "brent": 91.44,
+      "orcl": 97.52,
+      "crwv": 47.94
+    },
+    "trackers": {
+      "aibubble_watch": {
+        "v": 83,
+        "label": "Extreme",
+        "date": "2026-12-04",
+        "carried": false
+      },
+      "aibubblemonitor": {
+        "v": 46.3,
+        "label": "Neutral",
+        "date": "2026-12-04",
+        "carried": false
+      },
+      "boomorbubble": {
+        "v": 0,
+        "label": "Boom",
+        "date": "2026-11-03",
+        "carried": true
+      },
+      "polymarket_burst": {
+        "v": 25.75,
+        "v2027": 44.5,
+        "date": "2026-12-04",
+        "carried": false
+      }
+    },
+    "top": [
+      {
+        "kind": "HARD",
+        "t": "WSJ (via CNBC): OpenAI's annualized revenue stalled near $50bn at end-November, flat for two months and ~20% below its internal Q4 target, blamed partly on GPT-6.2's weak reception -- sparking a global AI-stock selloff and flipping D1 to red.",
+        "url": "https://www.cnbc.com/2026/12/04/openai-revenue-target-wsj.html"
+      },
+      {
+        "kind": "HARD",
+        "t": "Broad AI-complex selloff: NVDA -7.81% to $138.81 (-41.98% from high), SOX -6.40% to 9,362.48 (-36.03%), Oracle -9.44%, CoreWeave -12.23%, VIX +17.4% to 21.67.",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ESOX"
+      },
+      {
+        "kind": "HARD",
+        "t": "Nvidia's Q3 FY27 10-Q missed its Dec4 SEC deadline (40 days post quarter-end) with no filing or extension notice found, compounding the Nov17-reported SEC civil probe into its disclosures.",
+        "url": "https://fourweekmba.com/ai-nvidia-holds-its-10-q-after-9-same-day-filings-due-dec-4/"
+      }
+    ],
+    "sources": {
+      "T1": 3,
+      "T2": 2,
+      "T3": 2,
+      "T4": 5,
+      "T5": 3
+    },
+    "run_url": null,
+    "brief": "briefs/2026-12-04.md"
   }
 ]
