@@ -6,9 +6,9 @@
     "as_of": "close"
   },
   "overnight": {
-    "last_run_utc": "2026-12-03T13:11:53Z",
-    "date": "2026-12-03",
+    "last_run_utc": "2026-12-04T13:11:00Z",
+    "date": "2026-12-04",
     "result": "alert",
-    "note": "ALERT: SoftBank +8.74% (Y3,409) and Kospi +3.17% (5,518.27) Dec3 close, crossing Asia thresholds, while NVDA -2.9% premarket amid widening SEC Nvidia probe."
+    "note": "ALERT: CRWV -7.9% premkt, SoftBank -7.0%, Kospi -5.0% on WSJ report OpenAI Q4 revenue stalled ~$50B, ~20% below target (D1); NQ futures -1.6%."
   }
 }

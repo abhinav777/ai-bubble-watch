@@ -2266,5 +2266,16 @@
     "t": "US HY OAS (FRED fredgraph.csv fallback) printed 348bp on Dec2, the first close under the 350bp line after Dec1's 351bp; C3 stays yellow pending a second confirming sub-350bp close under the hysteresis rule.",
     "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
     "tag": null
+  },
+  {
+    "date": "2026-12-04",
+    "type": "overnight",
+    "tier": "T1",
+    "signals": [
+      "D1"
+    ],
+    "t": "Overnight reversal of Dec3's AI-complex rally: CoreWeave -7.91% and SoftBank -7.04% (Tokyo close, Y3,169) in premarket/Asia trading, Kospi -5.02% to 5,241.55, SK Hynix -6.28%, Nasdaq-100 futures -1.60%; Oracle -5.90%, Nvidia -4.46%, AMD -4.65%, Micron -4.31% premarket (all vs Dec3 US closes, Yahoo chart API, as of 13:06 UTC Dec4). Multiple T4 aggregators (TipRanks, Business Upturn, CryptoBriefing) converge on a same-day Wall Street Journal report, not independently opened here, that OpenAI's annualized revenue stalled near $50bn at end-November, roughly flat for two months and about 20% below its internal Q4 target, attributed to a weak reception for GPT-6.2 -- bearing on D1 (lab revenue run-rate) and the open c11 concern (OpenAI's ~$30bn round, deadline Dec15).",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/CRWV?range=2d&interval=1m&includePrePost=true",
+    "tag": null
   }
 ]
