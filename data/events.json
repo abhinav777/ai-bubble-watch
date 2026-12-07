@@ -2325,5 +2325,16 @@
     "t": "Polymarket's 'AI bubble burst in 2026?' market jumped to 25.75% Yes (from 11.9% Dec3) and its 'by June 30, 2027' market to 44.5% Yes (from 33%), the largest single-day move either market has recorded, on the OpenAI revenue news.",
     "url": "https://gamma-api.polymarket.com/events?slug=ai-bubble-burst-by",
     "tag": null
+  },
+  {
+    "date": "2026-12-07",
+    "type": "overnight",
+    "tier": "T1",
+    "signals": [
+      "A6"
+    ],
+    "t": "Taiwan's Weighted Index closed -5.07% (38,886.28 vs Dec4's 40,963.46, Yahoo ^TWII) with TSMC -5.31% (2,140 vs 2,280, Yahoo 2330.TW), while US premarket showed NVDA -5.5%, CRWV -6.6%, MU -5.7% and AMD -4.8% (Yahoo 1m chart, 13:07 UTC) -- a continuation of Friday's OpenAI-revenue-stall selloff into Monday's Asia session and US premarket, with no new overnight catalyst found.",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?range=5d&interval=1d",
+    "tag": null
   }
 ]

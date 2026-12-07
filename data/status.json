@@ -6,9 +6,9 @@
     "as_of": "close"
   },
   "overnight": {
-    "last_run_utc": "2026-12-04T13:11:00Z",
-    "date": "2026-12-04",
+    "last_run_utc": "2026-12-07T13:08:10Z",
+    "date": "2026-12-07",
     "result": "alert",
-    "note": "ALERT: CRWV -7.9% premkt, SoftBank -7.0%, Kospi -5.0% on WSJ report OpenAI Q4 revenue stalled ~$50B, ~20% below target (D1); NQ futures -1.6%."
+    "note": "ALERT: TWII -5.07% (Dec7 close), TSMC -5.31%; NVDA/CRWV/MU/AMD premarket -5 to -7%, extending Fri's OpenAI-revenue rout. Bears on A6, concern c64."
   }
 }
