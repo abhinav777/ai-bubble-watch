@@ -13509,5 +13509,249 @@
     },
     "run_url": "https://github.com/abhinav777/ai-bubble-watch/commit/9e2b3ac",
     "brief": "briefs/2026-12-04.md"
+  },
+  {
+    "date": "2026-12-07",
+    "as_of": "close",
+    "close_date": "2026-12-07",
+    "stage": 3,
+    "stage_label": "Revenue miss (Stage 3), with credit stress in the leveraged layer",
+    "credit_stress": true,
+    "reds": 6,
+    "yellows": 11,
+    "greens": 8,
+    "amplifier": "HIGH",
+    "amplifier_note": "Unchanged at HIGH: 2 red (F3, F5) / 2 yellow (F1, F4) / 1 green (F2). FRED's API failed again (secret injection) but its fredgraph.csv fallback worked; Treasury's daily yield-curve CSV gave same-day Dec7 2yr/10yr/30yr. F5 = 2yr 4.79% (Dec7) minus the 3.875% FOMC midpoint = +91.5bp, still above 75bp; CME/Kalshi now price ~95% odds of a 25bp hike at Wednesday's Dec9 FOMC, which would lift the midpoint to 4.125% and could pull F5 back under 75bp mechanically if the 2yr doesn't also rise (new concern c67).",
+    "circularity": "HIGH",
+    "circularity_note": "Unchanged at HIGH (G1 green; G2, G4 yellow; G3 stays not-yet-scorable). Nvidia's Q3 FY27 10-Q is now about a month overdue with no filing or extension notice found (WebSearch of EDGAR-indexing sites); sec.gov itself remains unreachable at the proxy. No new frontier-lab funding event found today.",
+    "read": "A third straight session of AI-complex selling (NVDA -5.72% to $130.87, -46.2% from its Oct6 high; SOX -3.96% to 8,991.85, -38.6% from its Jun22 high) extended Friday's OpenAI-revenue-stall rout into the Fed's Dec9 meeting, with CME/Kalshi now pricing roughly 95% odds of a 25bp hike. NVDA's two separate -5%+ closes inside the trailing week (Dec4 -7.81%, Dec7 -5.72%) push A6 from yellow to red, and VIX's second straight close above 20 (23.26, after Dec4's 21.67) confirms A5's hysteresis flip to yellow -- both mechanical moves rather than new facts. Credit and policy signals stayed where they were: Oracle's CDS is still unconfirmed by any directly-opened T1-T3 print, US HY OAS held just above 350bp (355bp, Dec4, FRED CSV fallback) without a second confirming close, and Texas's data-center grid-connection pause remains the only enacted B5 action (a conflicting, uncorroborated claim that Texas elected a Democratic governor on a construction-moratorium platform could not be verified and was not used). Sentiment diverged from price for the first time in days: Polymarket's 2026/2027 AI-bubble-burst markets jumped again (35.15%/58.5%, from 25.75%/44.5% Dec4) but aibubblemonitor.com eased (43.6 from 46.3) and aibubble.watch held flat (82 from 83), so only one of the three live trackers deteriorated -- E3 flips back from yellow to green on disagreement, not de-escalation. Separately, Jensen Huang's Dec1 closed-door House testimony was described by lawmakers as exposing a 'widening probe' with Huang acknowledging for the first time that some chips (not confirmed as Nvidia's) reached China, ahead of a Dec17 transcribed interview and a pending Senate Banking hearing -- a partial materialization of concern c60, though no SEC enforcement action or company-specific selloff tied to it was found today. Net: reds rise from 5 to 6 (A1, A2, A6-new, B5, C1, D1), yellows fall from 12 to 11, greens hold at 8; Stage holds at 3 with credit stress carried by Oracle's still-unconfirmed CDS print; amplifier and circularity both hold HIGH.",
+    "changed": [
+      {
+        "signal": "A5",
+        "from": "G",
+        "to": "Y",
+        "why": "VIX closed 23.26 (Dec7), a second consecutive close above 20 after Dec4's 21.67 (first), confirming the hysteresis flip from green to yellow."
+      },
+      {
+        "signal": "A6",
+        "from": "Y",
+        "to": "R",
+        "why": "NVDA posted two separate >5% down days inside the trailing week -- Dec4 -7.81% and Dec7 -5.72% -- meeting the 'two -5% days in a week' red criterion (event-based, no hysteresis needed)."
+      },
+      {
+        "signal": "E3",
+        "from": "Y",
+        "to": "G",
+        "why": "Only one of three live-read trackers deteriorated today: Polymarket's burst-odds markets jumped again (25.75%->35.15% 2026; 44.5%->58.5% 2027) while aibubblemonitor.com eased (46.3->43.6) and aibubble.watch held roughly flat (83->82) -- back to disagreeing rather than two-of-three worsening."
+      }
+    ],
+    "signals": {
+      "A1": {
+        "c": "R",
+        "v": "NVDA $130.87 (Dec7, -5.72% day), -46.23% from $243.37 (Oct6) high"
+      },
+      "A2": {
+        "c": "R",
+        "v": "SOX 8,991.85 (Dec7, -3.96% day), -38.64% from 14,655.29 (Jun22) high"
+      },
+      "A3": {
+        "c": "Y",
+        "v": "NDX 26,454.18 (Dec7, -1.64% day), -15.65% from 31,361.37 (Oct6) high"
+      },
+      "A4": {
+        "c": "Y",
+        "v": "20-session (Nov6-Dec7) returns vs RSP (+0.80%): NVDA -29.88% (-30.7pts, severe laggard); AVGO +5.63% (+4.8pts, still ahead); AMD -4.53% (-5.3pts, newly lagging) and MU -1.72% (-2.5pts, mild lag) -- cohort now split rather than uniformly ahead, but not yet a uniform >10pt lag"
+      },
+      "A5": {
+        "c": "Y",
+        "v": "FLIP CONFIRMED: VIX 23.26 (Dec7, +7.34% day), a second consecutive close above 20 after Dec4's 21.67"
+      },
+      "A6": {
+        "c": "R",
+        "v": "FLIP: NVDA posted two separate -5%+ closes inside the trailing week (Dec4 -7.81%, Dec7 -5.72%); SOX added a third day in the same window (Dec4 -6.40%) though only one day itself"
+      },
+      "B1": {
+        "c": "G",
+        "v": "Carried: no new hyperscaler capex guidance; next due late Jan/early Feb 2027"
+      },
+      "B2": {
+        "c": "Y",
+        "v": "Carried: Project Jupiter's hearing stays vacated pending NMED's Air Quality Bureau recommendation; no company-confirmed pause found today"
+      },
+      "B3": {
+        "c": "G",
+        "v": "Carried: Nvidia's Nov17 Q3 FY27 beat-and-raise stands; no new earnings since"
+      },
+      "B4": {
+        "c": "G",
+        "v": "Carried: TSMC's October revenue (+59.7% YoY) stands; November revenue release (due ~Dec10) not yet out"
+      },
+      "B5": {
+        "c": "R",
+        "v": "Carried: Texas's Abbott-ordered TCEQ/ERCOT/PUCT grid-connection pause remains the only enacted B5 action; an uncorroborated law-firm-sourced claim that Texas elected a Democratic governor on a construction-moratorium platform could not be verified against any other source and was not used"
+      },
+      "C1": {
+        "c": "R",
+        "v": "Carried, UNCONFIRMED for a 24th-plus straight run: searches found only Oct/Nov-dated aggregator figures (undated '295bp Monday' and conflicting ~1,082bp claims); no directly-opened T1-T3 source states a dated December level. sec.gov, cnbc.com, bloomberg.com remain unreachable at the proxy"
+      },
+      "C2": {
+        "c": "G",
+        "v": "whalequant.io's HY-tech-minus-10y spread: 3.39% as of Dec4 (Tech HY 8.40% minus 10y 5.01%), a second confirmed close under 3.5% (Dec3 was 3.34%)"
+      },
+      "C3": {
+        "c": "Y",
+        "v": "FRED's fredgraph.csv fallback (API secret-injection failed): 355bp (Dec4), the first close back above 350bp after two sub-350 closes (348bp Dec2, 348bp Dec3) -- no second confirming close either way; stays yellow"
+      },
+      "C4": {
+        "c": "Y",
+        "v": "Carried: IREN priced a combined $3.6bn stock-and-convertible offering Dec3 (too recent for a first-week secondary read); an unconfirmed lead (Invezz, citing a CoreWeave stock/bond shelf filing) could not be corroborated against a primary SEC filing or wire story"
+      },
+      "C5": {
+        "c": "Y",
+        "v": "CoreWeave equity $45.23 (Dec7, -5.65% day), -67.28% from its May6 high; no fresh dated bond/CDS print confirming distress found today -- stays yellow on the stock-drawdown leg alone"
+      },
+      "D1": {
+        "c": "R",
+        "v": "Carried: WSJ/CNBC's Dec4 report of OpenAI's ~$50bn stalled run-rate stands; no second independent corroborating source found today (concern c65, deadline Dec18)"
+      },
+      "D2": {
+        "c": "G",
+        "v": "Anthropic's ANT closed $115.68 (Dec7, -8.19% day) but remains +39.4% above its $83 IPO price despite today's drop; no down round or cancelled tender found"
+      },
+      "D3": {
+        "c": "G",
+        "v": "Carried: GPU-rental prices stay firm-to-up on index measures (Silicon Data's H100 index $2.88/hr Oct24 vs $2.00 Dec2025, +44%); some marketplace spot quotes (Spheron $3.38/hr Dec3) sit below late-Nov vendor figures but vendor dispersion is wide"
+      },
+      "D4": {
+        "c": "Y",
+        "v": "Carried: Census BTOS cycle 202624 (24.6%) stands as the latest; next cycle (202625) due ~Dec17 (concern c63)"
+      },
+      "D5": {
+        "c": "Y",
+        "v": "Carried: Rocket's planned Dec31 shutdown and Character.AI's Chapter11 sale (auction Dec1, sale hearing Dec3-4, outcome not found) continue; still isolated/cluster-level"
+      },
+      "E1": {
+        "c": "Y",
+        "v": "Carried: BofA's November FMS (34% AI-bubble tail risk, tech net overweight cut to 12% from 37% -- sharpest monthly cut since 2006) stands; December survey not yet published (concern c49)"
+      },
+      "E2": {
+        "c": "G",
+        "v": "Google News RSS's 'AI bubble' query filled its 100-item cap over ~7.65 days (Nov30 23:31-Dec7 14:59), ~0.95x the Sep15 baseline pace -- inside the <1.5x green band. GDELT's 7-day timeline returned only 34 sparse hourly points (sum=6) covering just Dec1-5, too thin to use as the primary comparator this run"
+      },
+      "E3": {
+        "c": "G",
+        "v": "FLIP: Polymarket's burst-odds jumped again (25.75%->35.15% 2026; 44.5%->58.5% 2027) but aibubblemonitor.com eased (46.3->43.6) and aibubble.watch held flat (83->82, Dec7) -- only one of three trackers deteriorated, back to disagreeing"
+      },
+      "E4": {
+        "c": "Y",
+        "v": "Carried: Oracle's Nov2 stock sale at $116 (~11% below reference) stays the operative discount; IREN's Dec3 $3.6bn stock+convertible deal priced (convert premium +32.5%, not a discount) found today, not a clear E4 trigger"
+      },
+      "F1": {
+        "c": "Y",
+        "v": "10yr 5.01% (Dec7, Treasury CSV, same-day; Yahoo ^TNX 5.004%) -- stays inside the 4.5-5.25% yellow band"
+      },
+      "F2": {
+        "c": "G",
+        "v": "MOVE 94.25 (Dec7, Yahoo ^MOVE, +4.22% day) -- stays below 100 despite the equity rout"
+      },
+      "F3": {
+        "c": "R",
+        "v": "Carried: no new 10y/30y Treasury auction found since Nov12's tailed 30-year (concern c45 still open); term premium (THREEFYTP10) stays stale at 0.8733% (Nov27, FRED CSV)"
+      },
+      "F4": {
+        "c": "Y",
+        "v": "Breakeven 2.12% (Dec7, Treasury CSV 10yr nominal 5.01% minus 10yr real 2.89%, matches FRED T10YIE's same-day 2.12%) stays under 2.4%; Brent $89.44 (Dec7, -2.39% day) stays inside the $80-100 yellow band; September's 3.7% YoY CPI stays the latest usable figure (November CPI due ~Dec10)"
+      },
+      "F5": {
+        "c": "R",
+        "v": "2-year yield 4.79% (Dec7, Treasury daily-yield-curve CSV, same-day) minus the 3.875% FOMC midpoint = +91.5bp, above the 75bp red line; CME/Kalshi price ~95% odds of a Dec9 25bp hike, which would raise the midpoint to 4.125% (new concern c67)"
+      },
+      "G1": {
+        "c": "G",
+        "v": "Carried: OpenAI's $11bn first tranche (closed Nov6 at $1.25T, outside-led) and Anthropic's completed IPO stand; no new frontier-lab funding event found today"
+      },
+      "G2": {
+        "c": "Y",
+        "v": "Carried: Microsoft's reported Oracle/neocloud capacity wind-down stands; OpenAI's revenue-stall report sharpens the commitments-vs-revenue gap without a company-confirmed deferral"
+      },
+      "G3": {
+        "c": "N",
+        "v": "Not yet scorable: Nvidia's Q3 FY27 10-Q remains unfiled roughly a month past its Dec4 deadline (no filing or NT 10-Q extension found via WebSearch of EDGAR-indexing sites); sec.gov itself unreachable at the proxy (one attempt, per policy)"
+      },
+      "G4": {
+        "c": "Y",
+        "v": "Carried: Anthropic's positive adjusted operating margin stands; OpenAI's reported revenue stall doesn't itself meet G4's 'quarterly revenue decline' R criterion since OpenAI files no quarterlies"
+      }
+    },
+    "market": {
+      "spx": 7222.54,
+      "ndx": 26454.18,
+      "sox": 8991.85,
+      "sox_dd": -38.64,
+      "nvda": 130.87,
+      "nvda_dd": -46.23,
+      "ndx_dd": -15.65,
+      "tnx": 5.004,
+      "vix": 23.26,
+      "hy_oas": 355,
+      "move": 94.25,
+      "term_premium": 0.8733,
+      "breakeven": 2.12,
+      "brent": 89.44,
+      "orcl": 94.8,
+      "crwv": 45.23
+    },
+    "trackers": {
+      "aibubble_watch": {
+        "v": 82,
+        "label": "Extreme",
+        "date": "2026-12-07",
+        "carried": false
+      },
+      "aibubblemonitor": {
+        "v": 43.6,
+        "label": "Neutral",
+        "date": "2026-12-07",
+        "carried": false
+      },
+      "boomorbubble": {
+        "v": 0,
+        "label": "Boom",
+        "date": "2026-11-03",
+        "carried": true
+      },
+      "polymarket_burst": {
+        "v": 35.15,
+        "v2027": 58.5,
+        "date": "2026-12-07",
+        "carried": false
+      }
+    },
+    "top": [
+      {
+        "kind": "HARD",
+        "t": "A third straight session of AI-complex selling (NVDA -5.72% to $130.87, -46.2% from its Oct6 high; SOX -3.96% to 8,991.85, -38.6% from its Jun22 high) extended Friday's OpenAI-revenue-stall rout into the run-up to Wednesday's Dec9 FOMC meeting.",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA"
+      },
+      {
+        "kind": "HARD",
+        "t": "CME and Kalshi now price roughly 94-95% odds of a 25bp Fed hike at the Dec9 FOMC decision (target range would rise to 4.00-4.25%), a sharp jump from the 'roughly 70%' odds this tracker had been carrying.",
+        "url": "https://kalshi.com/markets/kxfeddecision/fed-meeting/kxfeddecision-26dec"
+      },
+      {
+        "kind": "OPINION",
+        "t": "Jensen Huang's Dec1 closed-door House testimony was described by lawmakers as exposing a 'widening probe,' with Rep. Meeks saying Huang acknowledged for the first time that some chips (not confirmed as Nvidia's own) reached China; a Dec17 transcribed interview and a Senate Banking hearing are pending.",
+        "url": "https://www.koreatimes.co.kr/world/20261203/jensen-huang-faces-a-widening-probe-as-livid-lawmakers-demand-answers"
+      }
+    ],
+    "sources": {
+      "T1": 7,
+      "T2": 2,
+      "T3": 4,
+      "T4": 7,
+      "T5": 3
+    },
+    "run_url": null,
+    "brief": "briefs/2026-12-07.md"
   }
 ]

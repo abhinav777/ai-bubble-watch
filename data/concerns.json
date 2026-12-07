@@ -857,10 +857,10 @@
     ],
     "resolve_if": "A wire report on the substance or outcome of the testimony, an SEC filing, or 15 days passing with no escalation.",
     "deadline": "2026-12-15",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "partly",
+    "resolved": "2026-12-07",
+    "outcome": "Lawmakers described Huang's Dec1 closed-door House testimony as exposing a 'widening probe,' with Rep. Meeks saying Huang acknowledged for the first time that some chips (not confirmed as Nvidia's) reached China. That is new disclosure and escalating scrutiny, but no SEC enforcement action, Wells notice, or a confirmed Nvidia-specific selloff tied to the testimony was found; Dec7's NVDA/SOX declines are attributed to broad AI-complex/FOMC positioning, not this testimony. A Dec17 interview and a Senate Banking hearing remain pending.",
+    "url": "https://www.koreatimes.co.kr/world/20261203/jensen-huang-faces-a-widening-probe-as-livid-lawmakers-demand-answers"
   },
   {
     "id": "c61",
@@ -915,10 +915,10 @@
     ],
     "resolve_if": "NVDA's and the AI-leader cohort's 20-session return vs RSP on a later run, or 14 days passing without a clear resolution",
     "deadline": "2026-12-17",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "partly",
+    "resolved": "2026-12-07",
+    "outcome": "NVDA's 20-session lag vs RSP widened further to -30.7pts (from -23.2pts Dec3), well past the 25pt line, and AMD has now also turned negative vs RSP (-5.3pts) -- but AVGO remains ahead of RSP (+4.8pts), so the cohort is not uniformly negative as the concern's red scenario specified. A mixed outcome: the worry materialized for NVDA and AMD but not AVGO.",
+    "url": "briefs/2026-12-07.md"
   },
   {
     "id": "c65",
@@ -945,6 +945,35 @@
     ],
     "resolve_if": "An SEC EDGAR filing (10-Q or NT 10-Q) for Nvidia, or a dated T1-T3 report of one, or 14 days passing with none found",
     "deadline": "2026-12-18",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c67",
+    "opened": "2026-12-07",
+    "concern": "The Fed hikes 25bp at the Dec9 FOMC meeting (CME/Kalshi price ~95% odds), raising the fed funds midpoint to 4.125%; whether the 2-year Treasury yield (currently 4.79%, +91.5bp over the current 3.875% midpoint) falls back under the 75bp line post-decision, which would flip F5 from red to yellow",
+    "signals": [
+      "F5"
+    ],
+    "resolve_if": "The Treasury daily yield-curve CSV's 2-year close on or after Dec9, compared with the FOMC's new midpoint",
+    "deadline": "2026-12-11",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c68",
+    "opened": "2026-12-07",
+    "concern": "An Invezz report (not independently opened here) describes CoreWeave filing a securities shelf offering for stock and bonds around Dec6-7, contributing to a reported 5% share-price decline; whether a primary SEC filing or a T1-T3 wire story confirms this, which would bear on C4 and E4",
+    "signals": [
+      "C4",
+      "E4"
+    ],
+    "resolve_if": "A directly-opened SEC EDGAR filing or T1-T3 wire story confirming or denying a new CoreWeave shelf/offering filing, or 14 days passing with neither",
+    "deadline": "2026-12-21",
     "status": "open",
     "resolved": null,
     "outcome": null,

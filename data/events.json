@@ -2336,5 +2336,63 @@
     "t": "Taiwan's Weighted Index closed -5.07% (38,886.28 vs Dec4's 40,963.46, Yahoo ^TWII) with TSMC -5.31% (2,140 vs 2,280, Yahoo 2330.TW), while US premarket showed NVDA -5.5%, CRWV -6.6%, MU -5.7% and AMD -4.8% (Yahoo 1m chart, 13:07 UTC) -- a continuation of Friday's OpenAI-revenue-stall selloff into Monday's Asia session and US premarket, with no new overnight catalyst found.",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?range=5d&interval=1d",
     "tag": null
+  },
+  {
+    "date": "2026-12-07",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "A5",
+      "A6"
+    ],
+    "t": "NVDA closed -5.72% to $130.87 (-46.23% from its Oct6 high) and SOX -3.96% to 8,991.85 (-38.64% from its Jun22 high), a third straight session of AI-complex selling into the Dec9 FOMC decision. NVDA's two separate >5% down closes in the trailing week (Dec4 -7.81%, Dec7 -5.72%) flip A6 from yellow to red; VIX's second consecutive close above 20 (23.26, after Dec4's 21.67) confirms A5's hysteresis flip from green to yellow.",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA",
+    "tag": null
+  },
+  {
+    "date": "2026-12-07",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "F5"
+    ],
+    "t": "CME and Kalshi now price roughly 94-95% odds of a 25bp Fed hike at the Dec9 FOMC decision (to 4.00-4.25%), up sharply from the ~70% odds this tracker had been carrying since the Nov framework note. The 2-year Treasury yield (4.79%, Dec7) minus the current 3.875% FOMC midpoint stays at +91.5bp (F5 red); a hike would raise the midpoint to 4.125%, which could pull the spread back under the 75bp red line depending on where the 2-year trades after the decision.",
+    "url": "https://kalshi.com/markets/kxfeddecision/fed-meeting/kxfeddecision-26dec",
+    "tag": null
+  },
+  {
+    "date": "2026-12-07",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "E3"
+    ],
+    "t": "Polymarket's 'AI bubble burst by Dec31 2026?' market rose to 35.15% Yes (from 25.75% Dec4) and its 'by Jun30 2027?' market to 58.5% (from 44.5%), while aibubblemonitor.com eased to 43.6 'Neutral' (from 46.3) and aibubble.watch held roughly flat at 82 'Extreme' (from 83) -- only one of the three live-read trackers deteriorated, flipping E3 back from yellow to green.",
+    "url": "https://gamma-api.polymarket.com/events?slug=ai-bubble-burst-by",
+    "tag": null
+  },
+  {
+    "date": "2026-12-07",
+    "type": "opinion",
+    "tier": "T2",
+    "signals": [
+      "B3",
+      "G3"
+    ],
+    "t": "Lawmakers described Jensen Huang's Dec1 closed-door House Foreign Affairs/China Select Committee testimony as exposing a 'widening probe' into alleged chip diversion to China; Rep. Gregory Meeks said Huang acknowledged for the first time that some chips (not confirmed as Nvidia's own) reached China. A further transcribed interview is set for Dec17 and a Senate Banking hearing is pending; no SEC enforcement action or company statement was found. Nvidia's Q3 FY27 10-Q remains unfiled roughly a month past its Dec4 deadline.",
+    "url": "https://www.koreatimes.co.kr/world/20261203/jensen-huang-faces-a-widening-probe-as-livid-lawmakers-demand-answers",
+    "tag": "[unverified SEC-probe linkage]"
+  },
+  {
+    "date": "2026-12-07",
+    "type": "hard",
+    "tier": "T3",
+    "signals": [
+      "C4",
+      "E4"
+    ],
+    "t": "IREN priced a combined $3.6bn equity-and-convertible-note offering on Dec3 (private converts: $1bn due 2032 at 0.25%, $1bn due 2033 at 1.00%, a 32.5% conversion premium -- a premium, not a discount). Too recent for a first-week secondary-trading read under C4; not treated as an E4 trigger absent a clear discount.",
+    "url": "https://decrypt.co/368028/bitcoin-miner-iren-3-billion-convertible-notes-offering-ai-ambitions-grow",
+    "tag": null
   }
 ]

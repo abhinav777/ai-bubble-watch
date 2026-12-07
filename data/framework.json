@@ -373,7 +373,7 @@
     },
     {
       "when": "Dec 9",
-      "what": "FOMC. Futures price roughly 70% odds of a hike (F5)."
+      "what": "FOMC. CME/Kalshi now price roughly 94-95% odds of a 25bp hike (to 4.00-4.25%), up from the ~70% this tracker had carried (F5, concern c67)."
     },
     {
       "when": "Dec 10",
@@ -624,6 +624,26 @@
         "D4"
       ],
       "t": "A3 straight session of AI-complex recovery (SOX +3.90% to 10,002.29, first close above 10,000 since mid-October; AMD +7.14%, Micron +5.78%, SoftBank +8.74%) coincided with Jensen Huang's Dec1 closed-door House testimony, which denied giving sensitive data to Alice Huang and produced no SEC-probe escalation. A4 (rotation) flips red to yellow: NVDA alone still lags RSP by 23.2pts over 20 sessions, but AMD and Broadcom now sit at or above RSP and Micron's lag narrowed to under 3pts -- the AI-leader cohort is no longer uniformly lagging. Separately, Census BTOS's newest cycle (202624) printed 24.6%, down from 25.0% and only matching an earlier cycle, flipping D4 green to yellow as the three-cycle adoption trend plateaus. Reds fall from 5 to 4 (A1, A2, B5, C1); yellows rise from 9 to 11; greens fall from 11 to 10. US HY OAS posted its first sub-350bp close (348bp, Dec2) but needs a second to flip C3 green. Stage holds at 1 (price break) with credit stress carried by Oracle's still-unconfirmed CDS print, now unconfirmed for a 20th-plus straight run; macro amplifier stays HIGH; circularity stays HIGH. Project Jupiter's Dec7 hearing was vacated again with no new date, resolving concern c53; the ~Dec3 BTOS calendar item resolved and is replaced by ~Dec17's next cycle."
+    },
+    {
+      "date": "2026-12-04",
+      "signals": [
+        "D1",
+        "A1",
+        "A2",
+        "A6",
+        "C5"
+      ],
+      "t": "A Wall Street Journal report (via CNBC) that OpenAI's annualized revenue stalled near $50bn at the end of November -- roughly flat for two months and about 20% below its internal Q4 target -- triggered a broad AI-complex selloff and flips D1 from yellow to red, moving the Stage from 1 to 3. NVDA fell 7.81% to $138.81 (-41.98% from high), SOX fell 6.40% to 9,362.48 (-36.03%), Oracle -9.44%, CoreWeave -12.23%, VIX +17.4% to 21.67 (first close back above 20). Reds rise to 5 (A1, A2, B5, C1, D1); macro amplifier and circularity both hold HIGH."
+    },
+    {
+      "date": "2026-12-07",
+      "signals": [
+        "A5",
+        "A6",
+        "E3"
+      ],
+      "t": "A third straight session of AI-complex selling (NVDA -5.72% to $130.87, -46.2% from high; SOX -3.96% to 8,991.85, -38.6% from high) extended Friday's OpenAI-revenue-stall rout into the run-up to the Dec9 FOMC decision, where CME/Kalshi now price roughly 95% hike odds (up from the ~70% this tracker had carried). Two signals flipped on mechanics rather than new facts: A6 (single-day rout) moved yellow to red as NVDA posted a second >5% down day inside the trailing week (Dec4 -7.81%, Dec7 -5.72%), and A5 (VIX) confirmed its hysteresis flip to yellow on a second close above 20 (23.26, after Dec4's 21.67). E3 flipped back from yellow to green: Polymarket's burst-odds markets jumped again but aibubblemonitor.com eased and aibubble.watch held flat, so only one of three trackers deteriorated. Reds rise from 5 to 6 (A1, A2, A6, B5, C1, D1); yellows fall from 12 to 11; greens hold at 8. Jensen Huang's Dec1 closed-door House testimony was reported as exposing a 'widening probe' (partial materialization of concern c60), and NVDA's 20-session lag vs RSP widened past 25pts with AMD also turning negative, though AVGO stayed ahead (partial materialization of concern c64). Stage holds at 3 with credit stress carried by Oracle's still-unconfirmed CDS print; macro amplifier and circularity both hold HIGH."
     }
   ],
   "circularity": {
