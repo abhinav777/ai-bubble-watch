@@ -6,9 +6,9 @@
     "as_of": "close"
   },
   "overnight": {
-    "last_run_utc": "2026-12-07T13:08:10Z",
-    "date": "2026-12-07",
+    "last_run_utc": "2026-12-08T13:09:21Z",
+    "date": "2026-12-08",
     "result": "alert",
-    "note": "ALERT: TWII -5.07% (Dec7 close), TSMC -5.31%; NVDA/CRWV/MU/AMD premarket -5 to -7%, extending Fri's OpenAI-revenue rout. Bears on A6, concern c64."
+    "note": "ALERT: SoftBank (9984.T) +7.52% Dec8 Tokyo close vs Dec7 (3127->3362); no T1-T3 catalyst found, mechanical AI-complex rebound. Bears on C4."
   }
 }

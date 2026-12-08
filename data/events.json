@@ -2394,5 +2394,16 @@
     "t": "IREN priced a combined $3.6bn equity-and-convertible-note offering on Dec3 (private converts: $1bn due 2032 at 0.25%, $1bn due 2033 at 1.00%, a 32.5% conversion premium -- a premium, not a discount). Too recent for a first-week secondary-trading read under C4; not treated as an E4 trigger absent a clear discount.",
     "url": "https://decrypt.co/368028/bitcoin-miner-iren-3-billion-convertible-notes-offering-ai-ambitions-grow",
     "tag": null
+  },
+  {
+    "date": "2026-12-08",
+    "type": "overnight",
+    "tier": "T1",
+    "signals": [
+      "C4"
+    ],
+    "t": "SoftBank Group (9984.T) closed Tokyo trading at ¥3,362, up 7.52% from Dec7's ¥3,127 close (Yahoo chart API, same-day). No dated T1-T3 report of SoftBank-specific news was found; the move looks like a mechanical rebound alongside a broader but milder Asia bounce (Nikkei +0.65%, KOSPI +2.00%, SK Hynix +2.92%, Taiwan Weighted +0.23%, TSMC -0.47%), bearing loosely on C4 (SoftBank's OpenAI-stake bond).",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/9984.T",
+    "tag": null
   }
 ]
