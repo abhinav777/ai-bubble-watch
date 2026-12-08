@@ -2209,7 +2209,7 @@
       "A1",
       "A2"
     ],
-    "t": "SoftBank Group (9984.T) closed Tokyo trading Dec3 up 8.74% to \u00a53,409 and South Korea's Kospi closed up 3.17% to 5,518.27 (Yahoo chart API), both crossing the overnight watch's single-name (7%) and Asian-index (3%) alert thresholds, even as NVDA traded roughly 2.9% lower premarket ($147.31 vs Dec2's $151.72 close) amid a same-day AP wire citing a widening SEC inquiry into Nvidia. This bears on Pillar A's price read (A1 NVDA, A2 SOX) and on the OpenAI-funding watch (G1/D1), since SoftBank is OpenAI's largest outside investor and its rally diverges from NVDA's own pre-market weakness tied to open concern c50 (SEC Nvidia probe, deadline Jan4 2027).",
+    "t": "SoftBank Group (9984.T) closed Tokyo trading Dec3 up 8.74% to ¥3,409 and South Korea's Kospi closed up 3.17% to 5,518.27 (Yahoo chart API), both crossing the overnight watch's single-name (7%) and Asian-index (3%) alert thresholds, even as NVDA traded roughly 2.9% lower premarket ($147.31 vs Dec2's $151.72 close) amid a same-day AP wire citing a widening SEC inquiry into Nvidia. This bears on Pillar A's price read (A1 NVDA, A2 SOX) and on the OpenAI-funding watch (G1/D1), since SoftBank is OpenAI's largest outside investor and its rally diverges from NVDA's own pre-market weakness tied to open concern c50 (SEC Nvidia probe, deadline Jan4 2027).",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/9984.T?range=5d&interval=1d&includePrePost=true",
     "tag": null
   },
@@ -2404,6 +2404,39 @@
     ],
     "t": "SoftBank Group (9984.T) closed Tokyo trading at ¥3,362, up 7.52% from Dec7's ¥3,127 close (Yahoo chart API, same-day). No dated T1-T3 report of SoftBank-specific news was found; the move looks like a mechanical rebound alongside a broader but milder Asia bounce (Nikkei +0.65%, KOSPI +2.00%, SK Hynix +2.92%, Taiwan Weighted +0.23%, TSMC -0.47%), bearing loosely on C4 (SoftBank's OpenAI-stake bond).",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/9984.T",
+    "tag": null
+  },
+  {
+    "date": "2026-12-08",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "C3"
+    ],
+    "t": "US HY OAS printed 363bp (Dec7, FRED's fredgraph.csv fallback; the API's secret injection failed again), a second straight close above 350bp after Dec4's 355bp. This resolves concern c52 as 'did_not': the Dec2-3 dip to 348bp did not hold as a durable reversal of Nov20's widening, though the level stays inside the 350-500bp yellow band.",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+    "tag": null
+  },
+  {
+    "date": "2026-12-08",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "D4"
+    ],
+    "t": "Census Bureau BTOS National.xlsx, read directly, confirms Question 7 ('used SI/AI in the last two weeks,' Answer 'Yes') at 24.2% (cycle 202622), 25.0% (202623) and 24.6% (202624, latest) -- a plateau around 24.5-25% rather than a clear three-cycle rise or fall. Next cycle (202625) due ~Dec17.",
+    "url": "https://www.census.gov/hfp/btos/downloads/National.xlsx",
+    "tag": null
+  },
+  {
+    "date": "2026-12-08",
+    "type": "framework",
+    "tier": "T1",
+    "signals": [
+      "E3"
+    ],
+    "t": "boomorbubble.ai's public gauges API has been permanently retired: it now returns 'This dashboard has been retired. Updates have moved to the AI Investment Brief,' pointing to investmentbrief.ai. That domain is blocked at this session's network proxy, so this composite tracker can no longer be refreshed; its last reading (0 red gauges, 'Boom,' 2026-11-03) is carried stale indefinitely, and E3 is now scored on the two remaining live trackers (aibubble.watch, aibubblemonitor.com) plus Polymarket.",
+    "url": "https://boomorbubble.ai/api/gauges",
     "tag": null
   }
 ]

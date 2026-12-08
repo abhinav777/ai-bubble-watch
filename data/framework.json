@@ -644,6 +644,11 @@
         "E3"
       ],
       "t": "A third straight session of AI-complex selling (NVDA -5.72% to $130.87, -46.2% from high; SOX -3.96% to 8,991.85, -38.6% from high) extended Friday's OpenAI-revenue-stall rout into the run-up to the Dec9 FOMC decision, where CME/Kalshi now price roughly 95% hike odds (up from the ~70% this tracker had carried). Two signals flipped on mechanics rather than new facts: A6 (single-day rout) moved yellow to red as NVDA posted a second >5% down day inside the trailing week (Dec4 -7.81%, Dec7 -5.72%), and A5 (VIX) confirmed its hysteresis flip to yellow on a second close above 20 (23.26, after Dec4's 21.67). E3 flipped back from yellow to green: Polymarket's burst-odds markets jumped again but aibubblemonitor.com eased and aibubble.watch held flat, so only one of three trackers deteriorated. Reds rise from 5 to 6 (A1, A2, A6, B5, C1, D1); yellows fall from 12 to 11; greens hold at 8. Jensen Huang's Dec1 closed-door House testimony was reported as exposing a 'widening probe' (partial materialization of concern c60), and NVDA's 20-session lag vs RSP widened past 25pts with AMD also turning negative, though AVGO stayed ahead (partial materialization of concern c64). Stage holds at 3 with credit stress carried by Oracle's still-unconfirmed CDS print; macro amplifier and circularity both hold HIGH."
+    },
+    {
+      "date": "2026-12-08",
+      "signals": [],
+      "t": "A mechanically quiet session: all 25 Pillar A-E signals held their prior color (6 red, 11 yellow, 8 green); Stage holds at 3, amplifier and circularity both hold HIGH. Equities staged a broad relief rally into tomorrow's Dec9 FOMC decision (SPX +0.48%, NDX +0.90%, VIX falling a second session to 21.83) while NVDA and SOX stayed roughly flat. US HY OAS posted its first fresh print since Dec4 (363bp, Dec7), a second straight close above 350bp that resolves concern c52 (did_not). Census BTOS, read directly, confirms a 24.2/25.0/24.6% three-cycle plateau. boomorbubble.ai's public API was permanently retired this run ('moved to the AI Investment Brief'); its replacement domain is blocked at the proxy, so it is now carried stale indefinitely and E3 is scored on the two remaining live trackers plus Polymarket."
     }
   ],
   "circularity": {

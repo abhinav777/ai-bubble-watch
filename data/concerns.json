@@ -743,10 +743,10 @@
     ],
     "resolve_if": "FRED's BAMLH0A0HYM2 series (API or fredgraph.csv fallback)",
     "deadline": "2026-12-08",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "did_not",
+    "resolved": "2026-12-08",
+    "outcome": "US HY OAS did not fall back under 350bp durably within the window: after Nov20's 376bp print, it dipped to 348bp on Dec2-3 but rose back to 355bp (Dec4) and 363bp (Dec7, the latest confirmed print), staying above 350bp on net.",
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2"
   },
   {
     "id": "c53",
