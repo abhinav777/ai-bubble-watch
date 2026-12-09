@@ -2209,7 +2209,7 @@
       "A1",
       "A2"
     ],
-    "t": "SoftBank Group (9984.T) closed Tokyo trading Dec3 up 8.74% to ¥3,409 and South Korea's Kospi closed up 3.17% to 5,518.27 (Yahoo chart API), both crossing the overnight watch's single-name (7%) and Asian-index (3%) alert thresholds, even as NVDA traded roughly 2.9% lower premarket ($147.31 vs Dec2's $151.72 close) amid a same-day AP wire citing a widening SEC inquiry into Nvidia. This bears on Pillar A's price read (A1 NVDA, A2 SOX) and on the OpenAI-funding watch (G1/D1), since SoftBank is OpenAI's largest outside investor and its rally diverges from NVDA's own pre-market weakness tied to open concern c50 (SEC Nvidia probe, deadline Jan4 2027).",
+    "t": "SoftBank Group (9984.T) closed Tokyo trading Dec3 up 8.74% to \u00a53,409 and South Korea's Kospi closed up 3.17% to 5,518.27 (Yahoo chart API), both crossing the overnight watch's single-name (7%) and Asian-index (3%) alert thresholds, even as NVDA traded roughly 2.9% lower premarket ($147.31 vs Dec2's $151.72 close) amid a same-day AP wire citing a widening SEC inquiry into Nvidia. This bears on Pillar A's price read (A1 NVDA, A2 SOX) and on the OpenAI-funding watch (G1/D1), since SoftBank is OpenAI's largest outside investor and its rally diverges from NVDA's own pre-market weakness tied to open concern c50 (SEC Nvidia probe, deadline Jan4 2027).",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/9984.T?range=5d&interval=1d&includePrePost=true",
     "tag": null
   },
@@ -2402,7 +2402,7 @@
     "signals": [
       "C4"
     ],
-    "t": "SoftBank Group (9984.T) closed Tokyo trading at ¥3,362, up 7.52% from Dec7's ¥3,127 close (Yahoo chart API, same-day). No dated T1-T3 report of SoftBank-specific news was found; the move looks like a mechanical rebound alongside a broader but milder Asia bounce (Nikkei +0.65%, KOSPI +2.00%, SK Hynix +2.92%, Taiwan Weighted +0.23%, TSMC -0.47%), bearing loosely on C4 (SoftBank's OpenAI-stake bond).",
+    "t": "SoftBank Group (9984.T) closed Tokyo trading at \u00a53,362, up 7.52% from Dec7's \u00a53,127 close (Yahoo chart API, same-day). No dated T1-T3 report of SoftBank-specific news was found; the move looks like a mechanical rebound alongside a broader but milder Asia bounce (Nikkei +0.65%, KOSPI +2.00%, SK Hynix +2.92%, Taiwan Weighted +0.23%, TSMC -0.47%), bearing loosely on C4 (SoftBank's OpenAI-stake bond).",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/9984.T",
     "tag": null
   },
@@ -2437,6 +2437,53 @@
     ],
     "t": "boomorbubble.ai's public gauges API has been permanently retired: it now returns 'This dashboard has been retired. Updates have moved to the AI Investment Brief,' pointing to investmentbrief.ai. That domain is blocked at this session's network proxy, so this composite tracker can no longer be refreshed; its last reading (0 red gauges, 'Boom,' 2026-11-03) is carried stale indefinitely, and E3 is now scored on the two remaining live trackers (aibubble.watch, aibubblemonitor.com) plus Polymarket.",
     "url": "https://boomorbubble.ai/api/gauges",
+    "tag": null
+  },
+  {
+    "date": "2026-12-09",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "F5"
+    ],
+    "t": "The Fed hiked the fed funds target range 25bp to 4.00-4.25% (midpoint 4.125%) at the Dec9 FOMC meeting, as ~95% priced-in odds implied (federalreserve.gov itself blocked at this proxy; relying on T2 wire corroboration). The 2-year Treasury eased to 4.78% (Dec9, Treasury CSV, same-day), 65.5bp over the new midpoint -- below F5's 75bp red line, though hysteresis holds the color red for one more session pending a second confirming close.",
+    "url": "https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/",
+    "tag": null
+  },
+  {
+    "date": "2026-12-09",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "C4",
+      "C5",
+      "E4"
+    ],
+    "t": "CoreWeave priced a $3bn stock-and-warrant private placement to Jane Street at $60/share off a Dec7 S-3ASR shelf (a 25% headline premium to Friday's close, though $95-strike warrants imply 17.6-21% dilution), plus a $4.3bn delayed-draw term loan, to fund its AI backlog through 2027; the equity tranche was expected to close Dec9. Several outlets frame it as a rescue financing rather than a vote of confidence.",
+    "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Advances-Financing-Strategy-to-Fund-Existing-Backlog-Through-2027/default.aspx",
+    "tag": "long-AI incentive"
+  },
+  {
+    "date": "2026-12-09",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "G3",
+      "B3"
+    ],
+    "t": "Stronger (AP-sourced, via ny1.com) corroboration of Nvidia's Dec4 NT 10-Q: the company disclosed material weaknesses in internal control over financial reporting (failure to set an appropriate 'tone at the top'; senior managers not reporting relationships per the conflict-of-interest policy) tied to the independent board investigation (opened Nov8) into CEO Jensen Huang's ties to a former Megaspeed International executive and possible export-control violations. The 5-day filing extension lapses today, Dec9; no confirmation was found either way of whether the actual 10-Q was filed by day's end.",
+    "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/04/nvidia-misses-an-sec-deadline-for-a-quarterly-report-as-it-investigates-jensen-huangs-affairs",
+    "tag": null
+  },
+  {
+    "date": "2026-12-09",
+    "type": "hard",
+    "tier": "T3",
+    "signals": [
+      "B4"
+    ],
+    "t": "Micron closed +11.1% to $739.08, the day's single largest AI-complex move; TrendForce's Dec1 report (3Q26 global DRAM revenue +24.5% QoQ to over $192.6bn) projects 4Q26 DRAM contract prices +10-15% QoQ and combined DRAM+HBM +15-20% QoQ, with HBM contract prices potentially up 70-140% in 2027 -- consistent with, but not independently confirmed as, today's specific catalyst.",
+    "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html",
     "tag": null
   }
 ]

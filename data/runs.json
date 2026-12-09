@@ -13978,5 +13978,226 @@
     },
     "run_url": "https://github.com/abhinav777/ai-bubble-watch/commit/60dd825",
     "brief": "briefs/2026-12-08.md"
+  },
+  {
+    "date": "2026-12-09",
+    "as_of": "close",
+    "close_date": "2026-12-09",
+    "stage": 3,
+    "stage_label": "Revenue miss (Stage 3), with credit stress in the leveraged layer",
+    "credit_stress": true,
+    "reds": 6,
+    "yellows": 11,
+    "greens": 8,
+    "amplifier": "HIGH",
+    "amplifier_note": "Unchanged at HIGH: 2 red (F3, F5) / 2 yellow (F1, F4) / 1 green (F2). The Fed hiked 25bp today to 4.00-4.25% (midpoint 4.125%); the 2-year (4.78%, Dec9 Treasury CSV) now sits 65.5bp over the new midpoint, below F5's 75bp red line for the first time since early November -- but hysteresis keeps F5 red pending a second confirming close (resolves concern c67). F3 stays red on the carried Nov12 tailed-auction trigger; no new 10y/30y auction result was found by concern c45's Dec9 deadline (now expired; a 30-year auction is due Dec10, tracked by new concern c69). FRED's API failed again (secret injection); fredgraph.csv and the Treasury CSVs carried the load.",
+    "circularity": "HIGH",
+    "circularity_note": "Unchanged at HIGH (G1 green; G2, G4 yellow; G3 stays not-yet-scorable). Nvidia's extended 10-Q deadline lapsed today with no confirmation found of an actual filing; its Dec4 NT 10-Q disclosure of material weaknesses tied to the Huang-matter board investigation (export-control review) is now better corroborated (AP via ny1.com, T2) but doesn't itself carry the DSO/concentration data G3 needs. No new frontier-lab funding event found today.",
+    "read": "A quiet day for the scoreboard but a newsy one underneath it: all 25 Pillar A-E signals and all four scorable Pillar G signals held their prior color, so Stage holds at 3 (D1 red) with credit stress flagged (C1 red, unconfirmed), and both the macro amplifier and circularity hold HIGH. The Fed hiked 25bp as expected (to 4.00-4.25%, midpoint 4.125%), and equities rallied into and through the decision -- SPX flat at 7,258.07, NDX +0.60% to 26,852.44, SOX +3.29% to 9,228.14, VIX falling a third straight session to 20.73 from 21.83 -- while NVDA (+2.28% to $132.82, -44.48% from its Oct6 high) and Micron (+11.1% to $739.08, on firming DRAM/HBM pricing per TrendForce) led; MSFT was the lone large-cap decliner (-3.98%). The 2-year Treasury's post-hike level (4.78%) now sits only 65.5bp over the new policy midpoint, below F5's 75bp red line, resolving concern c67 -- though F5 itself stays red one more session under the hysteresis rule. CoreWeave priced a $3bn stock-and-warrant placement to Jane Street (25% headline premium, but $95-strike warrants imply up to 21% dilution) plus a $4.3bn term loan to fund its backlog through 2027, confirming concern c68; it's read here as liquidity-positive but dilution-heavy, not enough on its own to move C4, C5 or E4. Nvidia's Dec4 material-weakness disclosure (tied to the Huang-matter board investigation and an export-control review) gained stronger (AP) corroboration, and its extended 10-Q deadline lapsed today with no filing confirmation found either way -- concern c66 stays open. No capex cuts, data-center pauses, down rounds, confirmed credit defaults, or new frontier-lab funding rounds were found today; TSMC's November revenue and the Dec10 30-year Treasury auction are tomorrow's scheduled catalysts.",
+    "changed": [],
+    "signals": {
+      "A1": {
+        "c": "R",
+        "v": "NVDA $132.82 (Dec9, +2.28% day), -44.48% from $239.24 (Oct6) high"
+      },
+      "A2": {
+        "c": "R",
+        "v": "SOX 9,228.14 (Dec9, +3.29% day), -36.94% from 14,634.72 (Jun22) high"
+      },
+      "A3": {
+        "c": "Y",
+        "v": "NDX 26,852.44 (Dec9, +0.60% day), -14.00% from 31,224.47 (Oct6) high"
+      },
+      "A4": {
+        "c": "Y",
+        "v": "20-session (Nov10-Dec9) returns vs RSP (-1.19%): NVDA -21.36% (-20.2pts, severe laggard); AMD -15.02% (-13.8pts, laggard); AVGO -4.70% (-3.5pts, mild lag); MU +1.93% (+3.1pts, ahead) -- cohort stays split rather than uniformly ahead or uniformly lagging"
+      },
+      "A5": {
+        "c": "Y",
+        "v": "VIX 20.73 (Dec9, -5.04% day), a third straight pullback but still above the 20 line"
+      },
+      "A6": {
+        "c": "R",
+        "v": "Carried: the trailing 5-trading-day window (Dec3,4,7,8,9) still contains two >5% NVDA down closes (Dec4 -7.81%, Dec7 -5.72%); no new single-day rout today"
+      },
+      "B1": {
+        "c": "G",
+        "v": "Carried: no new hyperscaler capex guidance; next due late Jan/early Feb 2027"
+      },
+      "B2": {
+        "c": "Y",
+        "v": "Carried: Project Jupiter's Nov23 decision deadline was waived by mutual agreement and a Dec7 hearing postponed; the NM Supreme Court stay remains in effect; no permit decision and no company-confirmed pause found"
+      },
+      "B3": {
+        "c": "G",
+        "v": "Carried: Nvidia's Nov17 Q3 FY27 beat-and-raise ($115.8bn revenue, +103% YoY, vs ~$108bn consensus) stands; no new earnings since"
+      },
+      "B4": {
+        "c": "G",
+        "v": "Carried and reinforced: TSMC's October revenue (+59.7% YoY, record) stands; November revenue not yet released (due ~Dec10, concern c70). TrendForce's Dec1 report projects 4Q26 DRAM contract prices +10-15% QoQ and HBM +70-140% in 2027; Micron closed +11.1% to $739.08 today, consistent with firm memory pricing though the exact causal link to today's print is unconfirmed"
+      },
+      "B5": {
+        "c": "R",
+        "v": "Carried: Texas's Abbott-ordered ERCOT/PUCT grid-connection freeze remains in place even as TCEQ's separate environmental-permit pause has ended (per a Foley.com December title/metadata, page itself blocked at the proxy); ERCOT owes PUCT two reports by Dec10, PUCT takes them up Dec17"
+      },
+      "C1": {
+        "c": "R",
+        "v": "Carried, UNCONFIRMED for a 26th-plus straight run: a single T4 aggregator (roic.ai) claims 384.87bp (Dec4) citing Reuters without an openable original; no directly-opened T1-T3 source gives a dated December print; sec.gov, cnbc.com, bloomberg.com, reuters.com, apnews.com, foley.com, and federalreserve.gov all remain unreachable at the proxy"
+      },
+      "C2": {
+        "c": "G",
+        "v": "whalequant.io's HY-tech-minus-10y spread: 3.46% as of Dec8 (Tech HY 8.47% minus 10y 5.01%), a fourth confirmed close under 3.5%"
+      },
+      "C3": {
+        "c": "Y",
+        "v": "FRED's fredgraph.csv fallback (API secret-injection failed again): 360bp (Dec8), a third straight close above 350bp; stays inside the 350-500bp yellow band"
+      },
+      "C4": {
+        "c": "Y",
+        "v": "Carried, plus CoreWeave's new $3bn Jane Street stock-and-warrant placement and $4.3bn term loan (concern c68, resolved materialized) and IREN's Dec3 convertible -- both too recent for a first-week secondary read"
+      },
+      "C5": {
+        "c": "Y",
+        "v": "CoreWeave equity $46.94 (Dec9, +4.6% day), -65.98% from its May6 high; new Jane Street financing secures liquidity through 2027 but is dilutive (up to 21%); conflicting, stale T4 bond-price claims (74.23 Nov25 vs 79.75 Nov2) neither clear the bar for a fresh confirmed <80 read -- stays yellow on the stock-drawdown leg"
+      },
+      "D1": {
+        "c": "R",
+        "v": "Carried: WSJ/CNBC's Dec4 report of OpenAI's ~$50bn stalled run-rate stands; no second independent corroborating source found today (concern c65, deadline Dec18)"
+      },
+      "D2": {
+        "c": "G",
+        "v": "Anthropic's ANT closed $118.47 (Dec9, +1.4% day), +42.7% above its $83 IPO price; no down round or cancelled tender found"
+      },
+      "D3": {
+        "c": "G",
+        "v": "Carried: GPU-rental prices stay firm-to-up on index measures; no December index update found (a T5 vendor claim of +9-15% since Aug is a lead only)"
+      },
+      "D4": {
+        "c": "Y",
+        "v": "Carried: Census BTOS's three latest cycles stay at 24.2% (202622), 25.0% (202623), 24.6% (202624) -- a plateau; next cycle (202625) due ~Dec17 (concern c63)"
+      },
+      "D5": {
+        "c": "Y",
+        "v": "Carried, plus an unverified T4 report of a vibe-coding startup ('Anything') shutting down Dec6: Rocket's planned Dec31 shutdown, Character.AI's Chapter11 sale, and Scale AI's Frontier Data cuts continue; still isolated/cluster-level, not a wave"
+      },
+      "E1": {
+        "c": "Y",
+        "v": "Carried: BofA's November FMS (tech overweight cut by the largest amount in 20 years, cash 3.6%) stands; December survey not yet published (concern c49)"
+      },
+      "E2": {
+        "c": "G",
+        "v": "GDELT's API failed on every attempt today (429 then connection resets; two retries, per policy); Google News RSS's 'AI bubble' query filled its 100-item cap over 6.42 days (Dec3 12:30-Dec9 22:41 UTC), ~1.14x the Sep15 baseline pace -- inside the <1.5x green band"
+      },
+      "E3": {
+        "c": "G",
+        "v": "Disagreeing: aibubble.watch rose to 83.7 'Extreme' (from 82.1 Dec8, read directly from its streamed score history) while Polymarket's 2026 burst-odds market eased sharply to 24.75% Yes (from 32.55% Dec8) and aibubblemonitor.com held roughly flat at 42.5 'Neutral' (from 42.6). boomorbubble.ai's API stays permanently retired; its reading is carried stale (0 red/'Boom', dated 2026-11-03) and no longer counted as a live tracker"
+      },
+      "E4": {
+        "c": "Y",
+        "v": "Carried: Oracle's Nov2 stock sale at $116 (~11% below reference) stays the operative discount; CoreWeave's new Jane Street placement priced at a 25% headline premium (not a discount) but with dilutive warrants, read as context rather than a fresh E4 trigger"
+      },
+      "F1": {
+        "c": "Y",
+        "v": "10yr 4.92% (Dec9, Treasury CSV, same-day; Yahoo ^TNX 4.937%) -- stays inside the 4.5-5.25% yellow band"
+      },
+      "F2": {
+        "c": "G",
+        "v": "MOVE 88.74 (Dec9, Yahoo ^MOVE, -5.11% day) -- stays below 100"
+      },
+      "F3": {
+        "c": "R",
+        "v": "Concern c45 expired at its Dec9 deadline with no new 10y/30y auction result found; a 30-year auction is due Dec10 (new concern c69). Term premium (THREEFYTP10) reads 0.9048% (Dec4, FRED CSV fallback), itself inside the 0.5-1.0% yellow band -- F3's red rests entirely on the carried Nov12 tailed-auction trigger"
+      },
+      "F5": {
+        "c": "R",
+        "v": "2-year yield 4.78% (Dec9, Treasury daily-yield-curve CSV, same-day) minus the new 4.125% FOMC midpoint (25bp hike today, to 4.00-4.25%) = +65.5bp -- below the 75bp red line for the first time since early November, but hysteresis keeps F5 red pending a second consecutive close below 75bp (resolves concern c67)"
+      },
+      "G1": {
+        "c": "G",
+        "v": "Carried: OpenAI's $11bn first tranche (closed Nov6 at $1.25T, outside-led) and Anthropic's completed IPO stand; no new frontier-lab funding event found today"
+      },
+      "G2": {
+        "c": "Y",
+        "v": "Carried: Microsoft's reported Oracle/neocloud capacity wind-down stands; OpenAI's revenue-stall report sharpens the commitments-vs-revenue gap without a company-confirmed deferral"
+      },
+      "G3": {
+        "c": "N",
+        "v": "Not yet scorable: Nvidia's extended 10-Q deadline lapsed today (Dec9) with no confirmation found either way of an actual filing; its Dec4 NT 10-Q material-weakness disclosure (Huang-matter board investigation, export-control review) is better corroborated today (AP/T2) but doesn't itself carry the DSO/concentration data G3 needs"
+      },
+      "G4": {
+        "c": "Y",
+        "v": "Carried: Anthropic's positive adjusted operating margin stands; OpenAI's reported revenue stall doesn't itself meet G4's 'quarterly revenue decline' R criterion since OpenAI files no quarterlies"
+      }
+    },
+    "market": {
+      "spx": 7258.07,
+      "ndx": 26852.44,
+      "sox": 9228.14,
+      "sox_dd": -36.94,
+      "nvda": 132.82,
+      "nvda_dd": -44.48,
+      "ndx_dd": -14.0,
+      "tnx": 4.937,
+      "vix": 20.73,
+      "hy_oas": 360,
+      "move": 88.74,
+      "term_premium": 0.9048,
+      "breakeven": 2.11,
+      "brent": 88.13,
+      "orcl": 99.35,
+      "crwv": 46.94
+    },
+    "trackers": {
+      "aibubble_watch": {
+        "v": 83.7,
+        "label": "Extreme",
+        "date": "2026-12-09",
+        "carried": false
+      },
+      "aibubblemonitor": {
+        "v": 42.5,
+        "label": "Neutral",
+        "date": "2026-12-09",
+        "carried": false
+      },
+      "boomorbubble": {
+        "v": 0,
+        "label": "Boom",
+        "date": "2026-11-03",
+        "carried": true
+      },
+      "polymarket_burst": {
+        "v": 24.75,
+        "v2027": 58.0,
+        "date": "2026-12-09",
+        "carried": false
+      }
+    },
+    "top": [
+      {
+        "kind": "HARD",
+        "t": "The Fed hiked 25bp to 4.00-4.25% (midpoint 4.125%) at the Dec9 FOMC meeting; the 2-year Treasury eased to 4.78% (same-day), 65.5bp over the new midpoint and below F5's 75bp red line for the first time since early November, resolving concern c67 (F5 itself stays red one more session under the hysteresis rule).",
+        "url": "https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/"
+      },
+      {
+        "kind": "HARD",
+        "t": "CoreWeave priced a $3bn stock-and-warrant private placement to Jane Street at $60/share (25% headline premium, but $95-strike warrants imply up to 21% dilution) plus a $4.3bn delayed-draw term loan, off a Dec7 shelf, to fund its AI backlog through 2027 -- confirming concern c68; liquidity-positive but dilution-heavy.",
+        "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Advances-Financing-Strategy-to-Fund-Existing-Backlog-Through-2027/default.aspx"
+      },
+      {
+        "kind": "HARD",
+        "t": "Nvidia's Dec4 NT 10-Q disclosure of material weaknesses in internal controls, tied to the independent board investigation into CEO Jensen Huang's conduct and a possible export-control review, gained stronger (AP) corroboration today; the extended filing deadline lapsed Dec9 with no confirmation found of whether the actual 10-Q was filed.",
+        "url": "https://ny1.com/nyc/all-boroughs/ap-top-news/2026/12/04/nvidia-misses-an-sec-deadline-for-a-quarterly-report-as-it-investigates-jensen-huangs-affairs"
+      }
+    ],
+    "sources": {
+      "T1": 11,
+      "T2": 4,
+      "T3": 4,
+      "T4": 5,
+      "T5": 2
+    },
+    "run_url": null,
+    "brief": "briefs/2026-12-09.md"
   }
 ]

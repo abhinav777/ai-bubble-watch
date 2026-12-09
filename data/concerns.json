@@ -642,10 +642,10 @@
     ],
     "resolve_if": "The results of the next 10-year or 30-year Treasury auction, or 30 days passing without one",
     "deadline": "2026-12-09",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "expired",
+    "resolved": "2026-12-09",
+    "outcome": "No 10-year or 30-year Treasury auction result was found by the Dec9 deadline. A 30-year auction is now scheduled for Dec10, 2026 (tracked by new concern c69). F3 stays red on the carried Nov12 tailed-auction trigger; the term premium itself (THREEFYTP10) reads 0.9048% (Dec4, FRED CSV fallback after the API's secret-injection failure) -- still inside the 0.5-1.0% yellow band on its own, so F3's red rests entirely on the auction-tail trigger, not the term-premium level.",
+    "url": "briefs/2026-12-09.md"
   },
   {
     "id": "c46",
@@ -959,10 +959,10 @@
     ],
     "resolve_if": "The Treasury daily yield-curve CSV's 2-year close on or after Dec9, compared with the FOMC's new midpoint",
     "deadline": "2026-12-11",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "materialized",
+    "resolved": "2026-12-09",
+    "outcome": "The Fed hiked 25bp to 4.00-4.25% (midpoint 4.125%) on Dec9, as the ~95% priced-in odds implied (T2: CNBC, CBS News, Al Jazeera coverage of the decision; federalreserve.gov itself is blocked at this session's proxy). The 2-year Treasury fell to 4.78% (Dec9, Treasury daily-yield-curve CSV, same-day), 65.5bp over the new 4.125% midpoint -- below the 75bp red line. F5's color stays red for one more session under the hysteresis rule ('first close beyond threshold'); a second consecutive close below 75bp would flip it to yellow.",
+    "url": "https://www.cbsnews.com/news/fomc-meeting-fed-interest-rate-decision-december-2026/"
   },
   {
     "id": "c68",
@@ -974,6 +974,34 @@
     ],
     "resolve_if": "A directly-opened SEC EDGAR filing or T1-T3 wire story confirming or denying a new CoreWeave shelf/offering filing, or 14 days passing with neither",
     "deadline": "2026-12-21",
+    "status": "materialized",
+    "resolved": "2026-12-09",
+    "outcome": "Confirmed: CoreWeave filed an S-3ASR automatic shelf (Dec7, 2026) and priced a $3bn stock-and-warrant private placement to Jane Street at $60/share (a 25% headline premium to Friday Dec4's $47.94 close, though the deal's $95-strike warrants imply 17.6-21% potential dilution, which several outlets read as a rescue financing rather than a vote of confidence), alongside a $4.3bn delayed-draw term loan, to fund its AI backlog through 2027; the equity tranche was expected to close Dec9.",
+    "url": "https://investors.coreweave.com/news/news-details/2026/CoreWeave-Advances-Financing-Strategy-to-Fund-Existing-Backlog-Through-2027/default.aspx"
+  },
+  {
+    "id": "c69",
+    "opened": "2026-12-09",
+    "concern": "The Dec10 30-year Treasury auction (and any accompanying 10-year reopening) tails again -- extending F3's red and the macro amplifier's HIGH reading -- rather than being well-received, which would be the first step toward easing the amplifier",
+    "signals": [
+      "F3"
+    ],
+    "resolve_if": "The Dec10 Treasury auction's bid-to-cover and high-yield-vs-when-issued tail, from Treasury's own results or a T1-T3 wire/specialist report",
+    "deadline": "2026-12-12",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c70",
+    "opened": "2026-12-09",
+    "concern": "TSMC's November 2026 revenue (due ~Dec10) decelerates sharply from October's +59.7% YoY record, which would be the first supply-chain crack in B4 even as TrendForce's Dec1 report of rising DRAM/HBM contract prices (and Micron's +11.1% Dec9 surge) point the other way",
+    "signals": [
+      "B4"
+    ],
+    "resolve_if": "TSMC's own monthly revenue release (investor.tsmc.com) or a T1-T3 wire report of it",
+    "deadline": "2026-12-15",
     "status": "open",
     "resolved": null,
     "outcome": null,
