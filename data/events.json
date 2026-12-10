@@ -2485,5 +2485,16 @@
     "t": "Micron closed +11.1% to $739.08, the day's single largest AI-complex move; TrendForce's Dec1 report (3Q26 global DRAM revenue +24.5% QoQ to over $192.6bn) projects 4Q26 DRAM contract prices +10-15% QoQ and combined DRAM+HBM +15-20% QoQ, with HBM contract prices potentially up 70-140% in 2027 -- consistent with, but not independently confirmed as, today's specific catalyst.",
     "url": "https://www.trendforce.com/presscenter/news/20261201-13333.html",
     "tag": null
+  },
+  {
+    "date": "2026-12-10",
+    "type": "overnight",
+    "tier": "T1",
+    "signals": [
+      "B4"
+    ],
+    "t": "TSMC's November 2026 revenue (SEC Form 6-K filed Dec10) was NT$561.9bn, up 63.5% year over year from November 2025's NT$343.6bn -- an acceleration from October's 59.7% YoY pace, not the deceleration concern c70 was watching for. B4 stays green.",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000870/tsm-revenue20261210.htm",
+    "tag": null
   }
 ]
