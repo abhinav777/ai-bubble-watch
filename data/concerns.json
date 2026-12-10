@@ -511,10 +511,10 @@
     ],
     "resolve_if": "A court ruling, legislative action, ERCOT/PUCT decision, or a named project's grid-connection outcome",
     "deadline": "2026-12-10",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "did_not",
+    "resolved": "2026-12-10",
+    "outcome": "No legal reversal, formal end date, or named-project grid-connection decision was found by the Dec10 deadline; Texas's ERCOT/PUCT data-center grid-connection freeze remains in place and B5 stays red. Separately, a different top neocloud (Nscale) confirmed a construction pause today on financing grounds, unrelated to this Texas audit.",
+    "url": "briefs/2026-12-10.md"
   },
   {
     "id": "c37",
@@ -1002,6 +1002,37 @@
     ],
     "resolve_if": "TSMC's own monthly revenue release (investor.tsmc.com) or a T1-T3 wire report of it",
     "deadline": "2026-12-15",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c71",
+    "opened": "2026-12-10",
+    "concern": "Nscale closes the $30bn+ in debt and equity it needs to resume construction on Anthropic's West Virginia campus within 30 days, on terms that don't require Nvidia's credit backstop to convert into equity or vendor financing, and without Anthropic invoking its contract-termination right",
+    "signals": [
+      "B2",
+      "G2",
+      "G1"
+    ],
+    "resolve_if": "A confirmed financing close (or its specific terms), an Anthropic statement invoking or waiving termination, or 30 days passing with the pause unresolved",
+    "deadline": "2027-01-09",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c72",
+    "opened": "2026-12-10",
+    "concern": "A second top neocloud (CoreWeave, IREN, Nebius, Lambda, or similar) discloses its own construction pause, missed payment, or financing gap within 30 days of Nscale's Dec9 pause, which would confirm B2's new red as the start of a broader capex-cliff wave rather than a single company's financing problem",
+    "signals": [
+      "B2",
+      "C5"
+    ],
+    "resolve_if": "A company-confirmed pause, missed payment, or financing-gap disclosure at a second top neocloud, or 30 days passing with Nscale still the only instance",
+    "deadline": "2027-01-09",
     "status": "open",
     "resolved": null,
     "outcome": null,

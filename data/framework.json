@@ -368,16 +368,12 @@
   ],
   "calendar": [
     {
-      "when": "~Dec 10",
-      "what": "TSMC's November revenue release (B4)."
+      "when": "Dec 10-12",
+      "what": "Dec10's 30-year Treasury auction result not yet found; watch for its reception (F3, concern c69)."
     },
     {
-      "when": "Dec 10",
-      "what": "November CPI release (F4); October CPI (released Nov10) could not show a year-over-year change due to the 2025 shutdown data gap."
-    },
-    {
-      "when": "Dec 10",
-      "what": "30-year Treasury auction (F3, concern c69); TSMC November revenue, in the row above, also due this day."
+      "when": "~Jan 9, 2027",
+      "what": "Whether Nscale closes its $30bn+ financing for Anthropic's West Virginia campus on clean terms (concern c71), and whether a second top neocloud discloses its own pause or financing gap (concern c72)."
     },
     {
       "when": "Mid-Dec",
@@ -386,6 +382,14 @@
     {
       "when": "~Dec 17",
       "what": "Next Census BTOS cycle (202625) -- tests whether D4's Dec3 plateau (24.6%) extends or reverses (concern c63)."
+    },
+    {
+      "when": "Dec 17",
+      "what": "Micron's fiscal Q1 earnings -- next supply-chain read on memory pricing and China-export exposure (B4)."
+    },
+    {
+      "when": "Dec 18",
+      "what": "Concern c65 (second OpenAI revenue-stall corroboration) and c66 (Nvidia's overdue 10-Q) deadlines."
     }
   ],
   "changelog": [
@@ -649,6 +653,14 @@
       "date": "2026-12-08",
       "signals": [],
       "t": "A mechanically quiet session: all 25 Pillar A-E signals held their prior color (6 red, 11 yellow, 8 green); Stage holds at 3, amplifier and circularity both hold HIGH. Equities staged a broad relief rally into tomorrow's Dec9 FOMC decision (SPX +0.48%, NDX +0.90%, VIX falling a second session to 21.83) while NVDA and SOX stayed roughly flat. US HY OAS posted its first fresh print since Dec4 (363bp, Dec7), a second straight close above 350bp that resolves concern c52 (did_not). Census BTOS, read directly, confirms a 24.2/25.0/24.6% three-cycle plateau. boomorbubble.ai's public API was permanently retired this run ('moved to the AI Investment Brief'); its replacement domain is blocked at the proxy, so it is now carried stale indefinitely and E3 is scored on the two remaining live trackers plus Polymarket."
+    },
+    {
+      "date": "2026-12-10",
+      "signals": [
+        "B2",
+        "F5"
+      ],
+      "t": "First Stage 4 (capex cliff) call of the tracker's life. Nscale, a neocloud building a $44.6bn, six-year data-center campus for Anthropic in West Virginia, paused construction after failing to close at least $30bn in debt and equity financing and stalled Nvidia credit-backstop talks; its IPO has slipped to roughly March 2027 at $16-19bn (Bloomberg, Dec9-10). That is a company-confirmed pause at a top neocloud -- B2's red criterion outright -- moving the Stage from 3 to 4 independent of B1's still-green hyperscaler guidance. The news coincided with the sharpest AI-complex selloff since Dec4 (NVDA -5.46% to $125.57, -48.4% from high; SOX -4.69% to 8,794.95, -40.0% from high; VIX +26.5% to 26.23), read here as downstream of the Nscale news plus a hawkish gloss on Wednesday's Fed hike rather than a separate catalyst. Partly offsetting: F5 confirmed its hysteresis flip from red to yellow on a second 2-year close 65.5bp over the new 4.125% FOMC midpoint, cutting the macro amplifier from HIGH to MEDIUM for the first time since mid-November; November CPI held flat at 3.7%/2.9%. Reds rise from 6 to 7, yellows fall from 11 to 10, greens hold at 8; circularity holds HIGH."
     }
   ],
   "circularity": {

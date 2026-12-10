@@ -2496,5 +2496,39 @@
     "t": "TSMC's November 2026 revenue (SEC Form 6-K filed Dec10) was NT$561.9bn, up 63.5% year over year from November 2025's NT$343.6bn -- an acceleration from October's 59.7% YoY pace, not the deceleration concern c70 was watching for. B4 stays green.",
     "url": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000870/tsm-revenue20261210.htm",
     "tag": null
+  },
+  {
+    "date": "2026-12-10",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "B2",
+      "G2"
+    ],
+    "t": "Nscale, a London-based AI neocloud building a $44.6bn, six-year data-center campus (Monarch, West Virginia) for Anthropic, paused construction after failing to close at least $30bn in debt and equity financing; talks with Nvidia over a credit-guarantee backstop for the project have dragged on unresolved, and Nscale's IPO has slipped to roughly March 2027 at a $16-19bn valuation, far below its earlier $30bn-plus target. Anthropic can terminate the contract if Nscale fails to secure financing or deliver capacity on schedule. First reported by Bloomberg Dec9-10, corroborated by TechCrunch and The Information's earlier reporting on the financing gap. B2 flips from yellow to red (company-confirmed pause at a top neocloud), moving the Stage from 3 to 4 (capex cliff).",
+    "url": "https://finance.yahoo.com/news/nscale-axes-1-65-billion-092442824.html",
+    "tag": null
+  },
+  {
+    "date": "2026-12-10",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "F5"
+    ],
+    "t": "The 2-year Treasury yield closed 4.78% for a second straight session (Dec10, Treasury CSV, same-day), 65.5bp over the Fed's new 4.125% midpoint (set at Dec9's 25bp hike) -- a second consecutive close below F5's 75bp red line, confirming the hysteresis flip from red to yellow and cutting the macro amplifier from HIGH to MEDIUM.",
+    "url": "https://home.treasury.gov/resource-center/data-chart-center/interest-rates/daily-treasury-rates.csv/2026/all?type=daily_treasury_yield_curve&field_tdr_date_value=2026&page&_format=csv",
+    "tag": null
+  },
+  {
+    "date": "2026-12-10",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "F4"
+    ],
+    "t": "November CPI (released Dec10, delayed BLS schedule) held flat at 3.7% headline YoY (matching September; October had no YoY reading due to the 2025 shutdown gap) with core at 2.9%; gasoline fell 8.6% for the month. F4 stays yellow.",
+    "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/",
+    "tag": null
   }
 ]

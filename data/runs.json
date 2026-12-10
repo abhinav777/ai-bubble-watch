@@ -14199,5 +14199,237 @@
     },
     "run_url": "https://github.com/abhinav777/ai-bubble-watch/commit/9c73499",
     "brief": "briefs/2026-12-09.md"
+  },
+  {
+    "date": "2026-12-10",
+    "as_of": "close",
+    "close_date": "2026-12-10",
+    "stage": 4,
+    "stage_label": "Capex cliff (Stage 4), with credit stress in the leveraged layer",
+    "credit_stress": true,
+    "reds": 7,
+    "yellows": 10,
+    "greens": 8,
+    "amplifier": "MEDIUM",
+    "amplifier_note": "Eased from HIGH to MEDIUM: 1 red (F3) / 3 yellow (F1, F4, F5) / 1 green (F2). F5 confirms its hysteresis flip from red to yellow: the 2-year Treasury closed 4.78% (Dec10, Treasury CSV, same-day) for a second straight session, 65.5bp over the Dec9 FOMC's new 4.125% midpoint, below the 75bp line on both closes (resolves concern c67's open half). F3 stays red on the carried Nov12 tailed-auction trigger; no Dec10 30-year auction result was found yet (concern c69, deadline Dec12). FRED's API failed again (secret injection); fredgraph.csv and the Treasury CSVs carried the load. November CPI (released today) held at 3.7% headline / 2.9% core, keeping F4 yellow.",
+    "circularity": "HIGH",
+    "circularity_note": "Unchanged at HIGH (G1 green; G2, G4 yellow; G3 stays not-yet-scorable -- Nvidia's 10-Q status past its Dec9 extended deadline remains unconfirmed either way, concern c66 open). Today's Nscale/Anthropic financing pause is a parallel circularity warning -- a top neocloud unable to close vendor-backed financing for a frontier-lab contract -- but sits outside G2's strict OpenAI-commitments scope, so G2 itself stays carried yellow rather than flipping on this alone.",
+    "read": "Nscale, a London-based neocloud building a $44.6bn, six-year data-center campus for Anthropic in West Virginia, paused construction after failing to close financing: it needs at least $30bn in debt and equity, talks with Nvidia over a credit-guarantee backstop have dragged on, and its IPO has slipped to a likely March 2027 window at $16-19bn, far below its $30bn target (Bloomberg, Dec9-10). That is a company-confirmed pause at a top neocloud, which is B2's red criterion outright and moves the Stage from 3 to 4 (capex cliff) under the framework's own rule, independent of B1's still-green hyperscaler guidance. It landed alongside the steepest AI-complex selloff since the Dec4 OpenAI-stall rout: NVDA fell 5.46% to $125.57 (-48.4% from its Oct6 high, its third >5% down day in the trailing week after Dec4 and Dec7), SOX fell 4.69% to 8,794.95 (-40.0% from high), AMD -6.94%, CRWV -6.41% to $43.93 (-68.2% from high), and VIX jumped 26.5% to 26.23 -- all read here as downstream of the Nscale news plus a hawkish gloss on Wednesday's Fed hike, not a separate catalyst. Partly offsetting: F5 (Fed path) confirmed its hysteresis flip from red to yellow on a second 2-year close 65.5bp over the new 4.125% midpoint, cutting the macro amplifier from HIGH to MEDIUM, and November CPI held flat at 3.7%/2.9% with no upside surprise. Polymarket's burst-odds markets spiked hard (2026 Yes to 63% from 24.75%; 2027 Yes to 77% from 58%) while aibubblemonitor.com was roughly flat and aibubble.watch eased, so E3 stays green on disagreement rather than flipping on sentiment alone. Net: reds rise from 6 to 7 (B2 newly added), yellows fall from 11 to 10, greens hold at 8; Stage moves from 3 to 4, credit stress still carried by Oracle's unconfirmed CDS print, amplifier eases to MEDIUM, circularity holds HIGH.",
+    "changed": [
+      {
+        "signal": "B2",
+        "from": "Y",
+        "to": "R",
+        "why": "Nscale (a top AI-infrastructure neocloud) paused construction on its West Virginia data-center campus for Anthropic's $44.6bn, six-year contract after failing to close $30bn+ in financing -- a company-confirmed pause at a top neocloud, B2's red criterion outright (Bloomberg, Dec9-10, corroborated by TechCrunch, The Information and multiple Yahoo/Bloomberg syndications)."
+      }
+    ],
+    "signals": {
+      "A1": {
+        "c": "R",
+        "v": "NVDA $125.57 (Dec10, -5.46% day), -48.40% from $243.37 (Oct6) high"
+      },
+      "A2": {
+        "c": "R",
+        "v": "SOX 8,794.95 (Dec10, -4.69% day), -39.99% from 14,655.29 (Jun22) high"
+      },
+      "A3": {
+        "c": "Y",
+        "v": "NDX 25,980.12 (Dec10, -3.25% day), -17.16% from 31,361.37 (Oct6) high -- stays inside the 10-20% yellow band"
+      },
+      "A4": {
+        "c": "Y",
+        "v": "20-session (Nov11-Dec10) returns vs RSP (-4.67%, itself down hard, not flat/up): NVDA -27.72% (-23.0pts); AMD -26.31% (-21.6pts); MU -12.51% (-7.8pts, mild lag); AVGO -6.53% (-1.9pts, roughly in line) -- cohort lags broadly but RSP's own sharp decline means this reads as a broad selloff rather than classic AI-to-broad-market rotation, so the red trigger's 'RSP flat/up' clause is not met"
+      },
+      "A5": {
+        "c": "Y",
+        "v": "VIX 26.23 (Dec10, +26.53% day) -- stays inside the 20-30 yellow band"
+      },
+      "A6": {
+        "c": "R",
+        "v": "Three separate NVDA closes below -5% now sit inside the trailing 5-session window (Dec4 -7.81%, Dec7 -5.72%, Dec10 -5.46%), comfortably past the 'two -5% days in a week' red bar"
+      },
+      "B1": {
+        "c": "G",
+        "v": "Carried: no new hyperscaler capex guidance found; next due late Jan/early Feb 2027"
+      },
+      "B2": {
+        "c": "R",
+        "v": "FLIP: Nscale paused construction on its West Virginia campus for Anthropic (the $44.6bn, six-year Monarch contract) after failing to close $30bn+ in debt/equity financing; Nvidia credit-backstop talks unresolved, IPO slipped to ~March 2027 at $16-19bn (Bloomberg, Dec9-10)"
+      },
+      "B3": {
+        "c": "G",
+        "v": "Carried: Nvidia's Nov17 Q3 FY27 beat-and-raise stands; no new earnings since"
+      },
+      "B4": {
+        "c": "G",
+        "v": "Carried and reinforced: TSMC's November revenue (SEC Form 6-K, Dec10) grew 63.5% YoY, accelerating from October's 59.7% pace -- resolves concern c70 (did_not; no deceleration)"
+      },
+      "B5": {
+        "c": "R",
+        "v": "Carried: Texas's Abbott-ordered ERCOT/PUCT grid-connection freeze remains in place; no reversal or named-project resolution found (concern c36, deadline today, resolved as did_not/expired below)"
+      },
+      "C1": {
+        "c": "R",
+        "v": "Carried, UNCONFIRMED for a 27th-plus straight run: no directly-opened T1-T3 source gives a dated December Oracle CDS print; sec.gov, bloomberg.com, cnbc.com, tipranks.com and investinglive.com remain unreachable at the proxy"
+      },
+      "C2": {
+        "c": "G",
+        "v": "whalequant.io's HY-tech-minus-10y spread: still 3.55% as of Dec9 (Tech HY 8.47% minus 10y 4.92%), the first close above the 3.5% yellow line but no second confirming close yet (no Dec10 update published); stays green under hysteresis"
+      },
+      "C3": {
+        "c": "Y",
+        "v": "FRED's fredgraph.csv fallback (API secret-injection failed again): 365bp (Dec9), a fourth straight close above 350bp; stays inside the 350-500bp yellow band"
+      },
+      "C4": {
+        "c": "Y",
+        "v": "Carried: CoreWeave's Dec9 Jane Street stock-and-warrant placement and IREN's Dec3 convertible both remain too recent for a first-week secondary read; no new AI debt pricing found today"
+      },
+      "C5": {
+        "c": "Y",
+        "v": "CRWV $43.93 (Dec10, -6.41% day), -68.22% from its May6 high -- a much deeper equity drawdown, but no fresh bond/CDS print confirming sub-80 distress found today; stays yellow on the stock-drawdown leg"
+      },
+      "D1": {
+        "c": "R",
+        "v": "Carried: WSJ/CNBC's Dec4 report of OpenAI's ~$50bn stalled run-rate stands; no second independent corroborating source found today (concern c65, deadline Dec18)"
+      },
+      "D2": {
+        "c": "G",
+        "v": "Anthropic's ANT closed $116.20 (Dec10, -1.92% day), +40.0% above its $83 IPO price despite today's broad selloff; no down round or cancelled tender found"
+      },
+      "D3": {
+        "c": "G",
+        "v": "Carried: no new GPU-rental index update found today; prior index readings stay firm-to-up"
+      },
+      "D4": {
+        "c": "Y",
+        "v": "Carried: Census BTOS's national file still shows 202624 (24.6%) as the newest cycle -- the 24.2%/25.0%/24.6% plateau is unchanged; next cycle (202625) due ~Dec17 (concern c63)"
+      },
+      "D5": {
+        "c": "Y",
+        "v": "Carried, plus confirmation that Scale AI's Dec4 frontier-data-team cuts and a vibe-coding startup's Dec6 full shutdown ('Anything,' ~$100M prior valuation) stand alongside Rocket's planned Dec31 shutdown and Character.AI's Chapter11 sale -- still a cluster, not a wave"
+      },
+      "E1": {
+        "c": "Y",
+        "v": "Carried: BofA's November FMS (34% AI-bubble tail risk, largest monthly tech-overweight cut since 2006) stands; December survey not yet published (concern c49, deadline Dec20)"
+      },
+      "E2": {
+        "c": "G",
+        "v": "GDELT's API stayed rate-limited on both the 7-day and 12-month calls despite a 10-second retry (429, per policy). Google News RSS's 'AI bubble' query filled its 100-item cap over 6.60 days (Dec4 07:04-Dec10 21:24 UTC), about 1.06x the Sep15 baseline pace -- inside the <1.5x green band"
+      },
+      "E3": {
+        "c": "G",
+        "v": "Disagreeing: Polymarket's 2026/2027 burst-odds markets spiked sharply (63%/77% Yes, from 24.75%/58.0% Dec9) while aibubblemonitor.com was roughly flat (43.3 'Neutral' vs 42.5) and aibubble.watch eased (83.8 'Extreme' vs 86 read Dec9) -- only one of three trackers clearly deteriorated"
+      },
+      "E4": {
+        "c": "Y",
+        "v": "Carried: Oracle's Nov2 stock sale at $116 (~11% below reference) and CoreWeave's Dec9 Jane Street placement (dilutive warrants) remain the operative E4 context; no new issuance or insider-selling event found today"
+      },
+      "F1": {
+        "c": "Y",
+        "v": "10yr 4.93% (Dec10, Treasury CSV, same-day; Yahoo ^TNX 4.929%) -- stays inside the 4.5-5.25% yellow band"
+      },
+      "F2": {
+        "c": "G",
+        "v": "MOVE 86.09 (Dec10, Yahoo ^MOVE, -2.99% day) -- stays well below 100 despite the equity rout"
+      },
+      "F3": {
+        "c": "R",
+        "v": "Carried: no Dec10 30-year Treasury auction result found yet (concern c69, deadline Dec12); term premium (THREEFYTP10) stays stale at 0.9048% (Dec4, FRED CSV fallback), itself inside the 0.5-1.0% yellow band -- F3's red rests entirely on the carried Nov12 tailed-auction trigger"
+      },
+      "F4": {
+        "c": "Y",
+        "v": "November CPI (released today): headline 3.7% YoY (flat vs September), core 2.9% -- stays inside the 3-4% yellow band. Breakeven 2.13% (Dec10, Treasury CSV 10yr nominal 4.93% minus 10yr real 2.80%, matches FRED T10YIE's same-day 2.13%) stays under 2.4%; Brent $89.59 (Dec10, -0.12% day) stays inside the $80-100 yellow band"
+      },
+      "F5": {
+        "c": "Y",
+        "v": "FLIP CONFIRMED: 2-year yield 4.78% (Dec10, Treasury daily-yield-curve CSV, same-day) minus the 4.125% FOMC midpoint = +65.5bp, a second consecutive close below the 75bp red line (first was Dec9), confirming the hysteresis flip to yellow and resolving concern c67's open half"
+      },
+      "G1": {
+        "c": "G",
+        "v": "Carried: OpenAI's $11bn first tranche (closed Nov6 at $1.25T, outside-led) and Anthropic's completed IPO stand; no new frontier-lab funding event found today"
+      },
+      "G2": {
+        "c": "Y",
+        "v": "Carried: Microsoft's reported Oracle/neocloud capacity wind-down and OpenAI's revenue-stall report stand; today's Nscale/Anthropic financing pause is a parallel circularity stress point but falls outside G2's strict OpenAI-commitments scope"
+      },
+      "G3": {
+        "c": "N",
+        "v": "Not yet scorable: Nvidia's 10-Q status past its Dec9 extended deadline remains unconfirmed either way (sec.gov blocked at the proxy; no WebSearch-indexed confirmation of filing found); concern c66 stays open through Dec18"
+      },
+      "G4": {
+        "c": "Y",
+        "v": "Carried: Anthropic's positive adjusted operating margin stands; OpenAI's reported revenue stall doesn't itself meet G4's 'quarterly revenue decline' R criterion since OpenAI files no quarterlies"
+      }
+    },
+    "market": {
+      "spx": 7046.57,
+      "ndx": 25980.12,
+      "sox": 8794.95,
+      "sox_dd": -39.99,
+      "nvda": 125.57,
+      "nvda_dd": -48.4,
+      "ndx_dd": -17.16,
+      "tnx": 4.929,
+      "vix": 26.23,
+      "hy_oas": 365,
+      "move": 86.09,
+      "term_premium": 0.9048,
+      "breakeven": 2.13,
+      "brent": 89.59,
+      "orcl": 96.76,
+      "crwv": 43.93
+    },
+    "trackers": {
+      "aibubble_watch": {
+        "v": 83.8,
+        "label": "Extreme",
+        "date": "2026-12-10",
+        "carried": false
+      },
+      "aibubblemonitor": {
+        "v": 43.3,
+        "label": "Neutral",
+        "date": "2026-12-10",
+        "carried": false
+      },
+      "boomorbubble": {
+        "v": 0,
+        "label": "Boom",
+        "date": "2026-11-03",
+        "carried": true
+      },
+      "polymarket_burst": {
+        "v": 63,
+        "v2027": 77,
+        "date": "2026-12-10",
+        "carried": false
+      }
+    },
+    "top": [
+      {
+        "kind": "HARD",
+        "t": "Nscale, a neocloud building a $44.6bn, six-year data-center campus for Anthropic in West Virginia, paused construction after failing to close $30bn+ of financing and stalled Nvidia credit-backstop talks; its IPO has slipped to roughly March 2027 at $16-19bn, far below its $30bn target.",
+        "url": "https://finance.yahoo.com/news/nscale-axes-1-65-billion-092442824.html"
+      },
+      {
+        "kind": "HARD",
+        "t": "The AI complex sold off sharply: NVDA -5.46% to $125.57 (-48.4% from its Oct6 high, a third >5% down day in the trailing week), SOX -4.69% to 8,794.95 (-40.0% from high), AMD -6.94%, CRWV -6.41% to $43.93 (-68.2% from high), VIX +26.5% to 26.23.",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/NVDA"
+      },
+      {
+        "kind": "HARD",
+        "t": "November CPI held flat at 3.7% headline / 2.9% core, and the 2-year Treasury's second straight close 65.5bp over the Fed's new 4.125% midpoint confirmed F5's hysteresis flip to yellow, cutting the macro amplifier from HIGH to MEDIUM even as the Stage rose on the Nscale news.",
+        "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/"
+      }
+    ],
+    "sources": {
+      "T1": 9,
+      "T2": 6,
+      "T3": 4,
+      "T4": 6,
+      "T5": 1
+    },
+    "run_url": null,
+    "brief": "briefs/2026-12-10.md"
   }
 ]
