@@ -1,4 +1,5 @@
-// Renders index.html (assets/app.js) and retro.html (assets/retro.js) against a stub page.
+// Renders the classic layout, classic.html (assets/app.js) and classic-retro.html (assets/retro.js), against a stub page.
+// The default layout, index.html and retro.html, has its own cases in tests/render-v2.test.js.
 // Run: node tests/render.test.js  (no dependencies; exits 1 if any case fails)
 'use strict';
 const fs = require('fs');
@@ -51,8 +52,8 @@ async function run(script, htmlFile, files = {}) {
   await tick(); await tick();
   return page;
 }
-const index = (files) => run('assets/app.js', 'index.html', files);
-const retro = (files) => run('assets/retro.js', 'retro.html', files);
+const index = (files) => run('assets/app.js', 'classic.html', files);
+const retro = (files) => run('assets/retro.js', 'classic-retro.html', files);
 const htmlOf = (page) => Object.values(page.els).map((e) => e.innerHTML + ' ' + e.className).join('\n');
 
 // A fixed clock for the cases that depend on the schedule.

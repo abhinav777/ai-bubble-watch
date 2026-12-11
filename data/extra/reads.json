@@ -1,5 +1,6 @@
 {
   "2026-09-15": {
+    "src": "315:1btl8uk",
     "headline": "Baseline day: semiconductors sit 23.9% below their June high, but capex, revenue and credit confirmations all stayed green.",
     "happened": [
       {
@@ -22,6 +23,7 @@
     "net": ""
   },
   "2026-09-16": {
+    "src": "384:1wegqwu",
     "headline": "The Fed hiked 25 bp to 3.75-4.00% and no signal changed color.",
     "happened": [
       {
@@ -47,6 +49,7 @@
     "net": ""
   },
   "2026-09-17": {
+    "src": "929:2nnu56",
     "headline": "The relief rally extended a third session with SOX up 3.1% and no signal changed color.",
     "happened": [
       {
@@ -85,6 +88,7 @@
     "net": ""
   },
   "2026-09-18": {
+    "src": "786:a0t452",
     "headline": "Market data matched the Sep 17 close and nothing moved a signal or the stage.",
     "happened": [
       {
@@ -119,6 +123,7 @@
     "net": ""
   },
   "2026-09-21": {
+    "src": "954:3c37vw",
     "headline": "SOX fell to 18.5% below its June high, clearing the lone red and dropping the stage to 0+.",
     "happened": [
       {
@@ -150,6 +155,7 @@
     ]
   },
   "2026-09-22": {
+    "src": "903:1iw2qfk",
     "headline": "No signal changed color as the chip rally continued, and the stage stays at 0+ with zero reds.",
     "happened": [
       {
@@ -185,6 +191,7 @@
     ]
   },
   "2026-09-23": {
+    "src": "1006:1lodlfs",
     "headline": "A third session with no color changes as AMD and the Nasdaq-100 hit records and the stage holds at 0+.",
     "happened": [
       {
@@ -220,6 +227,7 @@
     ]
   },
   "2026-09-24": {
+    "src": "1359:jpfc75",
     "headline": "SoftBank's $11.1bn bond drew about 3x demand, moving C4 to green, while yellows fell from 7 to 6.",
     "happened": [
       {
@@ -255,6 +263,7 @@
     ]
   },
   "2026-09-25": {
+    "src": "1548:w7mtzh",
     "headline": "Two new yellows show stress broadening into demand and macro, with no new reds and the stage holding at 0+.",
     "happened": [
       {
@@ -306,6 +315,7 @@
     ]
   },
   "2026-09-28": {
+    "src": "1337:r1e0p5",
     "headline": "The MOVE index fell under 100 and flipped F2 to green while the stage held at 0+ with no reds.",
     "happened": [
       {
@@ -349,6 +359,7 @@
     ]
   },
   "2026-09-29": {
+    "src": "1334:zfcqk",
     "headline": "MOVE closed back above 100 and the 10-year hit 5.24%, but no signal changed color and the stage holds at 0+.",
     "happened": [
       {
@@ -396,6 +407,7 @@
     ]
   },
   "2026-09-30": {
+    "src": "1383:nf1fmp",
     "headline": "Pillar F's term premium crossed into red at 1.03% while Pillar A to E held and the amplifier stayed MEDIUM.",
     "happened": [
       {
@@ -434,6 +446,7 @@
     "net": ""
   },
   "2026-10-01": {
+    "src": "978:ktk0uf",
     "headline": "The 10-year yield passed 5.25% and the amplifier rose to HIGH, but the stage holds at 0+.",
     "happened": [
       {
@@ -473,6 +486,7 @@
     ]
   },
   "2026-10-02": {
+    "src": "1073:1yhq95u",
     "headline": "The 10-year yield dipped under 5.25%, returning the amplifier to MEDIUM, while Anthropic's filing showed Broadcom lending up to $42bn.",
     "happened": [
       {
@@ -506,6 +520,7 @@
     "net": ""
   },
   "2026-10-05": {
+    "src": "1118:dseqda",
     "headline": "The 10-year yield closed above 5.25% again, lifting the amplifier back to HIGH, while the stage holds at Stress building.",
     "happened": [
       {
@@ -553,6 +568,7 @@
     ]
   },
   "2026-10-06": {
+    "src": "1179:k812ib",
     "headline": "Nvidia and TSMC hit record highs and A1 and A3 stay green, but the amplifier stays at HIGH.",
     "happened": [
       {
@@ -596,6 +612,7 @@
     ]
   },
   "2026-10-07": {
+    "src": "1321:10gwat",
     "headline": "Every Pillar A price signal turned green as A2 improved, but E2 flipped to yellow and the stage stays at 0+.",
     "happened": [
       {
@@ -643,6 +660,7 @@
     ]
   },
   "2026-10-08": {
+    "src": "1640:1o1ijyt",
     "headline": "SOX drawdown widened to -10.84%, moving A2 back to yellow, while E2 returned to green and the stage holds at 0+.",
     "happened": [
       {
@@ -694,6 +712,7 @@
     ]
   },
   "2026-10-09": {
+    "src": "1394:muz8mz",
     "headline": "The SOX fell 3.4% in a broad risk-off move, but the 10-year yield eased under 5.25% and the amplifier fell to MEDIUM.",
     "happened": [
       {
@@ -737,6 +756,7 @@
     ]
   },
   "2026-10-12": {
+    "src": "1321:uif4sy",
     "headline": "Nothing moved across Pillars A to E, and MOVE closing under 100 flipped F2 to green with the amplifier at MEDIUM.",
     "happened": [
       {
@@ -784,6 +804,7 @@
     ]
   },
   "2026-10-13": {
+    "src": "1146:y93nsx",
     "headline": "Confirmed closes showed no change, but China's CXMT memory news set off a sharp Asia selloff after the cutoff.",
     "happened": [
       {
@@ -822,6 +843,7 @@
     "net": ""
   },
   "2026-10-14": {
+    "src": "1339:k5pmp7",
     "headline": "Pillars A to E held flat and the CXMT scare stayed contained, while MOVE above 100 flipped F2 to yellow.",
     "happened": [
       {
@@ -869,6 +891,7 @@
     ]
   },
   "2026-10-15": {
+    "src": "1275:1mrwxpc",
     "headline": "SOX closed 20.16% below its June high, giving Pillar A its first red, and D1 moved from green to yellow.",
     "happened": [
       {
@@ -908,6 +931,7 @@
     ]
   },
   "2026-10-16": {
+    "src": "1477:1vwrozb",
     "headline": "CoreWeave's 9.625% notes traded below 80 cents on the dollar, the tracker's first credit-event trigger, and SOX deepened to -20.86%.",
     "happened": [
       {
@@ -954,6 +978,7 @@
     "net": ""
   },
   "2026-10-19": {
+    "src": "1264:13xhkno",
     "headline": "SOX deepened to 23.90% below its June high and E3 flipped to yellow, while the stage holds at 5.",
     "happened": [
       {
@@ -993,6 +1018,7 @@
     ]
   },
   "2026-10-20": {
+    "src": "1271:gu7cnc",
     "headline": "Oracle's CDS hit a record 288bp, flipping C1 red, and reds rose from 2 to 3 while the stage holds at 5.",
     "happened": [
       {
@@ -1044,6 +1070,7 @@
     ]
   },
   "2026-10-21": {
+    "src": "1349:boeis3",
     "headline": "Equities were quiet and the term premium eased to 0.99%, taking Pillar F to zero reds, but the stage holds at 5.",
     "happened": [
       {
@@ -1091,6 +1118,7 @@
     ]
   },
   "2026-10-22": {
+    "src": "1330:1dwvlhn",
     "headline": "Meta narrowed capex guidance to $135-145bn and kept B1 green, but C1 and C5 stay red so the stage holds at 5.",
     "happened": [
       {
@@ -1142,6 +1170,7 @@
     ]
   },
   "2026-10-23": {
+    "src": "1197:svxrrq",
     "headline": "SOX fell 6.72%, turning A4 red and A6 yellow, and reds rose from 3 to 4 at Stage 5.",
     "happened": [
       {
@@ -1177,6 +1206,7 @@
     ]
   },
   "2026-10-26": {
+    "src": "1087:gl98ir",
     "headline": "A quiet weekend run showed the chips stabilizing after Thursday's rout, with reds at 4 and the stage at 5.",
     "happened": [
       {
@@ -1216,6 +1246,7 @@
     ]
   },
   "2026-10-27": {
+    "src": "1425:27v4sg",
     "headline": "A second straight relief session lifted SOX 2.82%, no signal changed color, and reds hold at 4 with the stage at 5.",
     "happened": [
       {
@@ -1259,6 +1290,7 @@
     ]
   },
   "2026-10-28": {
+    "src": "1500:1qx8axk",
     "headline": "A third relief session lifted SOX 3.60% and flipped F2 back to green, but the stage stays at 5.",
     "happened": [
       {
@@ -1302,6 +1334,7 @@
     ]
   },
   "2026-10-29": {
+    "src": "1116:7klkj3",
     "headline": "The Fed held rates and Microsoft and Alphabet roughly doubled capex, so no signal changed color and the stage stays 5.",
     "happened": [
       {
@@ -1349,6 +1382,7 @@
     ]
   },
   "2026-10-30": {
+    "src": "1725:iqnivr",
     "headline": "Amazon's report completed the capex round with zero of four hyperscalers cutting, so B1 stays green.",
     "happened": [
       {
@@ -1395,6 +1429,7 @@
     "net": ""
   },
   "2026-11-02": {
+    "src": "1643:1d7g69c",
     "headline": "A chip rout after Intel's weak guidance sent SOX down 7.20%, flipping A6 and F2 to yellow while the amplifier stays MEDIUM.",
     "happened": [
       {
@@ -1429,6 +1464,7 @@
     "net": ""
   },
   "2026-11-03": {
+    "src": "1933:adwrwe",
     "headline": "Oracle's stock and bond sale priced wider, flipping NVDA drawdown, the Nasdaq-100 and VIX from green to yellow.",
     "happened": [
       {
@@ -1476,6 +1512,7 @@
     ]
   },
   "2026-11-04": {
+    "src": "1904:18hx64g",
     "headline": "A relief rally pulled NVDA and the Nasdaq-100 back under yellow, and yellows fell from 10 to 8.",
     "happened": [
       {
@@ -1515,6 +1552,7 @@
     ]
   },
   "2026-11-05": {
+    "src": "1883:n8va1f",
     "headline": "The midterm sweep lifted the broad market while AI-infrastructure names fell, and the stage holds at 5.",
     "happened": [
       {
@@ -1562,6 +1600,7 @@
     ]
   },
   "2026-11-06": {
+    "src": "1226:rodoa7",
     "headline": "A3 and A5 flipped to yellow on a second close past thresholds, and Anthropic's S-1/A gave G4 its first score, yellow.",
     "happened": [
       {
@@ -1604,6 +1643,7 @@
     "net": ""
   },
   "2026-11-09": {
+    "src": "1190:j9xsev",
     "headline": "A chip rally lifted SOX 6.86% while NVDA fell on a governance probe, and D5 turned yellow.",
     "happened": [
       {
@@ -1651,6 +1691,7 @@
     ]
   },
   "2026-11-10": {
+    "src": "1214:1uof8s6",
     "headline": "Stage 5's breadth-and-freshness test is now satisfied on fresh CoreWeave and Oracle CDS levels, and B5 and F5 turned red.",
     "happened": [
       {
@@ -1692,6 +1733,7 @@
     "net": ""
   },
   "2026-11-11": {
+    "src": "1146:qgvbyt",
     "headline": "Stage 5's call was reversed after the CDS levels went unconfirmed, and the stage falls back to 1.",
     "happened": [
       {
@@ -1730,6 +1772,7 @@
     "net": ""
   },
   "2026-11-12": {
+    "src": "1052:unmaf7",
     "headline": "A3 flipped to green and A6 eased to yellow on mechanics while NVDA fell 4.34%.",
     "happened": [
       {
@@ -1760,6 +1803,7 @@
     "net": ""
   },
   "2026-11-13": {
+    "src": "1380:1fwusyo",
     "headline": "AI stocks fell a third straight session with NVDA at a fresh closing low of $162.85, but no signal changed color.",
     "happened": [
       {
@@ -1798,6 +1842,7 @@
     "net": ""
   },
   "2026-11-16": {
+    "src": "1484:1nuaw7g",
     "headline": "A broad risk-off day hit chips, flipping A3 to yellow and A6 to red while the stage holds at 1.",
     "happened": [
       {
@@ -1845,6 +1890,7 @@
     ]
   },
   "2026-11-17": {
+    "src": "1902:19kjo4r",
     "headline": "Nvidia posted a clean beat-and-raise and B3 turned green, but the macro amplifier rose to HIGH and E2 turned red.",
     "happened": [
       {
@@ -1904,6 +1950,7 @@
     ]
   },
   "2026-11-18": {
+    "src": "1346:puty0r",
     "headline": "Anthropic priced its IPO at $83 above its range, flipping D2 and G1 green while the stage stays at 1.",
     "happened": [
       {
@@ -1943,6 +1990,7 @@
     ]
   },
   "2026-11-19": {
+    "src": "1747:l61ved",
     "headline": "D4 flipped to green and E1 to yellow, leaving the count at 5 reds, 10 yellows and 10 greens.",
     "happened": [
       {
@@ -1998,6 +2046,7 @@
     ]
   },
   "2026-11-20": {
+    "src": "1749:12v8r3x",
     "headline": "An SEC probe report sent NVDA down 14.01% and flipped A6 to red, but the stage holds at 1.",
     "happened": [
       {
@@ -2049,6 +2098,7 @@
     ]
   },
   "2026-11-23": {
+    "src": "1800:1hfhdzy",
     "headline": "Huang's reinstatement sparked a record AI rally with NVDA up 31.48% and cut reds from 6 to 5.",
     "happened": [
       {
@@ -2112,6 +2162,7 @@
     ]
   },
   "2026-11-24": {
+    "src": "1505:1czye9l",
     "headline": "NVDA fell 5.86% as the Huang rally reversed, flipping A6 to red and E3 to yellow with the stage at 1.",
     "happened": [
       {
@@ -2155,6 +2206,7 @@
     ]
   },
   "2026-11-25": {
+    "src": "1591:1bh4xea",
     "headline": "The AI rout hit a third session with NVDA down 3.91%, and the stage holds at 1.",
     "happened": [
       {
@@ -2201,46 +2253,8 @@
       }
     ]
   },
-  "2026-11-26": {
-    "headline": "US markets were closed for Thanksgiving, so signals carried unchanged and the stage holds at 1.",
-    "happened": [
-      {
-        "k": "US markets closed",
-        "t": "US cash equities, Treasuries and options markets were closed for Thanksgiving."
-      },
-      {
-        "k": "SoftBank rebounds Brent eases",
-        "t": "The notable moves were outside the US session: SoftBank (9984.T) rebounded 7.32% in Tokyo to 2,894 yen after extending its rout to roughly -14.8% intraday the prior day, with no dated catalyst found for the bounce, and Brent crude eased to roughly $91.6 in thin holiday trading."
-      },
-      {
-        "k": "Trackers ease further",
-        "t": "Composite trackers moved further toward agreement rather than divergence: Polymarket's 'AI bubble burst by Dec31 2026' Yes price fell to 18.6% (from 20.95%) and the 'by June 30 2027' market fell to 37.5% (from 48%), while aibubblemonitor.com eased to 42.3 'Neutral' (from 43.2) and aibubble.watch held flat at 83.3 'Extreme' (Nov25, no new reading published)."
-      }
-    ],
-    "changes": [
-      {
-        "k": "Signals carry over",
-        "t": "So Pillar A-C's price and rate signals carry unchanged from Wednesday's close: NVDA $149.30 (-37.59% from its Oct6 high), SOX 8,774.86 (-40.04%), VIX 28.29, US HY OAS 372bp (Nov24, FRED CSV fallback)."
-      }
-    ],
-    "against": [
-      {
-        "k": "boomorbubble gauge retired",
-        "t": "boomorbubble.ai's gauge API returned HTTP 410 (permanently retired, redirecting to an unreachable 'investmentbrief.ai'), so its carried Nov3 reading stays the fallback."
-      },
-      {
-        "k": "No confirming events",
-        "t": "Nothing found today confirms a capex cut, a down round, a pulled bond deal or a fresh dated Oracle/CoreWeave CDS print; separately, several Nov13-dated T2/T3 reports (via aggregators) describing Commerce delaying new Entity List additions and leaving Megaspeed off could not be reconciled with yesterday's brief's claim that Megaspeed was added to the Entity List on Nov24, so that claim should be treated as unconfirmed going forward."
-      }
-    ],
-    "net": [
-      {
-        "k": "Stage and amplifiers hold",
-        "t": "Stage holds at 1 (price break) with credit stress in the leveraged layer; reds, yellows and greens are unchanged at 6/10/9; macro amplifier stays HIGH; circularity stays HIGH."
-      }
-    ]
-  },
   "2026-11-27": {
+    "src": "1877:5stn6u",
     "headline": "Stocks rallied with no clear catalyst, but a credit spread flip moved C2 to yellow and the stage holds at 1.",
     "happened": [
       {
@@ -2284,6 +2298,7 @@
     ]
   },
   "2026-11-30": {
+    "src": "1651:1e0xkkr",
     "headline": "A6 eased from red to yellow and E2 flipped from green to yellow as the AI rally extended.",
     "happened": [
       {
@@ -2323,6 +2338,7 @@
     ]
   },
   "2026-12-01": {
+    "src": "1365:13cywtd",
     "headline": "A third rally session lifted NVDA 2.70% and flipped C2 and E2 to green, with the stage holding at 1.",
     "happened": [
       {
@@ -2358,6 +2374,7 @@
     ]
   },
   "2026-12-02": {
+    "src": "1253:1dd3tob",
     "headline": "The AI rally reversed with NVDA down 3.16%, but A5 and A6 flipped to green on mechanics.",
     "happened": [
       {
@@ -2393,6 +2410,7 @@
     ]
   },
   "2026-12-03": {
+    "src": "1388:14tgi5s",
     "headline": "SOX rose 3.90% in a third recovery session, A4 improved to yellow and D4 slipped to yellow.",
     "happened": [
       {
@@ -2436,6 +2454,7 @@
     ]
   },
   "2026-12-04": {
+    "src": "1510:820op3",
     "headline": "A report of stalled OpenAI revenue flipped D1 to red and moved the stage from 1 to 3.",
     "happened": [
       {
@@ -2471,6 +2490,7 @@
     ]
   },
   "2026-12-07": {
+    "src": "2045:1acl340",
     "headline": "NVDA fell 5.72% and A6 flipped to red, lifting reds from 5 to 6 with the stage holding at 3.",
     "happened": [
       {
@@ -2514,6 +2534,7 @@
     ]
   },
   "2026-12-08": {
+    "src": "2002:1j8ptj2",
     "headline": "All 25 Pillar A-E signals held their prior color, so Stage holds at 3 while HY OAS closed above 350bp again.",
     "happened": [
       {
@@ -2577,6 +2598,7 @@
     ]
   },
   "2026-12-09": {
+    "src": "1761:6x2m51",
     "headline": "The Fed hiked 25bp as expected and stocks rallied, but no Pillar A-E signal changed color and the stage holds at 3.",
     "happened": [
       {
@@ -2628,6 +2650,7 @@
     ]
   },
   "2026-12-10": {
+    "src": "2626:1113dvy",
     "headline": "Nscale paused its Anthropic data-center build after failing to close financing, moving the stage from 3 to 4.",
     "happened": [
       {

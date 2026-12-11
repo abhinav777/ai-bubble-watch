@@ -1,4 +1,4 @@
-/* New layout, on trial beside the classic one. Loaded after ../../assets/style.css and reuses its variables. */
+/* The default layout (index.html, retro.html). Loaded after style.css, which the classic pages share, and reuses its variables. */
 html{scroll-behavior:smooth}
 @media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
 :root{--toc-h:41px}
@@ -110,6 +110,9 @@ h2,section.verdict{scroll-margin-top:calc(var(--toc-h) + 14px)}
 .sq.did_not{background:var(--g)}
 .sq.expired{background:var(--muted);opacity:.5}
 .sq.open{border-color:var(--muted)}
+/* written with hindsight: hatched, and left out of the hit rate */
+.sq.back,.key.sqk.back{background-image:repeating-linear-gradient(135deg,transparent 0 2px,var(--paper) 2px 4px)}
+.key.sqk.back{background-color:var(--muted)}
 .sq:hover{outline:2px solid var(--accent);outline-offset:1px}
 .sq.dim{opacity:.14}
 .key.sqk{border-radius:2px}

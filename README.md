@@ -33,7 +33,9 @@ The full rules are in [docs/routine-prompt.md](docs/routine-prompt.md), which is
 
 ## Files
 
-- `index.html`, `retro.html`, `assets/`: the dashboard and the Retro page. Plain HTML, CSS and JavaScript with no build step.
+- `index.html`, `retro.html`, `assets/v2-app.js`, `assets/v2-retro.js`, `assets/v2.css`: the dashboard and the Retro page in the default layout. Plain HTML, CSS and JavaScript with no build step.
+- `classic.html`, `classic-retro.html`, `assets/app.js`, `assets/retro.js`: the earlier layout, kept beside the default one. A Layout switch in every page header moves between the two. Both layouts read the same data and share `assets/style.css` and `assets/status.js`.
+- `data/extra/events-extra.json`, `data/extra/reads.json`: additions used by the default layout only. A short headline and a direction mark (toward deflation, against it, neutral) for each event, and each day's read cut into four parts of short labelled points with the wording unchanged. A day or an event without them is shown plain, and a split is ignored once the read it was cut from changes.
 - `data/runs.json`: one record per scored close. Stage, counts, amplifier, circularity level, all 34 signal colors with their readings, a market snapshot, the public tracker readings, what changed, and the top developments.
 - `data/events.json`: dated events that moved a signal or bear on the thesis.
 - `data/concerns.json`: every specific worry with a deadline, settled against what happened. The first 28 were written with hindsight on Nov 4, 2026 and are flagged `backfilled`; the Retro page does not count them in its hit rate.
@@ -75,5 +77,6 @@ Cannot be reproduced:
 - Sources themselves. Pages change or disappear, and some prices come from feeds that do not publish history.
 - Older rows under today's rules. The rules changed on the dates marked in the trend table and earlier rows were left as scored.
 - The first 28 concerns, which were reconstructed after the fact.
+- The headlines, direction marks and point labels in `data/extra/`. A language model wrote them after the fact. The point text is cut from each read word for word, which is checked; the labels and the direction marks are judgment calls.
 
 The checker's warnings on old rows are known gaps in the early record: a Sep 18 row that re-scored the Sep 17 close, and two days whose list of changed signals was incomplete.
