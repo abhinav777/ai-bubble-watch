@@ -11,7 +11,8 @@
     "status": "did_not",
     "resolved": "2026-09-24",
     "outcome": "Priced $11.1B on Sep 24, about 3x covered, at 8.625%, 9.25% and 9.75% dollar coupons, SoftBank's highest ever, with a 65-80bp new-issue concession. Neither downsized nor pulled.",
-    "url": "https://www.cnbc.com/2026/09/24/softbank-shares-bond-issuance-openai.html"
+    "url": "https://www.cnbc.com/2026/09/24/softbank-shares-bond-issuance-openai.html",
+    "backfilled": true
   },
   {
     "id": "c02",
@@ -25,7 +26,8 @@
     "status": "materialized",
     "resolved": "2026-10-01",
     "outcome": "The notes fell to a 96.75 bid shortly after pricing (Reuters via Japan Times); C4 went back to yellow on Oct 1. The oversubscribed book was bought with price, and secondary trading was the better test.",
-    "url": "briefs/2026-10-01.md"
+    "url": "briefs/2026-10-01.md",
+    "backfilled": true
   },
   {
     "id": "c03",
@@ -39,7 +41,8 @@
     "status": "did_not",
     "resolved": "2026-10-30",
     "outcome": "All four raised or held: Meta narrowed 2026 guidance up to $135-145B; Microsoft and Alphabet roughly doubled quarterly capex year over year; Amazon held ~$220B and signalled 'meaningfully more' in 2027. B1 stayed green.",
-    "url": "briefs/2026-10-30.md"
+    "url": "briefs/2026-10-30.md",
+    "backfilled": true
   },
   {
     "id": "c04",
@@ -53,7 +56,8 @@
     "status": "did_not",
     "resolved": "2026-09-30",
     "outcome": "Micron pre-guided and then delivered revenue of $49-51B with an 86% gross margin; DRAM spot prices were up about 52% since January. No softening.",
-    "url": "briefs/2026-10-01.md"
+    "url": "briefs/2026-10-01.md",
+    "backfilled": true
   },
   {
     "id": "c05",
@@ -67,7 +71,8 @@
     "status": "did_not",
     "resolved": "2026-10-15",
     "outcome": "TSMC's Q3 revenue grew 50.9% year over year and it raised 2026 capex guidance to $60-64B.",
-    "url": "briefs/2026-10-16.md"
+    "url": "briefs/2026-10-16.md",
+    "backfilled": true
   },
   {
     "id": "c06",
@@ -81,7 +86,8 @@
     "status": "partly",
     "resolved": "2026-10-08",
     "outcome": "It crossed: F1 read red on Oct 1 and Oct 5-8 with the 10-year near 5.3%, then fell back under 5% by Oct 22 and sat at 4.90% on Nov 4. A brief breach, not a regime.",
-    "url": "briefs/2026-10-08.md"
+    "url": "briefs/2026-10-08.md",
+    "backfilled": true
   },
   {
     "id": "c07",
@@ -95,7 +101,8 @@
     "status": "expired",
     "resolved": "2026-11-16",
     "outcome": "MOVE never crossed 130 through the Nov15 deadline. Latest close 101.28 (Nov16, Yahoo ^MOVE) -- a first close above the 100 yellow threshold but far from the 130 disorderly-market line.",
-    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EMOVE"
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EMOVE",
+    "backfilled": true
   },
   {
     "id": "c08",
@@ -109,7 +116,8 @@
     "status": "materialized",
     "resolved": "2026-10-20",
     "outcome": "Record 288bp on Oct 15 (S&P Global and LSEG data via Reuters), then 295-315bp on Oct 19 per CNBC. C1 turned red on Oct 20 once a wire-attributed print existed.",
-    "url": "https://www.cnbc.com/2026/10/19/oracle-debt-faces-an-ai-stress-test-why-some-investors-arent-worried-.html"
+    "url": "https://www.cnbc.com/2026/10/19/oracle-debt-faces-an-ai-stress-test-why-some-investors-arent-worried-.html",
+    "backfilled": true
   },
   {
     "id": "c09",
@@ -123,7 +131,8 @@
     "status": "materialized",
     "resolved": "2026-10-16",
     "outcome": "CoreWeave's 9.625% notes due 2032 traded below 80 cents on Oct 14-15 (Bloomberg, citing TRACE, via CNBC) with CDS near 1,200bp; the equity was down 61% from its high by Nov 3.",
-    "url": "https://www.cnbc.com/2026/10/15/coreweave-credit-default-swaps-hit-distress-levels-as-investors-sour-on-ai-debt.html"
+    "url": "https://www.cnbc.com/2026/10/15/coreweave-credit-default-swaps-hit-distress-levels-as-investors-sour-on-ai-debt.html",
+    "backfilled": true
   },
   {
     "id": "c10",
@@ -137,7 +146,8 @@
     "status": "open",
     "resolved": null,
     "outcome": null,
-    "url": null
+    "url": null,
+    "backfilled": true
   },
   {
     "id": "c11",
@@ -152,7 +162,8 @@
     "status": "open",
     "resolved": null,
     "outcome": null,
-    "url": null
+    "url": null,
+    "backfilled": true
   },
   {
     "id": "c12",
@@ -167,7 +178,8 @@
     "status": "partly",
     "resolved": "2026-10-26",
     "outcome": "Marketing slipped from October to the week of Nov 9 (WSJ, Sep 26). The public S-1 arrived Oct 26 targeting $1.5-2T and a Thanksgiving-week debut. Delayed, not withdrawn, and the filing showed near-breakeven operations.",
-    "url": "https://fortune.com/2026/10/26/anthropics-s-1/"
+    "url": "https://fortune.com/2026/10/26/anthropics-s-1/",
+    "backfilled": true
   },
   {
     "id": "c13",
@@ -181,7 +193,8 @@
     "status": "did_not",
     "resolved": "2026-10-28",
     "outcome": "Held at 3.75-4.00% on a 10-2 vote, both dissents favoring a hike. Hawkish hold, no hike.",
-    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm"
+    "url": "https://www.federalreserve.gov/newsevents/pressreleases/monetary20261028a.htm",
+    "backfilled": true
   },
   {
     "id": "c14",
@@ -195,7 +208,8 @@
     "status": "did_not",
     "resolved": "2026-10-09",
     "outcome": "The 10-year cleared strong at 5.300% with a 2.77 bid-to-cover and no tail; the 30-year cleared in line at 5.618% with 2.54 and no tail.",
-    "url": "briefs/2026-10-09.md"
+    "url": "briefs/2026-10-09.md",
+    "backfilled": true
   },
   {
     "id": "c15",
@@ -209,7 +223,8 @@
     "status": "partly",
     "resolved": "2026-10-14",
     "outcome": "Headline rose to 3.7% from 3.4% with core at 2.6% and gasoline up 34% year over year. Hot, but F4 stayed yellow because headline remained under 4%.",
-    "url": "https://www.cnbc.com/2026/10/14/cpi-inflation-breakdown-september-2026.html"
+    "url": "https://www.cnbc.com/2026/10/14/cpi-inflation-breakdown-september-2026.html",
+    "backfilled": true
   },
   {
     "id": "c16",
@@ -223,7 +238,8 @@
     "status": "did_not",
     "resolved": "2026-11-23",
     "outcome": "New Mexico's environment department and Oracle waived the Nov23 decision deadline and postponed the Dec7 hearing further; no pause or approval decision was made by the deadline.",
-    "url": "https://www.abqjournal.com/news/project-jupiter-air-permit-faces-new-delay/3157572"
+    "url": "https://www.abqjournal.com/news/project-jupiter-air-permit-faces-new-delay/3157572",
+    "backfilled": true
   },
   {
     "id": "c17",
@@ -237,7 +253,8 @@
     "status": "partly",
     "resolved": "2026-10-30",
     "outcome": "SOX fell 6.7% on Oct 22 and 7.2% on Oct 30, two 5%-plus days but in different weeks and never 8%. A6 reached yellow only.",
-    "url": "briefs/2026-11-02.md"
+    "url": "briefs/2026-11-02.md",
+    "backfilled": true
   },
   {
     "id": "c18",
@@ -251,7 +268,8 @@
     "status": "did_not",
     "resolved": "2026-11-12",
     "outcome": "CoreWeave's Q3 2026 report (Nov10 after close) was a clean beat-and-raise with no going-concern or covenant-breach language; C5 was downgraded from red to yellow on Nov11 and stayed yellow through the deadline (equity -58.98% from high on Nov12, but no fresh bond/CDS distress evidence found).",
-    "url": "briefs/2026-11-11.md"
+    "url": "briefs/2026-11-11.md",
+    "backfilled": true
   },
   {
     "id": "c19",
@@ -265,7 +283,8 @@
     "status": "did_not",
     "resolved": "2026-10-30",
     "outcome": "Held 2026 capex near $220B, signalled 'meaningfully more' for 2027 and guided AWS growth above 40% through 2028.",
-    "url": "briefs/2026-10-30.md"
+    "url": "briefs/2026-10-30.md",
+    "backfilled": true
   },
   {
     "id": "c20",
@@ -280,7 +299,8 @@
     "status": "did_not",
     "resolved": "2026-11-04",
     "outcome": "Revenue of $13.4B came in above the high end of AMD's own $12.7-13.3B guide with non-GAAP EPS of $2.09; the stock rose 3.65%.",
-    "url": "https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000188/q32026991.htm"
+    "url": "https://www.sec.gov/Archives/edgar/data/0000002488/000000248826000188/q32026991.htm",
+    "backfilled": true
   },
   {
     "id": "c21",
@@ -294,7 +314,8 @@
     "status": "materialized",
     "resolved": "2026-11-20",
     "outcome": "FRED's HY OAS fallback (fredgraph.csv) printed 352bp on Nov19, the first close above 350bp since the Sep15 baseline -- single-name Oracle/CoreWeave stress is showing its first sign of spreading into broad high-yield, though C3 itself stays green pending a second confirming close under the hysteresis rule.",
-    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2"
+    "url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=BAMLH0A0HYM2",
+    "backfilled": true
   },
   {
     "id": "c22",
@@ -308,7 +329,8 @@
     "status": "materialized",
     "resolved": "2026-10-15",
     "outcome": "OpenAI told investors its September run-rate was nearing $50B, about $20B below the ~$70B figure that had circulated (FT and Reuters, Oct 8). D1 moved to yellow.",
-    "url": "https://www.investing.com/news/stock-market-news/openai-annualized-revenue-20-billion-less-than-previously-signaled-ft-reports-4939854"
+    "url": "https://www.investing.com/news/stock-market-news/openai-annualized-revenue-20-billion-less-than-previously-signaled-ft-reports-4939854",
+    "backfilled": true
   },
   {
     "id": "c23",
@@ -322,7 +344,8 @@
     "status": "materialized",
     "resolved": "2026-10-15",
     "outcome": "SOX closed 20.16% below its high on Oct 14 and was 29.4% below by Nov 2.",
-    "url": "briefs/2026-10-15.md"
+    "url": "briefs/2026-10-15.md",
+    "backfilled": true
   },
   {
     "id": "c24",
@@ -337,7 +360,8 @@
     "status": "open",
     "resolved": null,
     "outcome": null,
-    "url": null
+    "url": null,
+    "backfilled": true
   },
   {
     "id": "c25",
@@ -353,7 +377,8 @@
     "status": "partly",
     "resolved": "2026-11-17",
     "outcome": "Anthropic set its IPO price range at $70-78/share (~$1.26-1.41T), below the $1.5-2T range floated in October -- a haircut on the ask, not a down round from its last private mark (~$965B-$1T). Pricing is due Nov18 and trading begins Nov19; the first-week-trading half of this concern stays open through the Dec15 deadline.",
-    "url": "https://decrypt.co/382939/anthropic-sets-ipo-price-range-at-70-to-78-valuing-company-at-up-to-1-4-trillion"
+    "url": "https://decrypt.co/382939/anthropic-sets-ipo-price-range-at-70-to-78-valuing-company-at-up-to-1-4-trillion",
+    "backfilled": true
   },
   {
     "id": "c26",
@@ -368,7 +393,8 @@
     "status": "open",
     "resolved": null,
     "outcome": null,
-    "url": null
+    "url": null,
+    "backfilled": true
   },
   {
     "id": "c27",
@@ -383,7 +409,8 @@
     "status": "partly",
     "resolved": "2026-11-02",
     "outcome": "Priced $10B of stock at $116, 20% below the September baseline, plus $10B of notes at 7.00-8.65% coupons, 145-175bp wider than its February deal. Done, but at junk-like coupons and with equity dilution.",
-    "url": "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526442729/d181425d424b5.htm"
+    "url": "https://www.sec.gov/Archives/edgar/data/0001341439/000119312526442729/d181425d424b5.htm",
+    "backfilled": true
   },
   {
     "id": "c28",
@@ -397,7 +424,8 @@
     "status": "did_not",
     "resolved": "2026-10-13",
     "outcome": "It fell to 23% in the October survey from 28% in September, behind bond yields and inflation.",
-    "url": "https://www.cnbc.com/2026/10/13/bofa-survey-10-year-treasury-yield-bonds.html"
+    "url": "https://www.cnbc.com/2026/10/13/bofa-survey-10-year-treasury-yield-bonds.html",
+    "backfilled": true
   },
   {
     "id": "c29",

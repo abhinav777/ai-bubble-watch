@@ -1,16 +1,79 @@
 # AI Bubble Watch
 
-A daily, evidence-weighted read on whether the AI investment boom is deflating. A fixed framework of 34 signals in seven pillars is scored every US trading day after the close by an automated check (a Claude Code cloud routine), with a separate pre-market overnight watch that alerts only when something would move a signal, that reads filings, prices, spreads and wires, weights every source by reliability and incentive, and commits one row to `data/runs.json`. The page at the GitHub Pages URL renders from those files.
+A daily, rule-based read on whether the AI investment boom is deflating. A fixed framework of 34 signals in seven pillars is scored after every US market close by an automated check (a Claude Code cloud routine). A second, pre-market watch alerts only when something would move a signal. The dashboard is at https://abhinav777.github.io/ai-bubble-watch/ and renders straight from the files in this repository.
 
-- `index.html`, `assets/` — the dashboard (no build step; plain HTML/CSS/JS)
-- `data/runs.json` — one record per trading day: stage, counts, amplifier, circularity level, all 33 signal colors and readings, market snapshot, the four public tracker readings, changes, top developments
-- `data/events.json` — dated events that moved a signal or bear on the thesis
-- `data/status.json` — heartbeat written by both routines: when the daily check last ran and which close it scored, and when the overnight watch last ran and what it found (feeds the header)
-- `data/framework.json` — pillars, signals, thresholds, stage rules, source tiers, calendar, changelog
-- `data/concerns.json` — the concerns ledger: every specific worry with a deadline, settled against what happened (feeds the Retro page, `retro.html`)
-- `briefs/` — the full daily brief as Markdown, one file per run
-- `next/` — a second layout of the dashboard and the Retro page, on trial beside the first. It reads the same data files; a Layout switch in the header of every page moves between the two. `data/next/events-extra.json` (a short headline and a direction mark per event) and `data/next/reads.json` (each day's read re-shelved into four parts, each cut into short labelled points with the wording unchanged) feed only this layout, and it falls back to the plain entry wherever they are missing
-- `docs/` — the framework document, the daily routine's prompt, the overnight watch's prompt, and periodic retrospectives (`review-YYYY-MM-DD.md`)
-- `docs/CHANGELOG.md` — every change to the rules, the sources and the dashboard, newest first (mirrors the changelog in `data/framework.json`)
+## What this is, and what it is not
 
-Stages follow the dot-com template: 1 price break, 2 funding window closes, 3 revenue misses, 4 capex cliff, 5 credit event. Pillar F (macro) is an amplifier and never sets the stage. Pillar G (circularity: insider funding share, loop cash gap, vendor filing fingerprints, growth outside the loop) is scored on funding events and filings, is excluded from the 24-signal count, and is reported as a level (LOW / HIGH / BREAKING); its reds feed the stage 2 and 3 rules. Nothing here is investment advice.
+It is a research journal with rules. The stages are a rule-based classification on a dot-com template: 1 price break, 2 funding window closes, 3 revenue misses, 4 capex cliff, 5 credit event. They are a heuristic for organising evidence, not a validated model. There is one historical episode to compare against, the thresholds were set by judgment, and several signals move together, so the red count is not a count of independent confirmations.
+
+Nothing here is investment advice.
+
+## The signals
+
+| Pillar | Signals | Role |
+|---|---|---|
+| A Price and market structure | 6 | Counted; any red sets Stage 1 |
+| B Capex and guidance | 5 | Counted; sets Stages 3 and 4 |
+| C Financing and credit | 5 | Counted; sets Stage 5 |
+| D Demand and revenue | 5 | Counted; sets Stages 2 and 3 |
+| E Sentiment and narrative | 4 | Counted; E4 can set Stage 2 |
+| F Macro transmission | 5 | Amplifier only; never sets the stage |
+| G Circularity | 4 | Reported as a level; its reds join the Stage 2 and 3 rules |
+
+That is 34 signals. The red, yellow and green counts on the dashboard cover the 25 signals in pillars A to E. A signal whose source cannot be read is marked Not scored and left out of the counts for that day.
+
+## How a day is scored
+
+1. The daily check runs at 23:00 UTC on US trading days, after the close. It skips market holidays.
+2. It reads prices, spreads, filings and wires. Every reading records whether its source was **opened** by the run or is only a **lead** from a search snippet. Only an opened primary, wire or specialist source can change a color. A source that refused the run is reported as "could not check", never as "not found".
+3. Level signals change color only after two consecutive closes beyond a threshold.
+4. Before anything is published, `scripts/validate.py` recomputes everything that can be recomputed and blocks the publish if a number does not follow from the data. The same check runs on every push.
+
+The full rules are in [docs/routine-prompt.md](docs/routine-prompt.md), which is the exact text the daily check runs on. Every change to the rules is in [docs/CHANGELOG.md](docs/CHANGELOG.md), and the dashboard marks each rule change in its trend table, because rows scored before a change were not re-scored.
+
+## Files
+
+- `index.html`, `retro.html`, `assets/`: the dashboard and the Retro page. Plain HTML, CSS and JavaScript with no build step.
+- `data/runs.json`: one record per scored close. Stage, counts, amplifier, circularity level, all 34 signal colors with their readings, a market snapshot, the public tracker readings, what changed, and the top developments.
+- `data/events.json`: dated events that moved a signal or bear on the thesis.
+- `data/concerns.json`: every specific worry with a deadline, settled against what happened. The first 28 were written with hindsight on Nov 4, 2026 and are flagged `backfilled`; the Retro page does not count them in its hit rate.
+- `data/framework.json`: pillars, signals, thresholds, stage rules, source tiers, market holidays, rule-change dates, calendar and changelog.
+- `data/status.json`: a heartbeat written by both routines, which feeds the dashboard header.
+- `briefs/`: the full daily brief in Markdown, one file per run.
+- `docs/`: the framework document, the two prompts, the changelog and periodic retrospectives.
+- `scripts/validate.py`, `tests/`, `.github/workflows/validate.yml`: the checker, its tests and the dashboard tests.
+
+## Run it yourself
+
+Serve the folder and open http://localhost:8000/ (opening `index.html` as a file will not work, because the page loads its data with `fetch`):
+
+```bash
+python3 -m http.server 8000
+```
+
+Check the data and the dashboard logic. Python 3.9 or newer and Node 18 or newer are enough; nothing needs installing:
+
+```bash
+python3 scripts/validate.py
+python3 tests/validate_test.py
+for f in tests/*.test.js; do node "$f"; done
+```
+
+## What can and cannot be reproduced
+
+Can be recomputed from the stored data, and is, on every push:
+
+- the red, yellow and green counts, the amplifier and the circularity level, for every row
+- the stage, from the colors, for every row since the stage rule took its current form on Nov 11, 2026
+- the colors of the price and rate signals (A1, A2, A3, A5, F1, F2) from the stored market numbers, including the two-close rule, since Nov 9, 2026
+- the list of changed signals, against the previous row
+- E2 and E3 from their stored inputs, for rows from Dec 11, 2026
+
+Cannot be reproduced:
+
+- The reading of news, filings and company statements. A language model does it, under written rules, and the same sources read again could be judged differently. Each brief cites what was read so a person can check it.
+- Sources themselves. Pages change or disappear, and some prices come from feeds that do not publish history.
+- Older rows under today's rules. The rules changed on the dates marked in the trend table and earlier rows were left as scored.
+- The first 28 concerns, which were reconstructed after the fact.
+
+The checker's warnings on old rows are known gaps in the early record: a Sep 18 row that re-scored the Sep 17 close, and two days whose list of changed signals was incomplete.
