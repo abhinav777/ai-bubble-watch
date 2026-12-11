@@ -119,9 +119,11 @@ def base():
     last = runs[-1]
     row = copy.deepcopy(last)
     row.update(date=DAY, close_date=DAY, as_of='close', changed=[])
+    row.pop('read_parts', None)                    # the synthetic row starts without a cut, whatever the real row carried; cases add one
     for s in row['signals'].values():
         s['basis'] = 'none' if s['c'] == 'N' else 'opened'
         s['as_of'] = DAY
+        s.pop('stale', None)                       # every reading in the synthetic row is observed today, whatever the real row carried
     five_back = (runs + [row])[len(runs) - 5]
     row['trackers'] = copy.deepcopy(five_back.get('trackers') or {})
     row['trackers'].pop('boomorbubble', None)      # retired by its publisher: rows from Dec 11 leave it out
@@ -395,12 +397,12 @@ case('an event with a paragraph for a headline', "'h' must be a one-line headlin
 
 
 def reword(reads):
-    day = load('runs.json')[-1]['date']
+    day = max(reads)                               # the newest day the side file holds; the latest row may carry its own cut instead
     reads[day]['happened'][0]['t'] += ' Unprecedented.'
 
 
 def renumber(reads):
-    day = load('runs.json')[-1]['date']
+    day = max(reads)
     reads[day]['happened'][0]['t'] += ' 99.9'
 
 
