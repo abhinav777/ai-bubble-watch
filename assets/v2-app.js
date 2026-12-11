@@ -58,8 +58,37 @@
   let di = runs.length-1;
   // A side-file split is used only while it still matches the read it was cut from, so a later addendum to a read is never hidden.
   const fp = (s)=>{ s=str(s); let h=5381; for(let i=0;i<s.length;i++) h=((h*33)^s.charCodeAt(i))>>>0; return s.length+':'+h.toString(36); };
+  // A split written into the row is used only while its points still give back the whole read, word for word,
+  // so text added to a read later is never hidden behind an older split. scripts/validate.py applies the same test.
+  const squash = (s)=>str(s).replace(/[ \t\r\n]+/g,' ').trim();
+  const PART_KEYS = ['happened','changes','against','net'];
+  const covers = (read, p)=>{
+    const text = squash(read), used = [];
+    for(const key of PART_KEYS){
+      if(!Array.isArray(p[key])) return false;
+      for(const x of p[key]){
+        const t = squash(x&&typeof x==='object'?x.t:'');
+        if(!t) return false;
+        let from = 0, hit = -1;
+        for(;;){
+          const i = text.indexOf(t, from);
+          if(i<0) break;
+          if(used.every(([a,b])=> i+t.length<=a || i>=b)){ hit = i; break; }
+          from = i+1;
+        }
+        if(hit<0) return false;
+        used.push([hit, hit+t.length]);
+      }
+    }
+    if(!used.length) return false;
+    used.sort((a,b)=>a[0]-b[0]);
+    let pos = 0;
+    for(const [a,b] of used){ if(text.slice(pos,a).trim()) return false; pos = b; }
+    return !text.slice(pos).trim();
+  };
   const partsOf = (r)=>{
-    if(r.read_parts&&typeof r.read_parts==='object'&&!Array.isArray(r.read_parts)) return r.read_parts;
+    const mine = r.read_parts;
+    if(mine&&typeof mine==='object'&&!Array.isArray(mine)&&covers(r.read,mine)) return mine;
     const x = own(rdx,r.date) ? obj(rdx[r.date]) : null;
     return (x && (!x.src || x.src===fp(r.read))) ? x : null;
   };

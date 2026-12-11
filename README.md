@@ -35,7 +35,7 @@ The full rules are in [docs/routine-prompt.md](docs/routine-prompt.md), which is
 
 - `index.html`, `retro.html`, `assets/v2-app.js`, `assets/v2-retro.js`, `assets/v2.css`: the dashboard and the Retro page in the default layout. Plain HTML, CSS and JavaScript with no build step.
 - `classic.html`, `classic-retro.html`, `assets/app.js`, `assets/retro.js`: the earlier layout, kept beside the default one. A Layout switch in every page header moves between the two. Both layouts read the same data and share `assets/style.css` and `assets/status.js`.
-- `data/extra/events-extra.json`, `data/extra/reads.json`: additions used by the default layout only. A short headline and a direction mark (toward deflation, against it, neutral) for each event, and each day's read cut into four parts of short labelled points with the wording unchanged. A day or an event without them is shown plain, and a split is ignored once the read it was cut from changes.
+- Presentation fields for the default layout: a short headline `h` and a direction mark `dir` (toward deflation, against it, neutral) on each event, and `read_parts` on each row, which is a headline plus the read cut into four parts of short labelled points. From Dec 11, 2026 the daily check writes them into `data/events.json` and `data/runs.json` itself; `scripts/split_read.py` slices the read at the sentence starts the check names, so no word is retyped. For earlier days they sit in `data/extra/events-extra.json` and `data/extra/reads.json`. A day or an event without them is shown plain, and a cut is set aside as soon as its read changes.
 - `data/runs.json`: one record per scored close. Stage, counts, amplifier, circularity level, all 34 signal colors with their readings, a market snapshot, the public tracker readings, what changed, and the top developments.
 - `data/events.json`: dated events that moved a signal or bear on the thesis.
 - `data/concerns.json`: every specific worry with a deadline, settled against what happened. The first 28 were written with hindsight on Nov 4, 2026 and are flagged `backfilled`; the Retro page does not count them in its hit rate.
@@ -43,7 +43,7 @@ The full rules are in [docs/routine-prompt.md](docs/routine-prompt.md), which is
 - `data/status.json`: a heartbeat written by both routines, which feeds the dashboard header.
 - `briefs/`: the full daily brief in Markdown, one file per run.
 - `docs/`: the framework document, the two prompts, the changelog and periodic retrospectives.
-- `scripts/validate.py`, `tests/`, `.github/workflows/validate.yml`: the checker, its tests and the dashboard tests.
+- `scripts/validate.py`, `scripts/split_read.py`, `tests/`, `.github/workflows/validate.yml`: the checker, the cutter for the daily read, their tests and the dashboard tests.
 
 ## Run it yourself
 
@@ -77,6 +77,6 @@ Cannot be reproduced:
 - Sources themselves. Pages change or disappear, and some prices come from feeds that do not publish history.
 - Older rows under today's rules. The rules changed on the dates marked in the trend table and earlier rows were left as scored.
 - The first 28 concerns, which were reconstructed after the fact.
-- The headlines, direction marks and point labels in `data/extra/`. A language model wrote them after the fact. The point text is cut from each read word for word, which is checked; the labels and the direction marks are judgment calls.
+- The headlines, direction marks and point labels. A language model writes them, and they are judgment calls. From Dec 11, 2026 the points give back the read word for word, which is checked. For Sep 15 to Dec 10 they were written after the fact: they add no word and change no number, which is also checked, but they drop the joining words where a sentence was divided between parts, 123 of about 15,000 words. The read itself is always shown unchanged in the classic layout.
 
 The checker's warnings on old rows are known gaps in the early record: a Sep 18 row that re-scored the Sep 17 close, and two days whose list of changed signals was incomplete.

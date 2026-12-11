@@ -451,13 +451,39 @@ test('9 the daily read: labelled points from the row or the side file, plain sen
   has(stale, 'now-body', '<span>A second point follows.</span>');
   has(stale, 'now-body', 'one sentence per line');
 
-  // a split written into the row itself wins over the side file
-  const own = clone(runs); own[4].read_parts = { headline: 'Row headline', happened: [{ k: 'Row label', t: 'Row point.' }], changes: [], against: [{ k: 'Other side', t: 'A counterpoint.' }], net: [] };
-  const b = await index(Object.assign(withReads({ '2026-11-06': Object.assign({ src: fp(READ) }, split) }), { 'data/runs.json': own }));
+  // a split written into the row itself wins over the side file, as long as its points give back the read word for word
+  // (in any order, since the parts regroup the sentences)
+  const rowSplit = { headline: 'Row headline', happened: [{ k: 'Row label', t: 'The filing names Mr. Smith as chair.' }], changes: [], against: [{ k: 'Other side', t: 'A second point follows.' }], net: [{ k: 'Bottom line', t: 'The headline sentence.' }] };
+  const own = clone(runs); own[4].read_parts = rowSplit;
+  const sideToo = withReads({ '2026-11-06': Object.assign({ src: fp(READ) }, split) });
+  const b = await index(Object.assign({}, sideToo, { 'data/runs.json': own }));
   clean(b);
   has(b, 'now-body', '<p class="headline">Row headline</p>');
-  has(b, 'now-body', '<b>Other side</b><span>A counterpoint.</span>');
+  has(b, 'now-body', '<b>Other side</b><span>A second point follows.</span>');
+  has(b, 'now-body', '<b>Bottom line</b><span>The headline sentence.</span>');
   hasNot(b, 'now-body', 'Side-file headline');
+
+  // text added to the read after the row's split was cut: the split is set aside, so the addition cannot be hidden
+  const later = clone(own); later[4].read = READ + ' Addendum: a late filing.';
+  const c = await index(Object.assign({}, sideToo, { 'data/runs.json': later }));
+  clean(c);
+  hasNot(c, 'now-body', 'Row headline');
+  hasNot(c, 'now-body', 'Side-file headline');                 // the side file was cut from the earlier read as well
+  has(c, 'now-body', '<span>Addendum: a late filing.</span>');
+  has(c, 'now-body', 'one sentence per line');
+  // a row split that changes a word, repeats a sentence or is not made of lists is set aside the same way
+  for (const broken of [
+    Object.assign({}, rowSplit, { net: [{ k: 'Bottom line', t: 'The headline sentence, reworded.' }] }),
+    Object.assign({}, rowSplit, { changes: [{ k: 'Again', t: 'A second point follows.' }] }),
+    Object.assign({}, rowSplit, { changes: 'Plain prose.' }),
+    Object.assign({}, rowSplit, { net: [] }),
+  ]) {
+    const bad = clone(runs); bad[4].read_parts = broken;
+    const d = await index(Object.assign({}, withReads(MISSING), { 'data/runs.json': bad }));
+    clean(d);
+    hasNot(d, 'now-body', 'Row headline');
+    has(d, 'now-body', '<p class="headline">The headline sentence.</p>');
+  }
 
   // no side files at all
   const none = await index(Object.assign(withReads(MISSING), NO_EXTRAS));

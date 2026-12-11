@@ -2,8 +2,9 @@
 """Checks the published data before it goes out. Standard library only.
 
 Run from the repository root:  python3 scripts/validate.py
-Exit code 1 if any ERROR is printed. WARN lines describe older rows that were
-scored before a rule existed; they are reported, not enforced.
+Exit code 1 if any ERROR is printed. WARN lines are reported, not enforced: they
+describe older rows that were scored before a rule existed, or a day whose read or
+events lack the dashboard's presentation fields (which must never hold up a score).
 
 What it does not do: it cannot tell whether a reading is true. It checks that
 every row is complete, that everything computable from the stored colors and
@@ -17,6 +18,7 @@ import sys
 
 ROOT = os.environ.get('ABW_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # ABW_ROOT is for the tests
 STRICT_FROM = '2026-12-11'      # rows and events dated on or after this follow the Dec 11 rules
+CUT_FROM = '2026-12-11'         # from this date the daily check writes read_parts on its row and h and dir on its events
 STAGE_RULES_FROM = '2026-11-11'  # stage rule in its current form
 HYSTERESIS_FROM = '2026-11-09'   # first row whose previous row was also scored under the Nov 6 rules
 ALL34_FROM = '2026-11-06'
@@ -64,6 +66,75 @@ def ok_url(u):
 
 SEV = {'G': 0, 'Y': 1, 'R': 2}
 COL = 'GYR'
+PARTS = ('happened', 'changes', 'against', 'net')
+DIRS = ('toward', 'against', 'neutral')
+
+
+def squash(s):
+    return re.sub(r'[ \t\r\n]+', ' ', s).strip()
+
+
+def parts_problem(read, rp):
+    """None when read_parts is well formed and its points give back the read word for word, else what is wrong."""
+    if not isinstance(rp, dict):
+        return 'must be an object'
+    extra = sorted(set(rp) - set(PARTS) - {'headline'})
+    if extra:
+        return f'unknown keys {extra}'
+    h = rp.get('headline')
+    if not isinstance(h, str) or not h.strip() or len(h) > 200 or '\n' in h:
+        return 'headline must be one line of at most 200 characters'
+    text, used = squash(read if isinstance(read, str) else ''), []
+    for name in PARTS:
+        pts = rp.get(name)
+        if not isinstance(pts, list):
+            return f"'{name}' must be a list of points (an empty list when there are none)"
+        for p in pts:
+            if not isinstance(p, dict) or not isinstance(p.get('k'), str) or not isinstance(p.get('t'), str):
+                return f"every point in '{name}' needs a label 'k' and a text 't'"
+            if not 1 <= len(p['k'].split()) <= 6 or len(p['k']) > 48:
+                return f"label {p['k']!r} must be 1 to 6 words"
+            t = squash(p['t'])
+            start, hit = 0, None
+            while t:
+                i = text.find(t, start)
+                if i < 0:
+                    break
+                if all(i + len(t) <= a or i >= b for a, b in used):
+                    hit = i
+                    break
+                start = i + 1
+            if hit is None:
+                return f"the point {p['k']!r} is not in the read word for word: {t[:60]!r}"
+            used.append((hit, hit + len(t)))
+    if not rp['happened']:
+        return "'happened' has no points"
+    pos = 0
+    for a, b in sorted(used):
+        if text[pos:a].strip():
+            return f'leaves out part of the read: {text[pos:a].strip()[:60]!r}'
+        pos = b
+    if text[pos:].strip():
+        return f'leaves out part of the read: {text[pos:].strip()[:60]!r}'
+    return None
+
+
+def fingerprint(s):
+    """The same fingerprint assets/v2-app.js computes for a read (see fp there)."""
+    b, h = s.encode('utf-16-le'), 5381
+    for i in range(0, len(b), 2):
+        h = ((h * 33) ^ int.from_bytes(b[i:i + 2], 'little')) & 0xFFFFFFFF
+    out = ''
+    while True:
+        h, d = divmod(h, 36)
+        out = '0123456789abcdefghijklmnopqrstuvwxyz'[d] + out
+        if not h:
+            break
+    return f'{len(b) // 2}:{out}'
+
+
+def words(s):
+    return re.findall(r'[a-z0-9]+(?:[.,][0-9]+)*%?', s.lower())
 
 
 def band(value, lo, hi):
@@ -284,6 +355,13 @@ def main():
                 if col('E3') != want_c:
                     err(f"{tag} E3: {read} trackers read, {worse} deteriorating against the {runs[n - 5]['date']} row: expected {want_c}, row has {col('E3')}")
 
+        if 'read_parts' in r:
+            problem = parts_problem(r.get('read'), r['read_parts'])
+            if problem:
+                err(f'{tag}: read_parts {problem}')
+        elif d >= CUT_FROM:
+            warn(f"{tag}: no read_parts, so the dashboard shows this day's read plain (run scripts/split_read.py)")
+
         for i, tp in enumerate(r.get('top') or []):
             if not isinstance(tp, dict) or not ok_url(tp.get('url')):
                 err(f'{tag}: top[{i}] has a link that is neither http(s) nor a file under briefs/ or docs/')
@@ -291,6 +369,7 @@ def main():
             err(f'{tag}: run_url is not an http(s) address')
 
     # ------------------------------------------------------------------- events
+    last_row = max((x for x in dates if is_date(x)), default='')
     for n, e in enumerate(events if isinstance(events, list) else []):
         tag = f"events.json #{n} ({e.get('date')})"
         if not is_date(e.get('date')):
@@ -309,6 +388,13 @@ def main():
             warn(f'{tag}: unknown signal ids {bad}')
         if e['date'] >= STRICT_FROM and e.get('basis') not in ('opened', 'snippet'):
             err(f"{tag}: needs basis 'opened' or 'snippet'")
+        if 'h' in e and (not isinstance(e['h'], str) or not e['h'].strip() or len(e['h']) > 90 or '\n' in e['h']):
+            err(f"{tag}: 'h' must be a one-line headline of at most 90 characters")
+        if 'dir' in e and e['dir'] not in DIRS:
+            err(f"{tag}: 'dir' must be toward, against or neutral (found {e['dir']!r})")
+        # an alert logged after the latest row is marked by the next daily check, so it is not yet due
+        if CUT_FROM <= e['date'] <= last_row and not ('h' in e and 'dir' in e):
+            warn(f"{tag}: no 'h' or 'dir', so the dashboard shows this entry as not marked yet")
     if not isinstance(events, list):
         err('events.json: must be a list')
 
@@ -335,6 +421,41 @@ def main():
             err(f'{tag}: backfilled, when present, must be true')
     if not isinstance(concerns, list):
         err('concerns.json: must be a list')
+
+    # ------------------------------------------------------- the default layout's side files
+    # Written after the fact for the days before CUT_FROM. A day's split is used by the page only while its "src"
+    # matches the read, so only those are checked: no word that is not in the read, and the same numbers.
+    extra = os.path.join(ROOT, 'data', 'extra')
+    if os.path.exists(os.path.join(extra, 'reads.json')):
+        side = load(os.path.join('extra', 'reads.json'))
+        by_date = {r.get('date'): r for r in runs}
+        for d, x in (side.items() if isinstance(side, dict) else []):
+            r = by_date.get(d)
+            if not isinstance(x, dict) or r is None or x.get('src') != fingerprint(str(r.get('read') or '')):
+                continue
+            pts = ' '.join(str(p.get('t', '')) for name in PARTS for p in (x.get(name) or []) if isinstance(p, dict))
+            have = {}
+            for w in words(str(r['read'])):
+                have[w] = have.get(w, 0) + 1
+            added = []
+            for w in words(pts):
+                if have.get(w, 0) <= 0:
+                    added.append(w)
+                have[w] = have.get(w, 0) - 1
+            if added:
+                err(f'extra/reads.json {d}: the points use words that are not in the read: {added[:6]}')
+            num = lambda s: sorted(re.findall(r'\d[\d,.]*\d|\d', s))  # noqa: E731
+            if num(pts) != num(str(r['read'])):
+                err(f'extra/reads.json {d}: the numbers in the points are not the numbers in the read')
+        if not isinstance(side, dict):
+            err('extra/reads.json: must be an object keyed by date')
+    if os.path.exists(os.path.join(extra, 'events-extra.json')):
+        side = load(os.path.join('extra', 'events-extra.json'))
+        for k, x in (side.items() if isinstance(side, dict) else []):
+            if not isinstance(x, dict) or not isinstance(x.get('h'), str) or x.get('dir') not in DIRS:
+                err(f'extra/events-extra.json {k[:40]!r}: needs a headline h and a dir of toward, against or neutral')
+        if not isinstance(side, dict):
+            err('extra/events-extra.json: must be an object')
 
     # ------------------------------------------------------------------- status
     if not isinstance(status, dict) or not isinstance(status.get('daily'), dict):
