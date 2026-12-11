@@ -93,6 +93,9 @@ td.note{color:var(--muted);min-width:22ch}
 .tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:16px}
 @media (max-width:860px){.tiles{grid-template-columns:repeat(2,1fr)}}
 @media (max-width:460px){.tiles{grid-template-columns:1fr}}
+/* the Trackers strip holds three tiles: three across, or one above the other, never two and an orphan */
+#trackers{grid-template-columns:repeat(3,1fr)}
+@media (max-width:700px){#trackers{grid-template-columns:1fr}}
 .tile{background:var(--surface);border:1px solid var(--rule);border-radius:10px;padding:16px 18px;display:flex;flex-direction:column;gap:4px}
 .tile .k{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
 .tile .v{font-family:"Newsreader",Georgia,serif;font-size:34px;line-height:1;font-weight:500;font-variant-numeric:tabular-nums}

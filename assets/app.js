@@ -150,11 +150,10 @@
     // CALENDAR
     const cal = list(fw.calendar).map(c=>`<li><span class="d">${esc(c.when)}</span><div>${esc(c.what)}</div></li>`).join('');
 
-    // TRACKERS
+    // TRACKERS: the three gauges signal E3 reads. A fourth, boomorbubble.ai, was retired by its publisher; its last value stays in the rows and is not drawn.
     const TR = [
       {key:'aibubble_watch', name:'aibubble.watch', url:'https://aibubble.watch/en-US/ai-bubble-monitor', fmt:v=>fmt(v,0), what:'Composite 0 to 100 from five sub-indicators including narrative heat'},
       {key:'aibubblemonitor', name:'aibubblemonitor.com', url:'https://aibubblemonitor.com/', fmt:v=>fmt(v,0), what:'Composite 0 to 100: valuation, momentum, concentration, systemic risk'},
-      {key:'boomorbubble', name:'Exponential View', url:'https://boomorbubble.ai/', fmt:v=>num(v)+'/5', what:'Red gauges of five; two reds mean trouble, three imminent trouble'},
       {key:'polymarket_burst', name:'Polymarket', url:'https://polymarket.com/event/ai-bubble-burst-by', fmt:v=>fmt(v,v<10?1:0,'%'), what:'Price of "AI bubble burst in 2026?" resolving yes'}
     ];
     const trackers = TR.map(t=>{

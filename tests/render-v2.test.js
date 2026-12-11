@@ -601,6 +601,19 @@ test('11 the changelog lists the newest entry first', async () => {
   ok(dates.every((d, i) => i === 0 || d <= dates[i - 1]), 'changelog dates should run newest to oldest');
 });
 
+test('12 the trackers strip shows the three gauges E3 reads, each with its trend line, and not the retired one', async () => {
+  const a = await index();
+  clean(a);
+  const t = a.els.trackers.innerHTML;
+  eq((t.match(/<div class="tile">/g) || []).length, 3, 'tracker tiles');
+  eq((t.match(/<svg class="tspark"/g) || []).length, 3, 'tracker trend lines');
+  for (const name of ['aibubble.watch', 'aibubblemonitor.com', 'Polymarket']) has(a, 'trackers', '>' + name + '</a>');
+  hasNot(a, 'trackers', 'Exponential View');
+  hasNot(a, 'trackers', 'boomorbubble');
+  ok(json('data/runs.json').some((r) => r.trackers && r.trackers.boomorbubble), 'the rows still hold the retired reading, so the page is what leaves it out');
+  ok(!read('index.html').includes('Exponential View'), 'the page text should not mention the retired tracker');
+});
+
 (async () => {
   for (const t of pending) {
     try { await t.fn(); await tick(); console.log('PASS ' + t.name); }

@@ -701,6 +701,11 @@
       "date": "2026-12-11",
       "title": "a light and dark control in the header",
       "t": "Every page now has a Theme control in its header: Auto follows the reader's device, as the pages always did, and Light and Dark pin the page either way. The choice is kept in the reader's own browser and nothing is sent anywhere. Presentation only: no rule, threshold, color or count changed."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "the retired Exponential View tracker leaves the page",
+      "t": "The Trackers strip no longer shows the Exponential View tile and its trend line. Its publisher retired the gauge in November, so the tile only repeated a last value from Nov 3, and signal E3 no longer counts it. The strip now shows the three gauges E3 reads. The readings already recorded stay in the data, and the September 15 baseline still lists the gauge as it stood that day. No rule, threshold, color or count changed."
     }
   ],
   "circularity": {

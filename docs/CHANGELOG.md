@@ -2,6 +2,10 @@
 
 Changes to the rules, the data sources and the dashboard, newest first. This file is written from the `changelog` array in `data/framework.json` by `scripts/changelog_md.py`; daily readings live in `data/runs.json` and the briefs.
 
+## 2026-12-11 (the retired Exponential View tracker leaves the page)
+
+The Trackers strip no longer shows the Exponential View tile and its trend line. Its publisher retired the gauge in November, so the tile only repeated a last value from Nov 3, and signal E3 no longer counts it. The strip now shows the three gauges E3 reads. The readings already recorded stay in the data, and the September 15 baseline still lists the gauge as it stood that day. No rule, threshold, color or count changed.
+
 ## 2026-12-11 (a light and dark control in the header)
 
 Every page now has a Theme control in its header: Auto follows the reader's device, as the pages always did, and Light and Dark pin the page either way. The choice is kept in the reader's own browser and nothing is sent anywhere. Presentation only: no rule, threshold, color or count changed.
