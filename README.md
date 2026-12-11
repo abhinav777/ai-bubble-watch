@@ -44,6 +44,7 @@ The full rules are in [docs/routine-prompt.md](docs/routine-prompt.md), which is
 - `briefs/`: the full daily brief in Markdown, one file per run.
 - `docs/`: the framework document, the two prompts, the changelog and periodic retrospectives.
 - `scripts/validate.py`, `scripts/split_read.py`, `tests/`, `.github/workflows/validate.yml`: the checker, the cutter for the daily read, their tests and the dashboard tests.
+- `LICENSE`, `LICENSE-DATA`, `SECURITY.md`: the two licenses and how to report a security problem. See the last two sections.
 - `scripts/changelog_md.py`: writes `docs/CHANGELOG.md` from the changelog array in `data/framework.json`.
 - `scripts/fcf.py`: writes `data/fcf.json`, the five hyperscalers' free cash flow after capex over the last four reported quarters, from the tagged cash-flow lines in their SEC filings. Context for signal B1; it sets no color.
 - `scripts/sec_text.py`: the reader the runs use to print the passages of an SEC filing. To use it yourself, set `SEC_USER_AGENT` to your own name and contact address first, as SEC asks of automated readers.
@@ -86,3 +87,15 @@ Cannot be reproduced:
 - The headlines, direction marks and point labels. A language model writes them, and they are judgment calls. From Dec 11, 2026 the points give back the read word for word, which is checked. For Sep 15 to Dec 10 they were written after the fact: they add no word and change no number, which is also checked, but they drop the joining words where a sentence was divided between parts, 123 of about 15,000 words. The read itself is always shown unchanged in the classic layout.
 
 The checker's warnings on old rows are known gaps in the early record: a Sep 18 row that re-scored the Sep 17 close, and two days whose list of changed signals was incomplete.
+
+## License
+
+- **Code: MIT License.** Everything in `assets/`, `scripts/`, `tests/` and `.github/`, and the HTML pages. See [LICENSE](LICENSE).
+- **Data and writing: Creative Commons Attribution 4.0.** Everything in `data/`, `briefs/` and `docs/`, and this README. See [LICENSE-DATA](LICENSE-DATA). You may reuse them, changed or not, if you credit the project and say what you changed. A credit line that works: "AI Bubble Watch, github.com/abhinav777/ai-bubble-watch, CC BY 4.0".
+- **Not covered: other people's material.** Headlines, quotations and figures from the sources that the briefs and the event log cite stay with their owners, and so do the readings of the other public trackers. The licenses cover the selection, the scoring and the writing.
+- Much of the scoring and writing is done by a language model under the written rules. The licenses grant whatever rights the project holds in that work.
+- Both licenses come without warranty, and nothing here is investment advice.
+
+## Security
+
+To report a security problem, use **Report a vulnerability** on the repository's Security tab, which is private. [SECURITY.md](SECURITY.md) says what counts. A wrong or stale reading is not a security problem: open an ordinary issue.
