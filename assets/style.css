@@ -180,3 +180,13 @@ details.ref[open] summary::before{content:"\2212  "}
 .strip.alert .dot{background:var(--y)}
 .strip.missing .dot{background:var(--r)}
 .strip b{color:var(--ink);font-weight:500;text-transform:uppercase;letter-spacing:.06em}
+
+/* layout switch: classic and new layouts run side by side during the trial */
+.switch{display:inline-flex;align-items:center;font-family:"IBM Plex Mono",ui-monospace,Menlo,monospace;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--muted)}
+.switch span{margin-right:8px}
+.switch a{padding:3px 9px;border:1px solid var(--rule);background:var(--surface);color:var(--muted);text-decoration:none}
+.switch a+a{margin-left:-1px}
+.switch a:first-of-type{border-radius:5px 0 0 5px}
+.switch a:last-of-type{border-radius:0 5px 5px 0}
+.switch a:hover{color:var(--accent)}
+.switch a[aria-current]{position:relative;background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}

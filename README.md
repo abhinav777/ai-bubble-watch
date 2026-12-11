@@ -9,6 +9,7 @@ A daily, evidence-weighted read on whether the AI investment boom is deflating. 
 - `data/framework.json` — pillars, signals, thresholds, stage rules, source tiers, calendar, changelog
 - `data/concerns.json` — the concerns ledger: every specific worry with a deadline, settled against what happened (feeds the Retro page, `retro.html`)
 - `briefs/` — the full daily brief as Markdown, one file per run
+- `next/` — a second layout of the dashboard and the Retro page, on trial beside the first. It reads the same data files; a Layout switch in the header of every page moves between the two. `data/next/events-extra.json` (a short headline and a direction mark per event) and `data/next/reads.json` (each day's read re-shelved into four labelled parts) feed only this layout, and it falls back to the plain entry wherever they are missing
 - `docs/` — the framework document, the daily routine's prompt, the overnight watch's prompt, and periodic retrospectives (`review-YYYY-MM-DD.md`)
 - `docs/CHANGELOG.md` — every change to the rules, the sources and the dashboard, newest first (mirrors the changelog in `data/framework.json`)
 

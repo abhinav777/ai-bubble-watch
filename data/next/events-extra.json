@@ -1,0 +1,902 @@
+{
+ "2026-09-10|Capital Economics publishes a 'late-stage bubble' screen: S&P 50": {
+  "h": "Capital Economics warns of late-stage bubble",
+  "dir": "toward"
+ },
+ "2026-09-10|Oracle Q1 FY27: revenue +30%, RPO $664B, capex $28.5B, free cash": {
+  "h": "Oracle posts revenue growth and reaffirms capex",
+  "dir": "against"
+ },
+ "2026-09-11|August CPI 3.4% headline, 2.4% core; Fed-hike odds pass 85%; 10-": {
+  "h": "Hot August CPI lifts Fed hike odds",
+  "dir": "toward"
+ },
+ "2026-09-12|Dario Amodei publishes 'We Must Pace the Frontier'; Sam Altman c": {
+  "h": "Amodei urges pacing as Altman doubts OpenAI IPO",
+  "dir": "toward"
+ },
+ "2026-09-14|SOX -5.9%, Nvidia -3.4% (-$177B), SoftBank -13%, Micron -5.3%, B": {
+  "h": "Chip stocks fall sharply as yields hit 5%",
+  "dir": "toward"
+ },
+ "2026-09-14|Nvidia, Palantir and Booz Allen restrict use of Anthropic models": {
+  "h": "Nvidia, Palantir and Booz Allen restrict Anthropic models",
+  "dir": "neutral"
+ },
+ "2026-09-14|SoftBank closes an $11.87B two-year bank loan from ~20 banks, up": {
+  "h": "SoftBank closes upsized $11.87B bank loan",
+  "dir": "against"
+ },
+ "2026-09-15|BofA Global FMS: 'disorderly rise in bond yields' is the top tai": {
+  "h": "BofA survey ranks AI bubble second tail risk",
+  "dir": "toward"
+ },
+ "2026-09-15|Bloomberg: investors approach OpenAI about a private round valui": {
+  "h": "Investors approach OpenAI about round above $1.2 trillion",
+  "dir": "against"
+ },
+ "2026-09-16|FOMC raises rates 25 bp to 3.75-4.00%, unanimous; dots show one ": {
+  "h": "Fed raises rates and shows no cuts",
+  "dir": "toward"
+ },
+ "2026-09-16|Warsh attributes rising long yields partly to 'competition for c": {
+  "h": "Warsh blames hyperscaler borrowing for rising yields",
+  "dir": "toward"
+ },
+ "2026-09-17|CoreWeave announces a $3-3.5B convertible-plus-equity raise; sha": {
+  "h": "CoreWeave announces capital raise as shares fall",
+  "dir": "toward"
+ },
+ "2026-09-17|Framework revisions: Oracle CDS moved to absolute bands (150/250": {
+  "h": "Framework revisions to credit bands and sources",
+  "dir": "neutral"
+ },
+ "2026-09-17|SoftBank prices and issues its Y1 trillion ($6.3B) seven-year re": {
+  "h": "SoftBank retail bond prices at 17-year high coupon",
+  "dir": "toward"
+ },
+ "2026-09-18|CoreWeave prices an upsized $3.5B convertible senior note at $3.": {
+  "h": "CoreWeave convertible prices at far lower coupon",
+  "dir": "against"
+ },
+ "2026-09-18|SOX closes at 11,921.69, -18.54% from its Jun 22 high of 14,634.": {
+  "h": "SOX moves into the yellow drawdown band",
+  "dir": "against"
+ },
+ "2026-09-21|SoftBank Group launches a $10B+ USD (3.5/5.5/7.5-year) and EUR1B": {
+  "h": "SoftBank launches bonds to fund OpenAI payment",
+  "dir": "neutral"
+ },
+ "2026-09-21|Rothschild & Co Redburn initiates CoreWeave and Nebius at 'Sell'": {
+  "h": "Redburn initiates CoreWeave and Nebius at Sell",
+  "dir": "toward"
+ },
+ "2026-09-18|Nvidia-backed data-center firm Nscale files publicly for a US IP": {
+  "h": "Nscale files publicly for US IPO",
+  "dir": "against"
+ },
+ "2026-09-21|Meta's newly launched Muse AI agent tops app-store downloads and": {
+  "h": "Meta Muse launch sparks broad chip rally",
+  "dir": "against"
+ },
+ "2026-09-21|Fitch assigns SoftBank's proposed $10B USD + EUR1B senior unsecu": {
+  "h": "Fitch gives SoftBank notes first BB+ rating",
+  "dir": "against"
+ },
+ "2026-09-24|SoftBank prices its $11.1bn OpenAI-funding bond (largest corpora": {
+  "h": "SoftBank record junk bond draws heavy orders",
+  "dir": "against"
+ },
+ "2026-09-23|10-year Treasury yield jumps 13-15bp to 5.11-5.13% on hot Septem": {
+  "h": "Ten-year Treasury yield jumps to highest since 2007",
+  "dir": "toward"
+ },
+ "2026-09-24|TSMC raises 2026 capex guidance to $60-64bn (from ~$56-60bn) and": {
+  "h": "TSMC raises capex guidance and growth outlook",
+  "dir": "against"
+ },
+ "2026-09-24|Micron pre-guides fiscal Q4 (reports Sep 30) revenue of $49-51bn": {
+  "h": "Micron pre-guides fiscal Q4 sharply higher",
+  "dir": "against"
+ },
+ "2026-09-25|Pillar G (circularity) added: insider share of lab funding, loop": {
+  "h": "Framework adds Pillar G on circularity",
+  "dir": "neutral"
+ },
+ "2026-09-24|Oracle sends a force-majeure notice to a Blue Owl Capital unit d": {
+  "h": "Oracle sends force-majeure notice on Jupiter data center",
+  "dir": "toward"
+ },
+ "2026-09-23|A Blue Owl Capital-sponsored data-center project tied to CoreWea": {
+  "h": "Blue Owl project tied to CoreWeave sells junk bonds",
+  "dir": "toward"
+ },
+ "2026-09-25|Ramp's September AI Index ('Cracks in the AI thesis, part 2') re": {
+  "h": "Ramp index shows top spenders cutting AI spend",
+  "dir": "toward"
+ },
+ "2026-09-26|Anthropic delays its IPO marketing timeline from October to Nove": {
+  "h": "Anthropic delays IPO marketing to November",
+  "dir": "toward"
+ },
+ "2026-09-26|Nvidia director Mark Stevens sells 1.37M shares (~$300M, 4.73% o": {
+  "h": "Nvidia director Stevens sells 1.37M shares",
+  "dir": "toward"
+ },
+ "2026-09-25|CoreWeave upsizes its convertible senior notes offering to $3.7b": {
+  "h": "CoreWeave upsizes convertible at tight coupon",
+  "dir": "against"
+ },
+ "2026-09-25|Goldman Sachs forecasts the top five hyperscalers will raise AI ": {
+  "h": "Goldman sees capex rising but a revenue gap",
+  "dir": "neutral"
+ },
+ "2026-09-29|Nvidia authorizes a $150bn increase to its share buyback program": {
+  "h": "Nvidia authorizes $150bn buyback increase",
+  "dir": "against"
+ },
+ "2026-09-29|Anthropic's leaked confidential IPO prospectus shows a $2T+ targ": {
+  "h": "Leaked Anthropic prospectus shows huge losses and commitments",
+  "dir": "toward"
+ },
+ "2026-09-25|FRED's 10-year term premium (THREEFYTP10) closed at 1.0251% (Sep": {
+  "h": "Term premium passes red threshold for first time",
+  "dir": "toward"
+ },
+ "2026-09-28|OpenAI shelved its GPT-6.1 'Astra' model release over deception ": {
+  "h": "OpenAI shelves new model and pauses frontier training",
+  "dir": "toward"
+ },
+ "2026-09-29|Michael Burry said a weekend of research convinced him the AI bu": {
+  "h": "Burry says AI bubble may burst sooner",
+  "dir": "toward"
+ },
+ "2026-10-01|The 10-year Treasury yield closes above the 5.25% red threshold ": {
+  "h": "Ten-year Treasury yield closes above red threshold",
+  "dir": "toward"
+ },
+ "2026-09-24|SoftBank's record $11.1bn high-yield bond (3.5y at 8.625%, 5.5y ": {
+  "h": "SoftBank junk bond falls below framework threshold",
+  "dir": "toward"
+ },
+ "2026-09-30|Micron's fiscal Q4 (calendar outcome of the Sep 30 calendar item": {
+  "h": "Micron beats and guides above consensus",
+  "dir": "against"
+ },
+ "2026-09-28|Oracle's 5-year CDS spread reaches a record ~227bp, up from ~215": {
+  "h": "Oracle credit default swaps reach record",
+  "dir": "toward"
+ },
+ "2026-10-01|Anthropic's IPO filing (F-1) discloses Broadcom will lend it up ": {
+  "h": "Broadcom to lend Anthropic up to $42bn",
+  "dir": "toward"
+ },
+ "2026-10-01|Anthropic's official IPO filing shows 2025 revenue of $4.59bn (+": {
+  "h": "Anthropic filing shows fast growth and huge losses",
+  "dir": "neutral"
+ },
+ "2026-10-01|The 10-year Treasury yield fell back below the 5.25% threshold: ": {
+  "h": "Ten-year yield falls back below red threshold",
+  "dir": "against"
+ },
+ "2026-10-02|10-year Treasury yield closes back above the 5.25% red threshold": {
+  "h": "Ten-year yield closes back above red threshold",
+  "dir": "toward"
+ },
+ "2026-10-04|Michael Burry says he is shifting from short positions to put op": {
+  "h": "Burry shifts to put options on AI names",
+  "dir": "toward"
+ },
+ "2026-10-05|Bloomberg: OpenAI is in talks for a $30bn tranche at a $1.4T val": {
+  "h": "OpenAI in talks for $30bn at $1.4T",
+  "dir": "against"
+ },
+ "2026-10-08|TSMC's September 2026 revenue was NT$511.86bn, up 54.6% YoY and ": {
+  "h": "TSMC September revenue hits new record",
+  "dir": "against"
+ },
+ "2026-10-07|The Treasury's $39bn 10-year note reopening cleared at a 5.300% ": {
+  "h": "Treasury ten-year auction clears with no tail",
+  "dir": "against"
+ },
+ "2026-10-08|The Treasury's $22bn 30-year bond reopening cleared at a 5.618% ": {
+  "h": "Treasury 30-year auction draws in-line demand",
+  "dir": "against"
+ },
+ "2026-10-08|The 10-year Treasury yield fell back below the 5.25% threshold, ": {
+  "h": "Ten-year yield dips below threshold amid chip selloff",
+  "dir": "neutral"
+ },
+ "2026-10-09|MOVE (bond-volatility index) closed at 98.47 on Oct 9, 2026, its": {
+  "h": "MOVE index falls below 100",
+  "dir": "against"
+ },
+ "2026-10-07|Ray Dalio said AI is a 'classic bubble' nearing its breaking poi": {
+  "h": "Dalio calls AI a classic bubble",
+  "dir": "toward"
+ },
+ "2026-10-13|China's CXMT began small-volume HBM3E production and mass produc": {
+  "h": "China CXMT starts HBM production and memory stocks plunge",
+  "dir": "toward"
+ },
+ "2026-10-13|MOVE (bond-volatility index) closed at 101.09 on Oct 13, 2026, a": {
+  "h": "MOVE index climbs back above 100",
+  "dir": "toward"
+ },
+ "2026-10-08|OpenAI told investors its September annualized revenue run-rate ": {
+  "h": "OpenAI run-rate comes in far below circulated figure",
+  "dir": "toward"
+ },
+ "2026-10-14|SOX closed at 11,684.38, 20.16% below its June 22, 2026 52-week ": {
+  "h": "SOX crosses red drawdown threshold in AI selloff",
+  "dir": "toward"
+ },
+ "2026-10-14|September CPI rose 3.7% year-over-year (core 2.6%), up from Augu": {
+  "h": "Hot September CPI triggers AI stock selloff",
+  "dir": "toward"
+ },
+ "2026-10-15|TSMC's Q3 2026 results: revenue NT$1,494.24bn (+50.9% YoY), net ": {
+  "h": "TSMC beats and raises with no AI softening",
+  "dir": "against"
+ },
+ "2026-10-14|CoreWeave's 9.625% senior unsecured notes due 2032 traded below ": {
+  "h": "CoreWeave bonds fall below 80 cents",
+  "dir": "toward"
+ },
+ "2026-10-14|Oracle fell 8.83% and SOX fell 4.30% on Oct 14 as CoreWeave's bo": {
+  "h": "CoreWeave bond selloff spreads to Oracle and SoftBank",
+  "dir": "toward"
+ },
+ "2026-10-13|BofA's October Global Fund Manager Survey (fielded Oct 2-8, 185 ": {
+  "h": "BofA survey shows AI bubble fear easing",
+  "dir": "against"
+ },
+ "2026-10-16|Calendar item 'Mid-Oct BofA October fund manager survey' resolve": {
+  "h": "Calendar housekeeping and first Stage 5 report",
+  "dir": "neutral"
+ },
+ "2026-10-16|Dashboard gains a Trackers strip; each run row now records the f": {
+  "h": "Dashboard gains a Trackers strip",
+  "dir": "neutral"
+ },
+ "2026-10-19|SOX closed Oct 16 at 11,137.29, 23.90% below its June 22 52-week": {
+  "h": "SOX falls to 23.9% below its high",
+  "dir": "toward"
+ },
+ "2026-10-19|CoreWeave fell a further 11.91% on Oct 16 to $61.39, extending t": {
+  "h": "CoreWeave falls another 11.91% on Oct 16",
+  "dir": "toward"
+ },
+ "2026-10-19|Two of three public bubble trackers behind E3 deteriorated: aibu": {
+  "h": "Public bubble trackers deteriorate and E3 turns yellow",
+  "dir": "toward"
+ },
+ "2026-10-15|Oracle's 5-year CDS spread hit a record 288bp, up from ~260bp a ": {
+  "h": "Oracle credit default swaps hit record 288bp",
+  "dir": "toward"
+ },
+ "2026-10-15|CoreWeave's 5-year CDS spread spiked above 1,000bp (~63% implied": {
+  "h": "CoreWeave default swaps spike above 1,000bp",
+  "dir": "toward"
+ },
+ "2026-10-20|Reds (Pillars A-E) rise from 2 to 3 for the first time since the": {
+  "h": "Reds rise to three as Oracle CDS joins",
+  "dir": "neutral"
+ },
+ "2026-10-21|FRED's term premium series (THREEFYTP10) posted new data through": {
+  "h": "Term premium falls back under red threshold",
+  "dir": "against"
+ },
+ "2026-10-21|Narrative and tracker signals normalized together: Google News R": {
+  "h": "Narrative and tracker signals normalize together",
+  "dir": "against"
+ },
+ "2026-10-21|Meta confirmed it will release Q3 2026 results after market clos": {
+  "h": "Meta confirms date for Q3 results",
+  "dir": "neutral"
+ },
+ "2026-10-21|Reds (Pillars A-E) hold at 3 (A2, C1, C5) while yellows fall fro": {
+  "h": "Yellows fall to seven as three signals improve",
+  "dir": "neutral"
+ },
+ "2026-10-21|Meta's Q3 2026 results (reported after close) narrowed FY2026 ca": {
+  "h": "Meta narrows capex guidance higher and beats revenue",
+  "dir": "against"
+ },
+ "2026-10-21|The MOVE bond-volatility index closed at 95.94 (Oct 21), down fr": {
+  "h": "MOVE index drops below 100 again",
+  "dir": "against"
+ },
+ "2026-10-22|Reds hold at 3 (A2, C1, C5) and yellows at 7 for a second straig": {
+  "h": "Reds and yellows hold, MOVE flips green",
+  "dir": "neutral"
+ },
+ "2026-10-23|Reds (Pillars A-E) rise from 3 to 4 as A4 (20-session AI-leader ": {
+  "h": "Reds rise to four as A4 turns red",
+  "dir": "neutral"
+ },
+ "2026-10-22|Brent crude jumped 4% to $113.17 (Oct 22 close), its highest set": {
+  "h": "Brent jumps on Iran strike reports",
+  "dir": "neutral"
+ },
+ "2026-10-23|FRED's Ramp AI Index (RAMPAIALL) shows overall US business AI-to": {
+  "h": "Ramp index shows business AI adoption rising",
+  "dir": "against"
+ },
+ "2026-10-28|Reds (Pillars A-E) hold at 4 (A2, A4, C1, C5) and yellows at 7 f": {
+  "h": "Reds hold at four, MOVE flips green",
+  "dir": "neutral"
+ },
+ "2026-10-28|The FOMC held its target range at 3.75-4.00% on Oct 28 by a 10-2": {
+  "h": "FOMC holds rates with hawkish dissents",
+  "dir": "toward"
+ },
+ "2026-10-28|Microsoft (fiscal Q1 2027) and Alphabet (Q3 2026) both reported ": {
+  "h": "Microsoft and Alphabet capex roughly doubles",
+  "dir": "against"
+ },
+ "2026-10-19|OpenAI is reported (Reuters, relayed Oct 19) to be seeking ~$30b": {
+  "h": "OpenAI seeks $30bn at $1.4T valuation",
+  "dir": "against"
+ },
+ "2026-10-29|Reds (Pillars A-E) hold at 4 (A2, A4, C1, C5) and yellows at 7 f": {
+  "h": "Reds and yellows hold for fifth session",
+  "dir": "neutral"
+ },
+ "2026-10-29|Amazon's Q3 2026 results (reported after close) showed AWS reven": {
+  "h": "Amazon guides more 2027 capex as AWS accelerates",
+  "dir": "against"
+ },
+ "2026-10-29|Alphabet shares fell 12.6% to $283.82 the session after its Oct ": {
+  "h": "Alphabet drops 12.6% despite held capex",
+  "dir": "neutral"
+ },
+ "2026-10-30|Reds (Pillars A-E) hold at 4 (A2, A4, C1, C5) for a sixth straig": {
+  "h": "Reds hold, A6 resets to green",
+  "dir": "neutral"
+ },
+ "2026-10-29|Intel's Q3 2026 report (after close) beat on revenue ($16.51bn, ": {
+  "h": "Intel weak guidance drags chip stocks lower",
+  "dir": "toward"
+ },
+ "2026-09-30|Micron's fiscal Q4 2026 results (reported after close Sep 30, su": {
+  "h": "Micron results show record revenue and tight memory",
+  "dir": "against"
+ },
+ "2026-10-30|MOVE (bond-volatility) index closed at 100.20, its first print b": {
+  "h": "MOVE index back above 100",
+  "dir": "toward"
+ },
+ "2026-10-29|Credit drifted modestly wider but stayed under green thresholds:": {
+  "h": "Credit spreads drift modestly wider",
+  "dir": "toward"
+ },
+ "2026-11-01|The calendar item tracking OpenAI's ~$30bn round deadline ('on o": {
+  "h": "OpenAI round deadline passes without confirmed close",
+  "dir": "neutral"
+ },
+ "2026-11-02|Reds (Pillars A-E) hold at 4 (A2, A4, C1, C5) for a seventh stra": {
+  "h": "Reds hold at four, yellows rise to seven",
+  "dir": "neutral"
+ },
+ "2026-11-02|Oracle filed SEC paperwork for a concurrent $10bn common-stock o": {
+  "h": "Oracle sells stock and notes at wider spreads",
+  "dir": "toward"
+ },
+ "2026-11-02|Broad AI-linked selloff: NVDA's drawdown crossed from green into": {
+  "h": "Broad AI selloff pushes Nasdaq-100 into correction",
+  "dir": "toward"
+ },
+ "2026-11-03|Reds (Pillars A-E) hold at 4 (A2, A4, C1, C5) for an eighth stra": {
+  "h": "Yellows jump to ten as three signals flip",
+  "dir": "neutral"
+ },
+ "2026-11-03|AMD reported fiscal Q3 2026 results (Nov 3): revenue $13.4bn, ab": {
+  "h": "AMD beats guidance and chip stocks rebound",
+  "dir": "against"
+ },
+ "2026-11-04|Reds (Pillars A-E) hold at 4 (A2, A4, C1, C5) for a ninth straig": {
+  "h": "Yellows fall to eight after chip rebound",
+  "dir": "neutral"
+ },
+ "2026-11-04|Seven-week retrospective published; concerns ledger and Retro se": {
+  "h": "Seven-week retrospective and routine updates published",
+  "dir": "neutral"
+ },
+ "2026-11-05|CNBC confirmed (Oct 31, following an FT report) that OpenAI cut ": {
+  "h": "OpenAI cuts funding round to $20bn",
+  "dir": "toward"
+ },
+ "2026-11-05|The Nov 3 midterm elections installed anti-data-center state and": {
+  "h": "Midterms elect anti-data-center officials and neoclouds fall",
+  "dir": "toward"
+ },
+ "2026-11-05|Reds (Pillars A-E) hold at 4 (A2, A4, C1, C5) and yellows hold a": {
+  "h": "Reds hold at four as signals shift",
+  "dir": "neutral"
+ },
+ "2026-11-06|Framework revised after the retrospective: Stage 5 needs breadth": {
+  "h": "Framework revised after the retrospective",
+  "dir": "neutral"
+ },
+ "2026-11-06|US chip and AI-infrastructure stocks had their worst session of ": {
+  "h": "Chip stocks suffer worst session as SOX plunges",
+  "dir": "toward"
+ },
+ "2026-11-06|The worst single session this tracker has recorded: SOX closed -": {
+  "h": "SOX falls 12.25% in worst session recorded",
+  "dir": "toward"
+ },
+ "2026-11-06|Bloomberg (Nov 4), citing the FT, and Reuters/Investing.com (Nov": {
+  "h": "Oracle scraps $7bn Tencent chip lease deal",
+  "dir": "toward"
+ },
+ "2026-11-06|24/7 Wall St (Nov 6), citing unnamed major investors, reports do": {
+  "h": "Report doubts Anthropic can hit IPO target",
+  "dir": "toward"
+ },
+ "2026-11-06|First run scored under the Nov 6 retrospective rules. Stage fall": {
+  "h": "First run scored under new retrospective rules",
+  "dir": "neutral"
+ },
+ "2026-11-06|Anthropic's Nov 2 S-1/A amendment disclosed Q3 2026 revenue of $": {
+  "h": "Anthropic revenue surges but compute commitments balloon",
+  "dir": "toward"
+ },
+ "2026-11-09|Taiwan's TAIEX closed Monday's session +4.94% to 41,661.70 from ": {
+  "h": "Taiwan stocks rebound sharply on Monday",
+  "dir": "against"
+ },
+ "2026-11-06|BLS reported October nonfarm payrolls rose 165,000 (vs. a roughl": {
+  "h": "Strong October payrolls dim Fed cut hopes",
+  "dir": "toward"
+ },
+ "2026-11-09|Nvidia's board opened an independent investigation into CEO Jens": {
+  "h": "Nvidia board opens investigation into Huang",
+  "dir": "toward"
+ },
+ "2026-11-09|A cluster of AI-startup shutdowns and layoffs surfaced this week": {
+  "h": "Cluster of AI startup shutdowns and layoffs",
+  "dir": "toward"
+ },
+ "2026-11-09|Oracle's five-year CDS got its first fresher-than-stale dated pr": {
+  "h": "Oracle credit default swaps stay near 300bp",
+  "dir": "toward"
+ },
+ "2026-11-10|TSMC's October revenue, filed via SEC Form 6-K on Nov 10, grew 5": {
+  "h": "TSMC October revenue growth accelerates to 59.7%",
+  "dir": "against"
+ },
+ "2026-11-10|Correction: B5 moves from yellow to red on a previously-missed f": {
+  "h": "Correction to the Texas data center pause scoring",
+  "dir": "neutral"
+ },
+ "2026-11-05|CoreWeave's 5-year CDS reportedly hit a record ~1,289bp intraday": {
+  "h": "CoreWeave default swaps hit record high",
+  "dir": "toward"
+ },
+ "2026-11-10|October CPI rose 0.4% month-over-month headline and 0.3% core, b": {
+  "h": "Hot CPI and weak Treasury auction lift yields",
+  "dir": "toward"
+ },
+ "2026-11-11|CoreWeave's Q3 2026 results (reported Nov 10 after the close) be": {
+  "h": "CoreWeave beats and raises, stock jumps premarket",
+  "dir": "against"
+ },
+ "2026-11-11|CoreWeave's Q3 2026 results (reported after close Nov10): revenu": {
+  "h": "CoreWeave beats estimates and raises full-year guidance",
+  "dir": "against"
+ },
+ "2026-11-11|Re-scored under the Nov11 confirmation rule: neither Oracle's no": {
+  "h": "Stage rescored after unconfirmed credit swap prints",
+  "dir": "neutral"
+ },
+ "2026-11-12|NVDA closed -30.53% below its Oct6 52-week high ($166.19 vs $239": {
+  "h": "Nvidia closes more than 30% below high",
+  "dir": "toward"
+ },
+ "2026-11-12|Anthropic's amended S-1 sets IPO terms at $70-78 per share, up t": {
+  "h": "Anthropic sets IPO range below earlier target",
+  "dir": "neutral"
+ },
+ "2026-11-12|Two Pillar A signals moved for mechanical reasons rather than ne": {
+  "h": "Mechanical signal changes in Pillar A",
+  "dir": "neutral"
+ },
+ "2026-11-12|boomorbubble.ai's /api/gauges endpoint now returns a permanent-r": {
+  "h": "Boomorbubble.ai gauge feed is now retired",
+  "dir": "neutral"
+ },
+ "2026-11-06|OpenAI's first $11bn tranche of its up-to-$20bn funding round cl": {
+  "h": "OpenAI closes first tranche below target valuation",
+  "dir": "toward"
+ },
+ "2026-11-16|SK Hynix closed -7.89% to KRW1,120,000 (Nov16 vs Nov13's 1,216,0": {
+  "h": "SK Hynix and Asian chip stocks rout",
+  "dir": "toward"
+ },
+ "2026-11-12|Nvidia's board announced Jensen Huang's resignation as CEO effec": {
+  "h": "Nvidia announces Huang resigns as CEO",
+  "dir": "toward"
+ },
+ "2026-11-16|Two Pillar A signals moved on mechanics: A3 (NDX drawdown) confi": {
+  "h": "Pillar A signals shift on mechanics",
+  "dir": "neutral"
+ },
+ "2026-11-17|Nvidia's Q3 FY27 results (first under interim CEO Colette Kress,": {
+  "h": "Nvidia beats and guides above consensus",
+  "dir": "against"
+ },
+ "2026-11-17|Anthropic set its IPO price range at $70-78 per share (implying ": {
+  "h": "Anthropic prices IPO range under October target",
+  "dir": "neutral"
+ },
+ "2026-11-17|Alongside Anthropic's public IPO offering, AMD, Broadcom, Google": {
+  "h": "Chip suppliers agree to anchor Anthropic IPO",
+  "dir": "against"
+ },
+ "2026-11-17|Correction caught this run: F3 (term premium or auction receptio": {
+  "h": "Correction moves Treasury auction signal to red",
+  "dir": "neutral"
+ },
+ "2026-11-17|Narrative volume spiked sharply: Google News RSS's 7-day 'AI bub": {
+  "h": "AI bubble news volume spikes sharply",
+  "dir": "toward"
+ },
+ "2026-11-17|Three mechanical/tracker moves: A5 (VIX) confirmed its hysteresi": {
+  "h": "Three mechanical tracker moves in Pillars A and E",
+  "dir": "neutral"
+ },
+ "2026-11-18|Anthropic priced its IPO at $83/share, above the $70-78 range, i": {
+  "h": "Anthropic prices IPO above range, heavily oversubscribed",
+  "dir": "against"
+ },
+ "2026-11-18|Yesterday's narrative spike reverted: Google News RSS's 7-day 'A": {
+  "h": "Narrative volume spike reverts to baseline",
+  "dir": "neutral"
+ },
+ "2026-11-19|Taiwan's TWII closed -4.40% (38,426.89 vs 40,194.91 Nov18, Yahoo": {
+  "h": "Taiwan stocks fall while Nasdaq futures rise",
+  "dir": "neutral"
+ },
+ "2026-11-19|Anthropic's ANT began trading on Nasdaq, opening at $111.50 (+34": {
+  "h": "Anthropic debuts higher and closes up 17%",
+  "dir": "against"
+ },
+ "2026-11-17|BofA's November Global Fund Manager Survey (field Nov6-12, publi": {
+  "h": "Fund managers name AI bubble top risk",
+  "dir": "toward"
+ },
+ "2026-11-19|Census BTOS's newest cycle (202623, published Nov19) shows 25.0%": {
+  "h": "Census survey shows AI use rising",
+  "dir": "against"
+ },
+ "2026-11-19|Mechanical notes: F2 (MOVE) confirmed its hysteresis flip to gre": {
+  "h": "Mechanical notes on MOVE, BTOS and survey",
+  "dir": "neutral"
+ },
+ "2026-11-20|Asia closed sharply lower overnight -- Nikkei -5.06% (56,436.65 ": {
+  "h": "Asia sinks overnight as SoftBank drops 14%",
+  "dir": "toward"
+ },
+ "2026-11-20|NVDA closed -14.01% at $125.53 (-47.53% from its Oct6 closing hi": {
+  "h": "Nvidia plunges 14% on SEC probe report",
+  "dir": "toward"
+ },
+ "2026-11-20|Polymarket's 'AI bubble burst in 2026?' Yes price jumped to 59.9": {
+  "h": "Polymarket odds of AI bubble burst surge",
+  "dir": "toward"
+ },
+ "2026-11-20|FRED's HY OAS fallback (fredgraph.csv, one-day lag) put high-yie": {
+  "h": "High-yield spreads close above 350bp line",
+  "dir": "toward"
+ },
+ "2026-11-20|Mechanical notes: A6 flipped yellow to red (NVDA/SOX single-day ": {
+  "h": "Mechanical notes on rout, narrative and MOVE",
+  "dir": "neutral"
+ },
+ "2026-11-23|US equity futures rebounded sharply from Friday's close -- NQ=F ": {
+  "h": "US futures and Nvidia rebound premarket",
+  "dir": "against"
+ },
+ "2026-11-23|Nvidia's board unanimously reinstated Jensen Huang as President,": {
+  "h": "Nvidia board reinstates Huang as CEO",
+  "dir": "against"
+ },
+ "2026-11-23|NVDA closed +31.48% at $165.05 (its largest one-day gain on reco": {
+  "h": "Nvidia posts record one-day gain of 31%",
+  "dir": "against"
+ },
+ "2026-11-23|New Mexico's environment department and Oracle waived the Nov23 ": {
+  "h": "Project Jupiter permit deadline passes without pause",
+  "dir": "against"
+ },
+ "2026-11-23|Previously missed: Bloomberg reported (Nov6-7) that Microsoft is": {
+  "h": "Microsoft reportedly reassesses neocloud rental commitments",
+  "dir": "toward"
+ },
+ "2026-11-23|Mechanical/event-based notes: A6 (single-day rout) flips red to ": {
+  "h": "Mechanical notes on rout, spreads and MOVE",
+  "dir": "neutral"
+ },
+ "2026-11-24|Taiwan's TSMC (2330.TW) closed +9.85% (2,230 TWD Nov24 vs 2,030 ": {
+  "h": "TSMC and Taiex surge in Asia catch-up",
+  "dir": "against"
+ },
+ "2026-11-24|The AI-complex rally reversed: NVDA -5.86% to $155.38, SOX -7.88": {
+  "h": "AI rally reverses as chip stocks sink",
+  "dir": "toward"
+ },
+ "2026-11-24|Polymarket's 'AI bubble burst in 2026?' Yes price jumped to 16.6": {
+  "h": "Polymarket and monitor readings worsen",
+  "dir": "toward"
+ },
+ "2026-11-23|FRED's HY OAS fallback (fredgraph.csv) put high-yield spreads at": {
+  "h": "High-yield spreads stay above 350bp",
+  "dir": "toward"
+ },
+ "2026-11-24|ERCOT's Nov5 update to the PUCT on Texas's data-center grid-conn": {
+  "h": "Texas data center audit pause remains in force",
+  "dir": "toward"
+ },
+ "2026-11-24|Mechanical/event-based notes: A6 (single-day rout) flips green t": {
+  "h": "Mechanical notes on rout, trackers and MOVE",
+  "dir": "neutral"
+ },
+ "2026-11-25|US equity futures and premarket AI/chip names extended Tuesday's": {
+  "h": "Chip stocks and futures extend selloff",
+  "dir": "toward"
+ },
+ "2026-11-25|NVDA fell a further 3.91% to $149.30 (-37.59% from its Oct6 high": {
+  "h": "Nvidia falls again on Entity List news",
+  "dir": "toward"
+ },
+ "2026-11-24|FRED's HY OAS fallback (fredgraph.csv) put high-yield spreads at": {
+  "h": "High-yield spreads widen to 372bp",
+  "dir": "toward"
+ },
+ "2026-11-25|MOVE closed at 97.54 on Nov25, a second consecutive close below ": {
+  "h": "MOVE index closes below 100 again",
+  "dir": "against"
+ },
+ "2026-11-25|Mechanical/event-based notes: E3 (composite trackers) flips yell": {
+  "h": "Tracker and rate signals confirm mechanical flips",
+  "dir": "neutral"
+ },
+ "2026-11-26|SoftBank (9984.T) closed Tokyo trading up 7.32% (2,894.00 yen vs": {
+  "h": "SoftBank rebounds while its swaps widen",
+  "dir": "neutral"
+ },
+ "2026-11-26|Polymarket's 'AI bubble burst in 2026?' Yes price fell to 18.6% ": {
+  "h": "Polymarket and tracker readings ease",
+  "dir": "against"
+ },
+ "2026-11-26|boomorbubble.ai's gauges API, used for E3 and as a Stage-5-adjac": {
+  "h": "Boomorbubble.ai gauge returns retirement error",
+  "dir": "neutral"
+ },
+ "2026-11-26|Correction/caveat: several Nov13-dated reports (Financial Times ": {
+  "h": "Correction on reported Megaspeed Entity List addition",
+  "dir": "neutral"
+ },
+ "2026-11-27|US equity futures jumped overnight (ES=F +1.65% to 7,314.50, NQ=": {
+  "h": "US futures and Kospi jump overnight",
+  "dir": "against"
+ },
+ "2026-11-27|US equities staged a broad risk-on reversal in the post-Thanksgi": {
+  "h": "Broad US risk-on rally after Thanksgiving",
+  "dir": "against"
+ },
+ "2026-11-26|whalequant.io's HY-tech-minus-10y spread printed 3.60% on Nov26 ": {
+  "h": "Tech high-yield spread confirms yellow flip",
+  "dir": "toward"
+ },
+ "2026-11-27|Anthropic's ANT closed $91.88, +10.7% above its $83 IPO issue pr": {
+  "h": "Anthropic closes above its IPO price",
+  "dir": "against"
+ },
+ "2026-11-27|Composite trackers disagreed: aibubble.watch ticked up to 84 'Ex": {
+  "h": "Composite trackers disagree on bubble risk",
+  "dir": "neutral"
+ },
+ "2026-11-27|Mechanical/event-based notes: C2 flips green to yellow on whaleq": {
+  "h": "Mechanical notes on credit and rate signals",
+  "dir": "neutral"
+ },
+ "2026-11-30|Asian equities extended Friday's unexplained US chip rally into ": {
+  "h": "Kospi and SK Hynix surge on Monday",
+  "dir": "against"
+ },
+ "2026-11-30|US equities extended Friday's AI-complex rally: NVDA +1.37% to $": {
+  "h": "US AI rally extends and rout rolls off",
+  "dir": "against"
+ },
+ "2026-11-30|GDELT's API failed again (connection reset on both the 7-day cal": {
+  "h": "Narrative volume picks up to yellow band",
+  "dir": "toward"
+ },
+ "2026-11-30|whalequant.io's HY-tech-minus-10y spread printed 3.48% on Nov27 ": {
+  "h": "Tech credit spread slips below 3.5%",
+  "dir": "against"
+ },
+ "2026-11-30|Former Nvidia CEO Jensen Huang is scheduled to give closed-door,": {
+  "h": "Huang due for closed-door House interviews",
+  "dir": "neutral"
+ },
+ "2026-12-01|Third straight day of a broad AI-complex rally: NVDA +2.70% to $": {
+  "h": "Third straight day of AI rally",
+  "dir": "against"
+ },
+ "2026-12-01|whalequant.io's HY-tech-minus-10y spread printed 3.45% on Nov30 ": {
+  "h": "Tech credit spread confirms flip to green",
+  "dir": "against"
+ },
+ "2026-12-01|Google News RSS's 7-day 'AI bubble' query returned 78 items (Nov": {
+  "h": "AI bubble news volume falls below baseline",
+  "dir": "against"
+ },
+ "2026-12-01|home.treasury.gov's daily-treasury-rates.csv endpoint began retu": {
+  "h": "Treasury yield data feed returns 404",
+  "dir": "neutral"
+ },
+ "2026-12-02|VIX closed 18.38 (Dec2, -4.57% day), a second consecutive close ": {
+  "h": "VIX confirms flip back to green",
+  "dir": "against"
+ },
+ "2026-12-02|Nov24's qualifying -5.86%/-7.88% single-day rout finally rolled ": {
+  "h": "Single-day rout signal flips to green",
+  "dir": "against"
+ },
+ "2026-12-02|boomorbubble.ai's /api/gauges endpoint now returns a permanent-r": {
+  "h": "Boomorbubble.ai feed retired, last reading carried",
+  "dir": "neutral"
+ },
+ "2026-12-02|whalequant.io's HY-tech-minus-10y spread printed 3.36% on Dec1 (": {
+  "h": "Tech credit spread falls to 3.36%",
+  "dir": "against"
+ },
+ "2026-12-02|Google News RSS's 7-day 'AI bubble' query returned 75 items (Nov": {
+  "h": "AI bubble news volume stays below baseline",
+  "dir": "against"
+ },
+ "2026-12-03|SoftBank Group (9984.T) closed Tokyo trading Dec3 up 8.74% to ¥3": {
+  "h": "SoftBank and Kospi rise as Nvidia slips",
+  "dir": "neutral"
+ },
+ "2026-12-01|Jensen Huang testified under oath before the House Foreign Affai": {
+  "h": "Huang denies sharing data in House testimony",
+  "dir": "against"
+ },
+ "2026-12-03|A4 (20-session rotation) flips from red to yellow: NVDA's Nov4-D": {
+  "h": "Rotation signal eases from red to yellow",
+  "dir": "against"
+ },
+ "2026-12-03|Census BTOS's newest cycle (202624, Question 7/Answer 1) printed": {
+  "h": "Census AI business use slips to 24.6%",
+  "dir": "toward"
+ },
+ "2026-12-03|Project Jupiter's Dec7 air-permit hearing opening was vacated ag": {
+  "h": "Project Jupiter hearing vacated with no new date",
+  "dir": "neutral"
+ },
+ "2026-12-03|US HY OAS (FRED fredgraph.csv fallback) printed 348bp on Dec2, t": {
+  "h": "High-yield spread dips under 350bp",
+  "dir": "against"
+ },
+ "2026-12-04|Overnight reversal of Dec3's AI-complex rally: CoreWeave -7.91% ": {
+  "h": "Overnight selloff on OpenAI revenue stall report",
+  "dir": "toward"
+ },
+ "2026-12-04|The Wall Street Journal reported (via CNBC) that OpenAI's annual": {
+  "h": "WSJ reports OpenAI revenue stalled near $50bn",
+  "dir": "toward"
+ },
+ "2026-12-04|Broad AI-complex selloff on the OpenAI revenue news: NVDA -7.81%": {
+  "h": "Broad AI selloff follows OpenAI revenue news",
+  "dir": "toward"
+ },
+ "2026-12-04|Nvidia's Q3 FY27 10-Q missed its Dec4 SEC filing deadline (40 da": {
+  "h": "Nvidia misses 10-Q filing deadline",
+  "dir": "toward"
+ },
+ "2026-12-04|Polymarket's 'AI bubble burst in 2026?' market jumped to 25.75% ": {
+  "h": "Polymarket bubble odds jump on OpenAI news",
+  "dir": "toward"
+ },
+ "2026-12-07|Taiwan's Weighted Index closed -5.07% (38,886.28 vs Dec4's 40,96": {
+  "h": "Taiwan and US premarket extend selloff",
+  "dir": "toward"
+ },
+ "2026-12-07|NVDA closed -5.72% to $130.87 (-46.23% from its Oct6 high) and S": {
+  "h": "Nvidia falls 5.7% as selling continues",
+  "dir": "toward"
+ },
+ "2026-12-07|CME and Kalshi now price roughly 94-95% odds of a 25bp Fed hike ": {
+  "h": "Markets price near-certain Fed rate hike",
+  "dir": "toward"
+ },
+ "2026-12-07|Polymarket's 'AI bubble burst by Dec31 2026?' market rose to 35.": {
+  "h": "Mixed tracker readings flip signal to green",
+  "dir": "neutral"
+ },
+ "2026-12-07|Lawmakers described Jensen Huang's Dec1 closed-door House Foreig": {
+  "h": "Lawmakers describe widening probe after Huang testimony",
+  "dir": "toward"
+ },
+ "2026-12-07|IREN priced a combined $3.6bn equity-and-convertible-note offeri": {
+  "h": "IREN prices convertible notes at a premium",
+  "dir": "neutral"
+ },
+ "2026-12-08|SoftBank Group (9984.T) closed Tokyo trading at ¥3,362, up 7.52%": {
+  "h": "SoftBank rebounds 7.5% in Tokyo",
+  "dir": "neutral"
+ },
+ "2026-12-08|US HY OAS printed 363bp (Dec7, FRED's fredgraph.csv fallback; th": {
+  "h": "High-yield spread back above 350bp",
+  "dir": "toward"
+ },
+ "2026-12-08|Census Bureau BTOS National.xlsx, read directly, confirms Questi": {
+  "h": "Census data shows AI use plateau",
+  "dir": "neutral"
+ },
+ "2026-12-08|boomorbubble.ai's public gauges API has been permanently retired": {
+  "h": "Boomorbubble.ai gauge retired for good",
+  "dir": "neutral"
+ },
+ "2026-12-09|The Fed hiked the fed funds target range 25bp to 4.00-4.25% (mid": {
+  "h": "Fed hikes rates by 25bp",
+  "dir": "toward"
+ },
+ "2026-12-09|CoreWeave priced a $3bn stock-and-warrant private placement to J": {
+  "h": "CoreWeave raises $3bn in rescue-style financing",
+  "dir": "toward"
+ },
+ "2026-12-09|Stronger (AP-sourced, via ny1.com) corroboration of Nvidia's Dec": {
+  "h": "Nvidia discloses material weaknesses in internal controls",
+  "dir": "toward"
+ },
+ "2026-12-09|Micron closed +11.1% to $739.08, the day's single largest AI-com": {
+  "h": "Micron jumps 11% on strong memory pricing",
+  "dir": "against"
+ },
+ "2026-12-10|TSMC's November 2026 revenue (SEC Form 6-K filed Dec10) was NT$5": {
+  "h": "TSMC November revenue growth accelerates to 63.5%",
+  "dir": "against"
+ },
+ "2026-12-10|Nscale, a London-based AI neocloud building a $44.6bn, six-year ": {
+  "h": "Nscale pauses Anthropic campus after financing fails",
+  "dir": "toward"
+ },
+ "2026-12-10|The 2-year Treasury yield closed 4.78% for a second straight ses": {
+  "h": "Two-year yield spread confirms easing below 75bp",
+  "dir": "against"
+ },
+ "2026-12-10|November CPI (released Dec10, delayed BLS schedule) held flat at": {
+  "h": "November CPI holds flat at 3.7%",
+  "dir": "neutral"
+ },
+ "2026-12-09|Nvidia filed its Q3 FY27 10-Q on Dec9 (accepted 4:41 PM ET), ins": {
+  "h": "Nvidia 10-Q shows rising receivables and guarantees",
+  "dir": "toward"
+ },
+ "2026-12-09|Nvidia's 10-Q (filed Dec9) confirms in the company's own words t": {
+  "h": "Nvidia 10-Q confirms multiple government investigations",
+  "dir": "toward"
+ },
+ "2026-12-09|Nvidia 8-K (Item 5.02, filed Dec9): the compensation committee s": {
+  "h": "Nvidia 8-K details Huang pay penalties",
+  "dir": "toward"
+ },
+ "2026-12-10|Treasury's own results for this week's $119bn of coupon auctions": {
+  "h": "Treasury auctions show stronger bid-to-cover",
+  "dir": "against"
+ },
+ "2026-12-10|Correction to the Dec9 CoreWeave entry, from the company's 8-K a": {
+  "h": "Correction to the CoreWeave financing entry",
+  "dir": "neutral"
+ },
+ "2026-12-10|Data-center developer Rowan Digital said it is pausing a Texas p": {
+  "h": "Rowan Digital pauses Texas project over audit",
+  "dir": "toward"
+ }
+}
