@@ -192,3 +192,12 @@ details.ref[open] summary::before{content:"\2212  "}
 .switch a:last-of-type{border-radius:0 5px 5px 0}
 .switch a:hover{color:var(--accent)}
 .switch a[aria-current]{position:relative;background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+/* the light/dark control: the same look, with buttons. It ships hidden and assets/theme.js shows it. */
+.switch[hidden]{display:none}
+.switch button{font:inherit;letter-spacing:inherit;text-transform:inherit;line-height:inherit;margin:0;padding:3px 9px;border:1px solid var(--rule);border-radius:0;background:var(--surface);color:var(--muted);cursor:pointer}
+.switch button+button{margin-left:-1px}
+.switch button:first-of-type{border-radius:5px 0 0 5px}
+.switch button:last-of-type{border-radius:0 5px 5px 0}
+.switch button:hover{color:var(--accent)}
+.switch button[aria-pressed="true"]{position:relative;background:var(--accent-soft);border-color:var(--accent);color:var(--accent-ink)}
+.switch button:focus-visible{position:relative;outline:2px solid var(--accent);outline-offset:1px}

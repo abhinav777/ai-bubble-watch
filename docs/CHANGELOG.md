@@ -2,6 +2,10 @@
 
 Changes to the rules, the data sources and the dashboard, newest first. This file is written from the `changelog` array in `data/framework.json` by `scripts/changelog_md.py`; daily readings live in `data/runs.json` and the briefs.
 
+## 2026-12-11 (a light and dark control in the header)
+
+Every page now has a Theme control in its header: Auto follows the reader's device, as the pages always did, and Light and Dark pin the page either way. The choice is kept in the reader's own browser and nothing is sent anywhere. Presentation only: no rule, threshold, color or count changed.
+
 ## 2026-12-11 (the overnight watch marks its own alerts)
 
 The overnight watch now writes the short headline (h) and the direction mark (dir: toward deflation, against it, or neutral) on each alert it logs, so a morning alert is marked when it appears instead of at the evening check. The evening check still fills in any event that lacks them. No rule, threshold, color or count changed.
