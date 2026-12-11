@@ -180,7 +180,9 @@
     if(fw.scoring) fb += `<h3>Scoring notes</h3><p>${esc(fw.scoring.rule)}</p>`;
     if(fw.evidence && fw.evidence.rule) fb += `<h3>Evidence rule</h3><p>${esc(fw.evidence.rule)}</p>`;
     fb += `<h3>Source register</h3><div class="tblwrap"><table><thead><tr><th>Tier</th><th>What</th><th>May it change a color?</th><th>Examples</th></tr></thead><tbody>${list(fw.source_tiers).map(t=>`<tr><td class="id">${esc(t.tier)}</td><td>${esc(t.name)}</td><td>${esc(t.can)}</td><td class="note">${esc(t.examples)}</td></tr>`).join('')}</tbody></table></div>`;
-    fb += `<h3>Changelog</h3><ul class="log">${list(fw.changelog).map(c=>`<li><span class="d">${esc(c.date)}</span><div>${esc(c.t)}</div></li>`).join('')}</ul>`;
+    // newest first; of two entries with the same date, the one added later comes first
+    const changes = list(fw.changelog).map((c,i)=>[c,i]).sort((a,b)=> String(b[0].date||'').localeCompare(String(a[0].date||'')) || b[1]-a[1]).map(x=>x[0]);
+    fb += `<h3>Changelog</h3><ul class="log">${changes.map(c=>`<li><span class="d">${esc(c.date)}</span><div>${esc(c.t)}</div></li>`).join('')}</ul>`;
     fb += `<p class="small" style="margin-top:14px">Full definitions: <a href="docs/ai-bubble-signal-framework.md">framework document</a> &middot; <a href="docs/routine-prompt.md">the routine's prompt</a>.</p>`;
 
     const t0 = new Date();

@@ -563,6 +563,26 @@ test('10 the event log: headlines and direction marks, entries that moved a sign
   has(a, 'now-body', '<a href="#d-2026-11-06">This day\'s entries in the event log</a>');
 });
 
+test('11 the changelog lists the newest entry first', async () => {
+  const fw = json('data/framework.json');
+  fw.changelog = [
+    { date: '2026-09-17', t: 'Entry one' }, { date: '2026-12-11', t: 'Entry two' }, { date: '2026-11-06', t: 'Entry three' },
+    { date: '2026-12-11', t: 'Entry four, added later the same day' }, { t: 'Entry five, undated' },
+  ];
+  const a = await index({ 'data/framework.json': fw });
+  clean(a);
+  const f = a.els['framework-body'].innerHTML;
+  const shown = [...f.slice(f.indexOf('<h3>Changelog</h3>')).matchAll(/<div>(Entry \w+)/g)].map((m) => m[1]);
+  eq(shown.join(' | '), 'Entry four | Entry two | Entry three | Entry one | Entry five', 'changelog order');
+  // the real changelog: dates never increase down the page
+  const real = await index();
+  clean(real);
+  const r = real.els['framework-body'].innerHTML;
+  const dates = [...r.slice(r.indexOf('<h3>Changelog</h3>')).matchAll(/<span class="d">(\d{4}-\d\d-\d\d)<\/span>/g)].map((m) => m[1]);
+  eq(dates.length, json('data/framework.json').changelog.length, 'changelog entries shown');
+  ok(dates.every((d, i) => i === 0 || d <= dates[i - 1]), 'changelog dates should run newest to oldest');
+});
+
 (async () => {
   for (const t of pending) {
     try { await t.fn(); await tick(); console.log('PASS ' + t.name); }
