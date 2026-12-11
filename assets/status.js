@@ -1,13 +1,22 @@
 // Header status helpers shared by index.html and retro.html (also loadable in node for tests).
 // Every function that reasons about the schedule takes an optional trailing `holidays` array of ISO dates (US market holidays).
 (function(root){
-  const DAILY_HOUR=23, OVN_HOUR=13, DAY=86400000;           // routine slots, UTC, trading days
+  const DAILY_HOUR=23, OVN_NY_HOUR=8, DAY=86400000;         // the daily check runs at 23:00 UTC, the overnight watch at 8:00 in New York, on trading days
   const pad=(n)=>String(n).padStart(2,'0');
   const isoUTC=(d)=>d.getUTCFullYear()+'-'+pad(d.getUTCMonth()+1)+'-'+pad(d.getUTCDate());
   const weekday=(d)=>{const w=d.getUTCDay();return w>=1&&w<=5;};
   // A trading day is a UTC weekday whose ISO date is not a listed market holiday.
   const trading=(d,holidays)=>weekday(d)&&!(Array.isArray(holidays)&&holidays.includes(isoUTC(d)));
   const slotOn=(d,h)=>new Date(Date.UTC(d.getUTCFullYear(),d.getUTCMonth(),d.getUTCDate(),h));
+  // h o'clock in New York on the UTC date of d, as a UTC time: for 8:00 that is 13:00 UTC in winter and 12:00 UTC in summer.
+  const nySlot=(d,h)=>{
+    try{
+      const part=new Intl.DateTimeFormat('en-US',{timeZone:'America/New_York',hour:'numeric',hour12:false}).formatToParts(slotOn(d,12)).find(p=>p.type==='hour');
+      const ny=Number(part&&part.value);
+      if(Number.isFinite(ny)&&ny>=6&&ny<=9) return slotOn(d,h+12-ny);
+    }catch(e){}
+    return slotOn(d,h+5);
+  };
   const lastSlot=(now,h,holidays)=>{let s=slotOn(now,h); if(s>now) s=new Date(s.getTime()-DAY); while(!trading(s,holidays)) s=new Date(s.getTime()-DAY); return s;};
   const nextSlot=(now,h,holidays)=>{let s=slotOn(now,h); if(s<=now) s=new Date(s.getTime()+DAY); while(!trading(s,holidays)) s=new Date(s.getTime()+DAY); return s;};
   const fmtDate=(iso)=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-US',{weekday:'short',month:'short',day:'numeric',timeZone:'UTC'});
@@ -39,12 +48,11 @@
     if(!trading(now,holidays)) return null;
     const today=isoUTC(now);
     if(latest && covers(latest)>=today) return null;                         // the day is scored
-    const due=slotOn(now,OVN_HOUR);
-    if(now<due) return null;
-    const o=status&&status.overnight;
+    const o=status&&status.overnight;                                        // a report for today shows as soon as it exists
     if(o && o.date===today) return {state:o.result==='alert'?'alert':'quiet', time:o.last_run_utc?new Date(o.last_run_utc):null, note:o.note||''};
     const ev=(Array.isArray(events)?events:[]).filter(e=>e&&e.type==='overnight'&&e.date===today);
     if(ev.length){ const t=String(ev[ev.length-1].t||''); return {state:'alert', time:null, note:t.length>150?t.slice(0,147).replace(/\s+\S*$/,'')+'…':t}; }
+    const due=nySlot(now,OVN_NY_HOUR);
     if((now-due)/60000>45) return {state:'missing', time:null, note:'has not reported today'};
     return null;
   }
@@ -65,6 +73,23 @@
     const when=(o.time&&!isNaN(o.time))?esc(localTime(o.time)):'this morning';
     return {cls:o.state, html:`<span class="dot"></span><b>Overnight watch ${when}</b><span>${esc(o.note)}</span>`};
   }
-  const api={daily,overnight,headerHTML,stripHTML,throughHTML,fmtDate};
+  // The two-minute refresh reads only the heartbeat (data/status.json, a few hundred bytes) and downloads more when the heartbeat says there is more.
+  // ovnKey names the overnight report a page already holds; plan says what this tick should fetch. `mem` carries counters from tick to tick.
+  const ovnKey=(status)=>{ const o=status&&status.overnight; return (o&&typeof o==='object') ? [o.last_run_utc,o.date,o.result].map(x=>String(x??'')).join('|') : ''; };
+  function plan(mem, status, latest, due){
+    mem.tick=(mem.tick||0)+1;
+    const key=ovnKey(status);
+    if(mem.ovn===undefined) mem.ovn=key;
+    else if(key!==mem.ovn){ mem.ovn=key; mem.evLeft=5; }                   // a new overnight report: read the events now and for ten minutes, in case a cached copy lags
+    const events=(mem.evLeft||0)>0; if(events) mem.evLeft--;
+    const d=status&&status.daily, beat=!!(d&&typeof d==='object'&&typeof d.row_date==='string');
+    const ahead = beat && !!latest && typeof latest.date==='string' && (d.row_date>latest.date || (d.row_date===latest.date &&
+      ((typeof d.as_of==='string' && d.as_of!==(latest.as_of||'')) || (typeof d.scored_through==='string' && d.scored_through!==covers(latest)))));
+    let rows=false;
+    if(ahead){ mem.rowTries=(mem.rowTries||0)+1; rows = mem.rowTries<=15 || mem.tick%5===0; }   // the heartbeat names a row this page does not show
+    else { mem.rowTries=0; rows = !beat && !!due && mem.tick%5===0; }                          // no heartbeat to go by: look every ten minutes while a scoring is due
+    return {rows, events};
+  }
+  const api={daily,overnight,headerHTML,stripHTML,throughHTML,fmtDate,plan,ovnKey};
   if(typeof module!=='undefined'&&module.exports) module.exports=api; else root.AIBW=api;
 })(typeof window!=='undefined'?window:globalThis);

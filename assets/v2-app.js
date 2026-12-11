@@ -25,7 +25,7 @@
   const fmtDate = fmtWith({weekday:'short',month:'short',day:'numeric'});
   const fmtShort = fmtWith({month:'short',day:'numeric'});
   const fmtMonth = fmtWith({month:'short'});
-  const getJSON = (u)=>fetch(u,{cache:'no-store'}).then(r=>{ if(!r.ok) throw new Error(u+' '+r.status); return r.json(); });
+  const getJSON = (u)=>fetch(u,{cache:'no-cache'}).then(r=>{ if(!r.ok) throw new Error(u+' '+r.status); return r.json(); });
   const optJSON = (u)=>getJSON(u).then(obj).catch(()=>({}));
   const stop = (html,live)=>{ set('now-body',html); set('live',live); };
   // The page's interactions are optional extras over the rendered HTML, so they are wired only where the element supports them.
@@ -34,7 +34,7 @@
 
   // BASELINE REFERENCE (static HTML fragment shipped with the page, not data; loads whatever happens to the data below)
   (async()=>{ let html='<p class="small">Reference unavailable.</p>';
-    try{ const r=await fetch('assets/reference.html',{cache:'no-store'}); if(r.ok) html=await r.text(); }catch(e){}
+    try{ const r=await fetch('assets/reference.html',{cache:'no-cache'}); if(r.ok) html=await r.text(); }catch(e){}
     set('baseline-body',html); })();
 
   let runs, events, fw;
@@ -447,19 +447,21 @@
     const el = id ? document.getElementById(id) : null; if(el&&el.scrollIntoView) el.scrollIntoView({behavior:'instant',block:'start'}); };
   jump(); setTimeout(jump,250);
 
-  // Every two minutes: refresh the header, pick up the morning alert (heartbeat and events), and reload when the evening row lands.
+  // Every two minutes: refresh the header from the heartbeat (data/status.json, a few hundred bytes). The event log is read again only when
+  // the heartbeat shows a new overnight report, and the full history only when it names a row this page does not show; then the page reloads.
+  const pollMem = {ovn: AIBW.ovnKey(status)};
   setInterval(async()=>{
     const now=new Date();
     try{ set('live', AIBW.headerHTML(latest, runs.length, now, holidays)); }catch(e){}
+    try{ const s=await getJSON('data/status.json'); if(s && typeof s==='object') status=s; }catch(e){}
+    let want={rows:false, events:false};
+    try{ want=AIBW.plan(pollMem, status, latest, AIBW.daily(latest, now, holidays).state!=='ok'); }catch(e){}
     try{
-      const [s,ev] = await Promise.allSettled([getJSON('data/status.json'), getJSON('data/events.json')]);
-      if(s.status==='fulfilled' && s.value && typeof s.value==='object') status=s.value;
-      if(ev.status==='fulfilled' && Array.isArray(ev.value)) events=list(ev.value);
+      if(want.events){ const ev=await getJSON('data/events.json'); if(Array.isArray(ev)){ events=list(ev); showLog(buildLog()); } }
       showStrip(AIBW.stripHTML(latest, status, events, now, holidays));
-      showLog(buildLog());
     }catch(e){}
     try{
-      if(AIBW.daily(latest, now, holidays).state!=='ok'){
+      if(want.rows){
         const rows=list(await getJSON('data/runs.json')).filter(x=>typeof x.date==='string');
         if(rows.length){ const last=rows.reduce((m,x)=>x.date>m.date?x:m, rows[0]);
           if(last.date>latest.date || (last.date===latest.date && (last.as_of!==latest.as_of || (last.close_date||'')!==(latest.close_date||'')))) location.reload(); }

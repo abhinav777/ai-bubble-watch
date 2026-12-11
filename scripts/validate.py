@@ -199,6 +199,15 @@ def main():
     for c in fw.get('changelog', []):
         if not is_date(c.get('date')) or not c.get('t'):
             err(f'framework.json: bad changelog entry dated {c.get("date")}')
+    # docs/CHANGELOG.md is written from that array, so it can be compared with it exactly
+    try:
+        sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+        import changelog_md
+        doc = os.path.join(ROOT, 'docs', 'CHANGELOG.md')
+        if not os.path.exists(doc) or open(doc).read() != changelog_md.render(fw):
+            err('docs/CHANGELOG.md is out of step with the changelog in data/framework.json: run python3 scripts/changelog_md.py')
+    except ImportError:
+        warn('scripts/changelog_md.py is missing, so docs/CHANGELOG.md was not compared with the changelog')
 
     def trading_day(d):
         return datetime.date.fromisoformat(d).weekday() < 5 and d not in holidays

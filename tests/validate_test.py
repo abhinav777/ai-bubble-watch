@@ -240,5 +240,28 @@ cut_case('the cutter refuses a label used twice', [GOOD[0], pt('against', 'Build
 cut_case('the cutter refuses a cut with nothing under happened', [pt('net', 'Stage four', 'Nscale paused')], 'no point is filed under "happened"')
 cut_case('the cutter refuses a missing headline', GOOD, '"headline" must be one plain sentence', headline='')
 
+# The changelog document is written from the changelog array, so an entry added to the array alone is caught, and the generator repairs it.
+fw_more = load('framework.json')
+fw_more['changelog'] = fw_more['changelog'] + [{'date': DAY, 't': 'A new entry that the document does not have yet.'}]
+runs0, events0 = base()
+code, out = run({'runs.json': runs0, 'events.json': events0, 'framework.json': fw_more})
+report('a changelog entry missing from docs/CHANGELOG.md', code == 1 and 'run python3 scripts/changelog_md.py' in out, 'run python3 scripts/changelog_md.py', code, out)
+tmp = tempfile.mkdtemp(prefix='abw-test-')
+try:
+    for d in ('data', 'docs'):
+        shutil.copytree(os.path.join(ROOT, d), os.path.join(tmp, d))
+    with open(os.path.join(tmp, 'data', 'framework.json'), 'w') as f:
+        json.dump(fw_more, f)
+    gen = [sys.executable, os.path.join(ROOT, 'scripts', 'changelog_md.py')]
+    env = dict(os.environ, ABW_ROOT=tmp)
+    before = subprocess.run(gen + ['--check'], env=env, capture_output=True, text=True).returncode
+    subprocess.run(gen, env=env, capture_output=True, text=True)
+    after = subprocess.run(gen + ['--check'], env=env, capture_output=True, text=True).returncode
+    text = open(os.path.join(tmp, 'docs', 'CHANGELOG.md')).read()
+    good = before == 1 and after == 0 and text.index('A new entry that the document does not have yet.') < text.index('## 2026-11-')
+    report('the generator rewrites docs/CHANGELOG.md from the array, newest first', good, None, after, text[:300])
+finally:
+    shutil.rmtree(tmp, ignore_errors=True)
+
 print(f'{len(failures)} failed' if failures else 'all checker tests passed')
 sys.exit(1 if failures else 0)

@@ -15,7 +15,7 @@
 
   let runs, concerns, fw;
   try{
-    [runs, concerns, fw] = await Promise.all(['data/runs.json','data/concerns.json','data/framework.json'].map(u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json();})));
+    [runs, concerns, fw] = await Promise.all(['data/runs.json','data/concerns.json','data/framework.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json();})));
   }catch(e){ stop(`<div class="err">Could not load data: ${esc(e&&e.message||e)}</div>`, 'Data unavailable'); return; }
   runs = Array.isArray(runs) ? runs.filter(r=>r&&typeof r==='object'&&typeof r.date==='string') : [];
   if(!runs.length){ stop('<p>No scored days yet.</p>', 'No scored days yet'); return; }
@@ -48,7 +48,8 @@
     if(month.length<3){lo=16;hi=45;month=concerns.filter(c=>{const a=ago(c.opened);return a>=lo&&a<=hi;});}
     const recent=concerns.filter(c=>c.status!=='open'&&c.resolved&&ago(c.resolved)<=14).sort((a,b)=>a.resolved<b.resolved?1:-1);
     const openL=concerns.filter(c=>c.status==='open').sort((a,b)=>(a.deadline||'9')<(b.deadline||'9')?-1:1);
-    const all=concerns.slice().sort((a,b)=>a.opened<b.opened?1:(a.opened>b.opened?-1:(a.id<b.id?1:-1)));
+    const idn=(c)=>{ const m=/(\d+)\s*$/.exec(String((c&&c.id)??'')); return m?Number(m[1]):0; };   // c9 before c10: compare the number, not the text
+    const all=concerns.slice().sort((a,b)=>a.opened<b.opened?1:(a.opened>b.opened?-1:(idn(b)-idn(a))));
 
     // Stage calls. Each is tagged with the rule set in force on its date: the latest rule change on or before the call.
     const ruleDates=list(fw.rule_changes).map(x=>x.date).filter(d=>typeof d==='string').sort();

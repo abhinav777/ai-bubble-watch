@@ -24,7 +24,7 @@
 
   let runs, concerns, fw;
   try{
-    [runs, concerns, fw] = await Promise.all(['data/runs.json','data/concerns.json','data/framework.json'].map(u=>fetch(u,{cache:'no-store'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json();})));
+    [runs, concerns, fw] = await Promise.all(['data/runs.json','data/concerns.json','data/framework.json'].map(u=>fetch(u,{cache:'no-cache'}).then(r=>{if(!r.ok)throw new Error(u+' '+r.status);return r.json();})));
   }catch(e){ stop(`<div class="err">Could not load data: ${esc(e&&e.message||e)}</div>`, 'Data unavailable'); return; }
   runs = Array.isArray(runs) ? runs.filter(r=>r&&typeof r==='object'&&typeof r.date==='string') : [];
   if(!runs.length){ stop('<p>No scored days yet.</p>', 'No scored days yet'); return; }
@@ -76,7 +76,8 @@
     const hindsight = back.length
       ? ` Another ${back.length} ${back.length===1?'was':'were'} written with hindsight on Nov 4, 2026; ${back.length===1?'it is':'they are'} listed but not counted in that rate.`
       : '';
-    const byOpened = concerns.slice().sort((a,b)=>opened(a)<opened(b)?-1:(opened(a)>opened(b)?1:(str(a.id)<str(b.id)?-1:1)));
+    const idn=(c)=>{ const m=/(\d+)\s*$/.exec(String((c&&c.id)??'')); return m?Number(m[1]):0; };   // c9 before c10: compare the number, not the text
+    const byOpened = concerns.slice().sort((a,b)=>opened(a)<opened(b)?-1:(opened(a)>opened(b)?1:(idn(a)-idn(b))));
 
     // the record: one square per concern, in the order they were opened
     const record = byOpened.map(c=>{ const t=str(c.concern);

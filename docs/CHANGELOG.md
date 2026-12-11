@@ -1,6 +1,10 @@
 # Changelog
 
-Changes to the rules, the data sources and the dashboard, newest first. This file mirrors the `changelog` array in `data/framework.json`; daily readings live in `data/runs.json` and the briefs.
+Changes to the rules, the data sources and the dashboard, newest first. This file is written from the `changelog` array in `data/framework.json` by `scripts/changelog_md.py`; daily readings live in `data/runs.json` and the briefs.
+
+## 2026-12-11 (second outside review: page refresh, one commit a run, generated changelog)
+
+Response to a second outside review of the code. Six of its points were already fixed on Dec 11. The rest: (1) an open dashboard tab now reads only the heartbeat file every two minutes; it reads the event log again when the heartbeat shows a new overnight report, and the full history when the heartbeat names a row the page does not show. Before, it re-read the event log every two minutes and the whole history every two minutes while a scoring was late. Data is also fetched so that an unchanged file is not downloaded again. (2) The overnight strip follows the watch's real schedule, 8:00 in New York, so it stays right when the clocks change, and a morning report shows as soon as it exists. (3) Concerns opened on the same day are ordered by number, so c9 comes before c10. (4) The daily check makes one commit a run. It used to make a second one to write the first commit's address into the brief and the row, which changed the data after the checker had passed it; new rows leave run_url empty and link the brief. (5) The prompt's list of upcoming dates, which had gone stale, is replaced by a pointer to the calendar in data/framework.json, and its data items are numbered in order. (6) docs/CHANGELOG.md is now written from this changelog array by scripts/changelog_md.py and the checker compares the two; ten entries from Nov 17 to Dec 10 that the document was missing are restored. (7) A new test fails the build if the signal list or a threshold number differs between data/framework.json, the prompt and the framework document. Not changed: the history file was not split, because it travels compressed (about 140 KB today) and the default layout reads every day. No signal definition or threshold changed.
 
 ## 2026-12-11 (filing text)
 
@@ -22,6 +26,46 @@ Filing wording checks. The cloud environment still cannot open the text of SEC f
 
 Response to an outside review of the code and the method, plus a source fix. (1) E2 and E3 are redefined on the feeds the run can actually read. E2 was defined on GDELT volume but had been scored on a Google News stand-in since mid-October, because GDELT rate-limits this environment; it is now defined on that Google News pace and reads Not scored when the feed fails. E3 named a tracker its publisher has retired; it now uses aibubble.watch, aibubblemonitor.com and Polymarket's June 2027 market, and 'deteriorating' has a number. Neither set of thresholds is calibrated. (2) Evidence rule: every reading records whether its source was opened or is only a lead from a search snippet; only an opened primary, wire or specialist source can change a color; a refused source is reported as 'could not check', not 'not found'. (3) A checker, scripts/validate.py, runs before every publish and on every push: the shape of every file, all 34 signals present, counts, amplifier, circularity and stage recomputed from the colors, level signals against their stored numbers, and trading-day closes. (4) Two data errors it found are fixed: the Dec 9 row was published without F4 (restored from that day's brief), and a row had been written on Thanksgiving, Nov 26, re-scoring the Nov 25 close (removed; its brief and events stay). Runs now skip market holidays. (5) SEC filings are read from the SEC's data service on every run (the filing index and reported numbers for an eleven-company watchlist); Treasury auction results come from TreasuryDirect, CPI from the BLS API and the policy rate from the Fed's feed. The text of filings is still out of reach from the cloud environment. (6) Dashboard: freshness is holiday-aware and judged by the close a row covers, the overnight strip refreshes in an open tab, all data is escaped, rule changes are marked in the trend, and the Retro page separates the 28 concerns written with hindsight on Nov 4 from those logged as they happened. F5 is relabelled a yield-spread proxy.
 
+## 2026-12-10 (B2, F5)
+
+First Stage 4 (capex cliff) call of the tracker's life. Nscale, a neocloud building a $44.6bn, six-year data-center campus for Anthropic in West Virginia, paused construction after failing to close at least $30bn in debt and equity financing and stalled Nvidia credit-backstop talks; its IPO has slipped to roughly March 2027 at $16-19bn (Bloomberg, Dec9-10). That is a company-confirmed pause at a top neocloud -- B2's red criterion outright -- moving the Stage from 3 to 4 independent of B1's still-green hyperscaler guidance. The news coincided with the sharpest AI-complex selloff since Dec4 (NVDA -5.46% to $125.57, -48.4% from high; SOX -4.69% to 8,794.95, -40.0% from high; VIX +26.5% to 26.23), read here as downstream of the Nscale news plus a hawkish gloss on Wednesday's Fed hike rather than a separate catalyst. Partly offsetting: F5 confirmed its hysteresis flip from red to yellow on a second 2-year close 65.5bp over the new 4.125% FOMC midpoint, cutting the macro amplifier from HIGH to MEDIUM for the first time since mid-November; November CPI held flat at 3.7%/2.9%. Reds rise from 6 to 7, yellows fall from 11 to 10, greens hold at 8; circularity holds HIGH.
+
+## 2026-12-08
+
+A mechanically quiet session: all 25 Pillar A-E signals held their prior color (6 red, 11 yellow, 8 green); Stage holds at 3, amplifier and circularity both hold HIGH. Equities staged a broad relief rally into tomorrow's Dec9 FOMC decision (SPX +0.48%, NDX +0.90%, VIX falling a second session to 21.83) while NVDA and SOX stayed roughly flat. US HY OAS posted its first fresh print since Dec4 (363bp, Dec7), a second straight close above 350bp that resolves concern c52 (did_not). Census BTOS, read directly, confirms a 24.2/25.0/24.6% three-cycle plateau. boomorbubble.ai's public API was permanently retired this run ('moved to the AI Investment Brief'); its replacement domain is blocked at the proxy, so it is now carried stale indefinitely and E3 is scored on the two remaining live trackers plus Polymarket.
+
+## 2026-12-07 (A5, A6, E3)
+
+A third straight session of AI-complex selling (NVDA -5.72% to $130.87, -46.2% from high; SOX -3.96% to 8,991.85, -38.6% from high) extended Friday's OpenAI-revenue-stall rout into the run-up to the Dec9 FOMC decision, where CME/Kalshi now price roughly 95% hike odds (up from the ~70% this tracker had carried). Two signals flipped on mechanics rather than new facts: A6 (single-day rout) moved yellow to red as NVDA posted a second >5% down day inside the trailing week (Dec4 -7.81%, Dec7 -5.72%), and A5 (VIX) confirmed its hysteresis flip to yellow on a second close above 20 (23.26, after Dec4's 21.67). E3 flipped back from yellow to green: Polymarket's burst-odds markets jumped again but aibubblemonitor.com eased and aibubble.watch held flat, so only one of three trackers deteriorated. Reds rise from 5 to 6 (A1, A2, A6, B5, C1, D1); yellows fall from 12 to 11; greens hold at 8. Jensen Huang's Dec1 closed-door House testimony was reported as exposing a 'widening probe' (partial materialization of concern c60), and NVDA's 20-session lag vs RSP widened past 25pts with AMD also turning negative, though AVGO stayed ahead (partial materialization of concern c64). Stage holds at 3 with credit stress carried by Oracle's still-unconfirmed CDS print; macro amplifier and circularity both hold HIGH.
+
+## 2026-12-04 (D1, A1, A2, A6, C5)
+
+A Wall Street Journal report (via CNBC) that OpenAI's annualized revenue stalled near $50bn at the end of November -- roughly flat for two months and about 20% below its internal Q4 target -- triggered a broad AI-complex selloff and flips D1 from yellow to red, moving the Stage from 1 to 3. NVDA fell 7.81% to $138.81 (-41.98% from high), SOX fell 6.40% to 9,362.48 (-36.03%), Oracle -9.44%, CoreWeave -12.23%, VIX +17.4% to 21.67 (first close back above 20). Reds rise to 5 (A1, A2, B5, C1, D1); macro amplifier and circularity both hold HIGH.
+
+## 2026-12-03 (A4, D4)
+
+A3 straight session of AI-complex recovery (SOX +3.90% to 10,002.29, first close above 10,000 since mid-October; AMD +7.14%, Micron +5.78%, SoftBank +8.74%) coincided with Jensen Huang's Dec1 closed-door House testimony, which denied giving sensitive data to Alice Huang and produced no SEC-probe escalation. A4 (rotation) flips red to yellow: NVDA alone still lags RSP by 23.2pts over 20 sessions, but AMD and Broadcom now sit at or above RSP and Micron's lag narrowed to under 3pts -- the AI-leader cohort is no longer uniformly lagging. Separately, Census BTOS's newest cycle (202624) printed 24.6%, down from 25.0% and only matching an earlier cycle, flipping D4 green to yellow as the three-cycle adoption trend plateaus. Reds fall from 5 to 4 (A1, A2, B5, C1); yellows rise from 9 to 11; greens fall from 11 to 10. US HY OAS posted its first sub-350bp close (348bp, Dec2) but needs a second to flip C3 green. Stage holds at 1 (price break) with credit stress carried by Oracle's still-unconfirmed CDS print, now unconfirmed for a 20th-plus straight run; macro amplifier stays HIGH; circularity stays HIGH. Project Jupiter's Dec7 hearing was vacated again with no new date, resolving concern c53; the ~Dec3 BTOS calendar item resolved and is replaced by ~Dec17's next cycle.
+
+## 2026-11-26
+
+US cash equities, Treasuries and options markets were closed for Thanksgiving, so no Pillar A-C signal had a new close to test; all 25 Pillar A-E colors carry unchanged (6 red, 10 yellow, 9 green) for the first time since this tracker's hysteresis rules took effect. The session's news was composite-tracker movement and site maintenance: Polymarket's burst-odds markets eased to 18.6%/37.5% (from 20.95%/48%) and aibubblemonitor.com eased to 42.3 (from 43.2), while boomorbubble.ai's gauges API was found permanently retired (HTTP 410), so its reading now carries indefinitely from Nov3 pending a replacement source. A conflict surfaced on review: yesterday's brief's claim that Megaspeed was added to the Commerce Entity List on Nov24 could not be corroborated against Nov13-dated reporting that Commerce had instead delayed new additions and left Megaspeed off; that claim is now flagged unconfirmed. Stage holds at 1 (price break) with credit stress carried by Oracle's still-unconfirmed CDS print, now unconfirmed for a 13th straight run; macro amplifier stays HIGH; circularity stays HIGH.
+
+## 2026-11-24 (A6, E3, F2)
+
+Monday's Huang-reinstatement rally reversed sharply: NVDA -5.86% to $155.38, SOX -7.88% to 8,832.50, AMD -8.86%, MU -11.01%, CRWV -11.85%, read as profit-taking once traders registered the reinstatement doesn't resolve the open SEC probe or the industry's financing questions. A6 (single-day rout) flips back to red: both NVDA and SOX have now posted two separate >5% down days within the trailing week (Nov20 and Nov24). E3 flips green to yellow as two of three actively-read trackers deteriorated (Polymarket's 2026/2027 burst-odds jumped to 16.65%/41% from 10.95%/27.5%; aibubblemonitor.com rose to 44.5 from 39.1) even as aibubble.watch eased to 83.5 from 92.8. Anthropic's ANT closed at $81.90, its first close below its $83 IPO price, short of D2's -10% yellow line (concern c54). F2 (MOVE) posted its first close below 100 (98.84) after two confirming closes above; hysteresis holds it yellow pending a second confirming sub-100 close (concern c55). Reds (Pillars A-E) rise from 5 to 6; yellows from 10 to 11; greens fall from 10 to 8. Stage holds at 1 (price break) with credit stress carried by Oracle's still-unconfirmed CDS print (11th straight run); macro amplifier stays HIGH; circularity stays HIGH.
+
+## 2026-11-23 (A6, C3, E2, F2)
+
+After Friday's SEC-probe-driven rout (NVDA -14.01%, VIX to 35.89), Nvidia's board reinstated Jensen Huang as President/CEO today, reversing his Nov12 resignation; the Trump administration reportedly cleared him of national-security concerns. The reinstatement, not any SEC-probe resolution (which stays open, concern c50), drove the tracker's largest one-day AI-infrastructure rally: NVDA +31.48%, SOX +14.03%, VIX -25.83% to 26.62, and Polymarket's 2026 burst-odds collapsed from 59.95% to 10.95%. A6 (single-day rout, event-based) resets red to green on the up day; E2 (narrative volume) reverts yellow to green as Google News RSS's pace cooled back near baseline. Underneath the rally, credit crept worse on hysteresis: C3 (US HY OAS) confirmed a second consecutive close above 350bp (376bp Nov20), flipping green to yellow. New Mexico again postponed its Project Jupiter decision past today's deadline (concern c16 resolved did_not; rescheduled to the Dec7 hearing as concern c53) and VIX's single Nov20 close above 30 never got a confirming second close (concern c51 resolved did_not). A previously-missed Nov6-7 Bloomberg report of Microsoft paring back Oracle/neocloud capacity commitments reinforces G2's existing yellow without a company-confirmed cancellation. Reds (Pillars A-E) fall from 6 to 5; yellows hold at 10; greens rise from 9 to 10. Stage holds at 1 (price break); macro amplifier stays HIGH as F2 joins F3/F5 red on its own hysteresis confirmation (now 2 red/3 yellow in Pillar F); circularity holds HIGH.
+
+## 2026-11-18 (D2, E2, E3, G1)
+
+Yesterday's two negative moves both reversed. Anthropic priced its IPO at $83/share -- above the $70-78 range and ~7x oversubscribed, implying >$1.5T -- flipping D2 (rounds oversubscribed) and G1 (majority outside capital with a valuation step-up) green; its ~$26bn supplier private placement is a minority of the combined raise. Separately, Google News RSS's 'AI bubble' 7-day cap-fill reverted to ~6.7 days (near the ~7-day baseline) from Nov17's ~25.6-hour spike, flipping E2 back to green, while two of three composite trackers eased, flipping E3 to green. Reds fall from 6 to 5; yellows from 12 to 10; greens rise from 7 to 10. Stage holds at 1 (price break) with credit stress carried by Oracle's still-unconfirmed CDS print, now unconfirmed for a seventh straight run. Circularity stays HIGH (G2, G4 yellow; G3 not yet scorable) but on a 2-yellow rather than 3-yellow reading.
+
+## 2026-11-17 (B3, A5, A6, E2, E3, F3, F2)
+
+Nvidia's Q3 FY27 results (first under interim CEO Kress) beat and raised cleanly -- revenue $115.8B (+103% YoY), Data Center $107.6B, Q4 guide $130B -- flipping B3 green; the 10-Q needed for G3 had not appeared by this run's close. Two Pillar A signals moved on mechanics (A5 confirmed its hysteresis flip to yellow on a second VIX close above 20; A6 eased red to yellow as Nov10's rout aged out of its trailing window). This run also caught a macro fact missed on Nov10-12: both of the two most recent long-end Treasury auctions tailed, meeting F3's 'two consecutive tails' red criterion and lifting the macro amplifier to HIGH for the first time since early October; F2 (MOVE) separately confirmed its own hysteresis flip to yellow. Narrative volume spiked sharply (Google News RSS filled its weekly cap in ~1 day instead of ~7), flipping E2 red, and two of three composite trackers nudged worse, flipping E3 to yellow. Anthropic set IPO terms at $70-78/share (~$1.26-1.41T, below October's $1.5-2T target) with seven chip/hyperscaler suppliers committing ~$26bn to a parallel private placement -- new dated evidence for G1's circularity read. Reds hold at 6 but yellows rise from 9 to 12 and greens fall from 10 to 7; Stage holds at 1 (price break) with credit stress carried by Oracle's still-unconfirmed CDS print.
+
 ## 2026-11-16 (A3, A6)
 
 A3 (NDX drawdown) confirmed its hysteresis flip back to yellow on a second consecutive close past the 10% line, and A6 (single-day rout) flipped to red as two qualifying -5%+ days (NVDA Nov10, SOX Nov16) landed inside the trailing 5-trading-day window. Separately, this run surfaced a major miss: Nvidia's board announced Jensen Huang's resignation as CEO effective Nov12, 2026, with CFO Colette Kress named interim CEO and Harvey C. Jones the company's first independent Board Chair -- a fact the Nov13 daily run did not catch at all. Concern c35, opened Nov9 to track exactly this outcome, is resolved as materialized. FRED's API and FINRA's token endpoint both failed again with secret-injection errors; sec.gov, cnbc.com, reuters.com, nbcnews.com, aljazeera.com and videocardz.com are blocked on this network, so the resignation is sourced via WebSearch-indexed copies of NBC News, Washington Post and CNN rather than a directly-opened primary filing.
@@ -42,13 +86,13 @@ B5 corrected from yellow to red: Texas Gov. Abbott's Aug 3, 2026 executive order
 
 The dashboard header now states which close the scoring covers, when the next scoring is due in the viewer's time zone and whether a run is late, with a strip for the morning overnight watch; both routines write a heartbeat to data/status.json, and the overnight watch commits it even on quiet mornings. The page reloads itself when the evening row lands.
 
-## 2026-11-06
-
-Pass one of the retrospective's recommendations. Stage 5 now requires two fresh credit reds, broad spreads above 500 bp, or a default; a lone or stale credit red sets a credit-stress flag instead. Two-close hysteresis on level-based signals; Pillar F moves no longer listed as changes. C4 scored on first-week secondary trading. New B5 policy-and-power signal (pillars A-E now 25 signals, 34 in total). E4 redefined as equity issuance plus insider selling, D4 as the Census BTOS AI-use rate, E2 as GDELT volume, F5 as the 2-year minus the fed funds midpoint, G4 as lab economics from filings. The daily check moves to 23:00 UTC, after the US close; an overnight watch at 13:00 UTC alerts before the open and writes events, not rows.
-
 ## 2026-11-06 (C3, D4, F1, F3, F4)
 
 Feeds keyed through the cloud environment's network secrets, so no key ever enters a run: FRED's API replaces the CSV for high-yield and investment-grade spreads, yields, the breakeven and the term premium; FINRA's corporate-bond breadth and sentiment aggregates join Pillar C as daily context (FINRA's public API has no per-bond prices, so C1, C4 and C5 stay on wire reports); D4 is read from the Census BTOS national file (question 7, current AI use, three latest cycles) rather than a keyed API, which does not exist for that survey. Manual runs before the close write a row marked "open" that the after-close run replaces. The Retro section moved to its own page, retro.html, with the full ledger and the list of reviews; the changelog is mirrored to docs/CHANGELOG.md.
+
+## 2026-11-06
+
+Pass one of the retrospective's recommendations. Stage 5 now requires two fresh credit reds, broad spreads above 500 bp, or a default; a lone or stale credit red sets a credit-stress flag instead. Two-close hysteresis on level-based signals; Pillar F moves no longer listed as changes. C4 scored on first-week secondary trading. New B5 policy-and-power signal (pillars A-E now 25 signals, 34 in total). E4 redefined as equity issuance plus insider selling, D4 as the Census BTOS AI-use rate, E2 as GDELT volume, F5 as the 2-year minus the fed funds midpoint, G4 as lab economics from filings. The daily check moves to 23:00 UTC, after the US close; an overnight watch at 13:00 UTC alerts before the open and writes events, not rows.
 
 ## 2026-11-04
 
@@ -88,11 +132,11 @@ Oracle's 5-year CDS record of 288bp (Oct 15), previously seen only as unattribut
 
 ## 2026-10-16
 
-First Stage 5 (credit event) trigger of the tracker's life: CoreWeave's 9.625% senior unsecured notes due 2032 traded below 80 cents on the dollar on Oct 14 (Bloomberg, citing TRACE pricing data; yield >15%) and continued trading in the high-$70s to low-$80s through Oct 15 (Reuters/Tradeweb via CNBC), crossing C5's 'bonds <80' red threshold for the first time -- even as CRWV equity itself recovered +5.94% on Oct 15. Oracle fell 8.83% on Oct 14 as the bond scare spread through the neocloud/hyperscaler-supplier complex; SoftBank fell a further 9.33% on Oct 15 (after -8.50% Oct 13), extending its decline to -43.8% from its June high. SOX deepened to -20.86% below its high (A2 stays red). Separately, F2 (MOVE) flipped back yellow (102.49, Oct 15) one session after going green, and the Mid-Oct BofA fund manager survey (released Oct 13, fielded Oct 2-8) resolved the calendar item: 'AI bubble' tail risk eased to 23% of respondents (from 28% in September, now third behind bond yields at 31% and a second inflation wave at 20%), even as 11% named a hyperscaler/AI credit event as the likeliest trigger -- a risk that began showing up in CoreWeave's bond market the same week the survey was fielded. Stage is now reported as 5 (credit event), the most advanced stage yet triggered, though the underlying bond print is fresh, narrow (within a few cents of the threshold) and could reverse quickly; Pillar A's Stage-1 price break (A2) persists concurrently. Pillar G stays HIGH (G1, G2 yellow; G3, G4 not yet scorable).
+Trackers strip restored on the dashboard: aibubble.watch, aibubblemonitor.com, Exponential View (boomorbubble.ai) and Polymarket readings are now recorded in every run row (trackers object) and were back-filled since Sep 15 from the recorded E3 readings, the briefs and aibubblemonitor.com's own history API. boomorbubble.ai, Polymarket and aibubblemonitor.com are read via JSON endpoints instead of search snippets.
 
 ## 2026-10-16
 
-Trackers strip restored on the dashboard: aibubble.watch, aibubblemonitor.com, Exponential View (boomorbubble.ai) and Polymarket readings are now recorded in every run row (trackers object) and were back-filled since Sep 15 from the recorded E3 readings, the briefs and aibubblemonitor.com's own history API. boomorbubble.ai, Polymarket and aibubblemonitor.com are read via JSON endpoints instead of search snippets.
+First Stage 5 (credit event) trigger of the tracker's life: CoreWeave's 9.625% senior unsecured notes due 2032 traded below 80 cents on the dollar on Oct 14 (Bloomberg, citing TRACE pricing data; yield >15%) and continued trading in the high-$70s to low-$80s through Oct 15 (Reuters/Tradeweb via CNBC), crossing C5's 'bonds <80' red threshold for the first time -- even as CRWV equity itself recovered +5.94% on Oct 15. Oracle fell 8.83% on Oct 14 as the bond scare spread through the neocloud/hyperscaler-supplier complex; SoftBank fell a further 9.33% on Oct 15 (after -8.50% Oct 13), extending its decline to -43.8% from its June high. SOX deepened to -20.86% below its high (A2 stays red). Separately, F2 (MOVE) flipped back yellow (102.49, Oct 15) one session after going green, and the Mid-Oct BofA fund manager survey (released Oct 13, fielded Oct 2-8) resolved the calendar item: 'AI bubble' tail risk eased to 23% of respondents (from 28% in September, now third behind bond yields at 31% and a second inflation wave at 20%), even as 11% named a hyperscaler/AI credit event as the likeliest trigger -- a risk that began showing up in CoreWeave's bond market the same week the survey was fielded. Stage is now reported as 5 (credit event), the most advanced stage yet triggered, though the underlying bond print is fresh, narrow (within a few cents of the threshold) and could reverse quickly; Pillar A's Stage-1 price break (A2) persists concurrently. Pillar G stays HIGH (G1, G2 yellow; G3, G4 not yet scorable).
 
 ## 2026-10-15
 
@@ -128,11 +172,11 @@ Two Sep 30 / Early Oct calendar items resolved and removed: Micron's fiscal Q4 (
 
 ## 2026-09-25
 
-Pillar G (circularity) added with four signals: insider share of lab funding (G1), loop cash gap (G2), vendor filing fingerprints (G3), growth outside the loop (G4). Scored on funding events and filings rather than daily prices; excluded from the 24-signal count so history stays comparable; reported as a Circularity level (LOW / HIGH / BREAKING) beside the macro amplifier. G1 red joins the Stage 2 rule; G2-G4 red join the Stage 3 rule. Provisional baseline G1 Y, G2 Y, G3 N, G4 N (HIGH).
+Pillar G's provisional baseline confirmed with dated sources on the routine's first scoring run: G1 Y (OpenAI's $1.2-1.5T round still in talks, unclosed), G2 Y (~$1.4T commitments vs run-rate), G3 N and G4 N (awaiting Nvidia/Oracle 10-Qs and Microsoft's earnings call). Circularity HIGH.
 
 ## 2026-09-25
 
-Pillar G's provisional baseline confirmed with dated sources on the routine's first scoring run: G1 Y (OpenAI's $1.2-1.5T round still in talks, unclosed), G2 Y (~$1.4T commitments vs run-rate), G3 N and G4 N (awaiting Nvidia/Oracle 10-Qs and Microsoft's earnings call). Circularity HIGH.
+Pillar G (circularity) added with four signals: insider share of lab funding (G1), loop cash gap (G2), vendor filing fingerprints (G3), growth outside the loop (G4). Scored on funding events and filings rather than daily prices; excluded from the 24-signal count so history stays comparable; reported as a Circularity level (LOW / HIGH / BREAKING) beside the macro amplifier. G1 red joins the Stage 2 rule; G2-G4 red join the Stage 3 rule. Provisional baseline G1 Y, G2 Y, G3 N, G4 N (HIGH).
 
 ## 2026-09-24
 
@@ -144,15 +188,7 @@ SOX drawdown fell to 18.5% (A2: red to yellow) and the 20-day rotation flipped t
 
 ## 2026-09-17
 
-C1 moved from baseline-relative to absolute bands after an unverified CDS print would have scored green.
-
-## 2026-09-17
-
-Five-tier source register with incentive tags added; T4/T5-only figures cannot change a color.
-
-## 2026-09-17
-
-Pillar F macro transmission added as an amplifier (10y level, MOVE, term premium, inflation regime, Fed path).
+Correction: pillars A-E hold 24 signals, not 20; green counts restated (baseline 1 red, 8 yellow, 15 green). Total signals 29 with pillar F.
 
 ## 2026-09-17
 
@@ -160,7 +196,15 @@ Dashboard moved to GitHub Pages; the daily routine now appends a row to data/run
 
 ## 2026-09-17
 
-Correction: pillars A-E hold 24 signals, not 20; green counts restated (baseline 1 red, 8 yellow, 15 green). Total signals 29 with pillar F.
+Pillar F macro transmission added as an amplifier (10y level, MOVE, term premium, inflation regime, Fed path).
+
+## 2026-09-17
+
+Five-tier source register with incentive tags added; T4/T5-only figures cannot change a color.
+
+## 2026-09-17
+
+C1 moved from baseline-relative to absolute bands after an unverified CDS print would have scored green.
 
 ## 2026-09-15
 

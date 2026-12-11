@@ -97,5 +97,60 @@ test('d4 overnight: "the day is scored" compares close_date with today', () => {
   eq(S.overnight({ date: '2026-11-20', close_date: '2026-11-19', as_of: 'close' }, null, [], now).state, 'missing', 'row dated today that covers yesterday');
 });
 
+// (e) The overnight watch runs at 8:00 in New York: 13:00 UTC in winter, 12:00 UTC in summer.
+const none = { date: '2026-01-02', close_date: '2026-01-02', as_of: 'close' };
+test('e1 overnight: in summer the report is missing from 12:46 UTC, in winter from 13:46 UTC', () => {
+  eq(S.overnight(none, null, [], at('2027-07-15T12:30:00Z')), null, 'summer 12:30, inside the grace period');
+  eq(S.overnight(none, null, [], at('2027-07-15T12:46:00Z')).state, 'missing', 'summer 12:46');
+  eq(S.overnight(none, null, [], at('2026-12-11T12:46:00Z')), null, 'winter 12:46');
+  eq(S.overnight(none, null, [], at('2026-12-11T13:46:00Z')).state, 'missing', 'winter 13:46');
+});
+test('e2 overnight: the clock changes on the right days', () => {
+  eq(S.overnight(none, null, [], at('2027-03-12T12:46:00Z')), null, 'Fri Mar 12 2027, still winter time');
+  eq(S.overnight(none, null, [], at('2027-03-15T12:46:00Z')).state, 'missing', 'Mon Mar 15 2027, summer time');
+  eq(S.overnight(none, null, [], at('2027-11-05T12:46:00Z')).state, 'missing', 'Fri Nov 5 2027, still summer time');
+  eq(S.overnight(none, null, [], at('2027-11-08T12:46:00Z')), null, 'Mon Nov 8 2027, winter time');
+});
+test('e3 overnight: a report for today shows as soon as it exists, before the slot', () => {
+  const hb = { overnight: { date: '2027-07-15', result: 'alert', note: 'x', last_run_utc: '2027-07-15T12:04:00Z' } };
+  eq(S.overnight(none, hb, [], at('2027-07-15T12:05:00Z')).state, 'alert', 'summer, a minute after the run');
+  eq(S.overnight(none, { overnight: { date: '2026-12-11', result: 'quiet' } }, [], at('2026-12-11T12:30:00Z')).state, 'quiet', 'winter, before 13:00 UTC');
+  eq(S.overnight(none, null, [{ type: 'overnight', date: '2026-12-11', t: 'moved' }], at('2026-12-11T12:30:00Z')).state, 'alert', 'event only, before the slot');
+});
+
+// (f) What the two-minute refresh downloads.
+const row = { date: '2026-12-10', close_date: '2026-12-10', as_of: 'close' };
+const beatOf = (d, o) => ({ daily: d, overnight: o });
+const D10 = { last_run_utc: '2026-12-10T23:14:30Z', row_date: '2026-12-10', scored_through: '2026-12-10', as_of: 'close' };
+const O10 = { last_run_utc: '2026-12-10T13:08:49Z', date: '2026-12-10', result: 'alert' };
+const many = (n, mem, st, latest, due) => Array.from({ length: n }, () => { const p = S.plan(mem, st, latest, due); return (p.rows ? 'R' : '-') + (p.events ? 'E' : '-'); }).join(' ');
+test('f1 plan: an unchanged heartbeat downloads nothing more, whether or not a scoring is due', () => {
+  const st = beatOf(D10, O10);
+  eq(many(12, { ovn: S.ovnKey(st) }, st, row, true), Array(12).fill('--').join(' '), 'due');
+  eq(many(12, { ovn: S.ovnKey(st) }, st, row, false), Array(12).fill('--').join(' '), 'not due');
+});
+test('f2 plan: a new overnight report reads the events for five ticks', () => {
+  const st = beatOf(D10, O10), mem = { ovn: S.ovnKey(st) };
+  eq(many(2, mem, st, row, false), '-- --', 'before');
+  const st2 = beatOf(D10, { last_run_utc: '2026-12-11T13:05:00Z', date: '2026-12-11', result: 'quiet' });
+  eq(many(7, mem, st2, row, false), '-E -E -E -E -E -- --', 'after');
+});
+test('f3 plan: a heartbeat that names a newer row reads the history, fifteen times and then every fifth tick', () => {
+  const st = beatOf(Object.assign({}, D10, { row_date: '2026-12-11', scored_through: '2026-12-11' }), O10), mem = { ovn: S.ovnKey(st) };
+  const got = many(25, mem, st, row, true).split(' ').map((x) => x[0]).join('');
+  eq(got, 'RRRRRRRRRRRRRRR----R----R', 'pattern');
+  eq(S.plan({ ovn: S.ovnKey(st) }, beatOf(Object.assign({}, D10, { as_of: 'open' }), O10), row, false).rows, true, 'same date, as_of changed');
+  eq(S.plan({ ovn: S.ovnKey(st) }, beatOf(Object.assign({}, D10, { scored_through: '2026-12-09' }), O10), row, false).rows, true, 'same date, another close');
+});
+test('f4 plan: an older or partial heartbeat is not taken for a newer row', () => {
+  eq(S.plan({}, beatOf({ row_date: '2026-12-09' }, O10), row, true).rows, false, 'older row_date');
+  eq(S.plan({}, beatOf({ row_date: '2026-12-10' }, O10), row, true).rows, false, 'no as_of or scored_through');
+});
+test('f5 plan: with no daily heartbeat the history is read every fifth tick, and only while a scoring is due', () => {
+  eq(many(11, {}, { overnight: O10 }, row, true).split(' ').map((x) => x[0]).join(''), '----R----R-', 'due');
+  eq(many(11, {}, null, row, true).split(' ').map((x) => x[0]).join(''), '----R----R-', 'no status file at all');
+  eq(many(11, {}, { overnight: O10 }, row, false).split(' ').map((x) => x[0]).join(''), '-----------', 'not due');
+});
+
 console.log(failed ? `${failed} case(s) failed` : 'all cases passed');
 process.exit(failed ? 1 : 0);

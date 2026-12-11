@@ -419,9 +419,27 @@ test('8 the two-minute timer refreshes the overnight strip and the event log, an
     eq(a.els.strip.hidden, true, 'strip hidden on Saturday');
     eq(a.reloads, 0, 'no reload while the row is unchanged');
 
-    // the evening row lands
-    files['data/runs.json'] = files['data/runs.json'].concat([{ date: '2026-12-11', close_date: '2026-12-11', as_of: 'close', stage: 4, reds: 7, yellows: 10, greens: 8 }]);
+    // a tick with nothing new reads the heartbeat and nothing else
+    const beat = { overnight: { date: '2026-12-11', result: 'alert', note: 'Morning alert note', last_run_utc: '2026-12-11T13:05:00Z' },
+      daily: { last_run_utc: '2026-12-10T23:14:30Z', row_date: '2026-12-10', scored_through: '2026-12-10', as_of: 'close' } };
+    files['data/status.json'] = beat;
+    for (let i = 0; i < 6; i++) { await timer(); await tick(); }             // lets the ten minutes of event re-reads after the alert run out
+    a.fetched.length = 0;
     await timer(); await tick();
+    eq(a.fetched.join(','), 'data/status.json', 'files read on a quiet tick');
+
+    // the evening row lands, but the heartbeat has not moved yet: the page does not download the history to find out
+    files['data/runs.json'] = files['data/runs.json'].concat([{ date: '2026-12-11', close_date: '2026-12-11', as_of: 'close', stage: 4, reds: 7, yellows: 10, greens: 8 }]);
+    a.fetched.length = 0;
+    await timer(); await tick();
+    ok(!a.fetched.includes('data/runs.json'), 'the history is not read while the heartbeat is unchanged');
+    eq(a.reloads, 0, 'no reload before the heartbeat moves');
+
+    // the heartbeat names the new row: the history is read once and the page reloads
+    files['data/status.json'] = Object.assign({}, beat, { daily: { last_run_utc: '2026-12-11T23:14:30Z', row_date: '2026-12-11', scored_through: '2026-12-11', as_of: 'close' } });
+    a.fetched.length = 0;
+    await timer(); await tick();
+    ok(a.fetched.includes('data/runs.json'), 'the history is read when the heartbeat names a newer row');
     eq(a.reloads, 1, 'reload when a new row lands');
   } finally { setNow(null); }
 });
