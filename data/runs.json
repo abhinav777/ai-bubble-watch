@@ -14216,5 +14216,346 @@
     },
     "run_url": "https://github.com/abhinav777/ai-bubble-watch/commit/8cb9f5e",
     "brief": "briefs/2026-12-10.md"
+  },
+  {
+    "date": "2026-12-11",
+    "as_of": "close",
+    "close_date": "2026-12-11",
+    "stage": 1,
+    "stage_label": "Price break (Stage 1), with credit stress in the leveraged layer (unconfirmed since Oct 15), revenue stress and capex stress",
+    "credit_stress": true,
+    "revenue_stress": true,
+    "capex_stress": true,
+    "pauses": [
+      {
+        "company": "Nscale",
+        "date": "2026-12-10",
+        "url": "https://finance.yahoo.com/news/nscale-axes-1-65-billion-092442824.html"
+      }
+    ],
+    "reds": 7,
+    "yellows": 11,
+    "greens": 7,
+    "amplifier": "MEDIUM",
+    "amplifier_note": "Unchanged at MEDIUM: F3 red on the carried Nov12 tailed 30-year auction, F1, F4 and F5 yellow, F2 green. This week's 10-year and 30-year reopenings drew higher bid-to-cover than November (2.64 and 2.57), but no opened source gives the tail. Brent fell 8.25% to $82.74, still in F4's yellow band.",
+    "read": "The stage falls from 4 to 1 today because of the Dec 11 breadth rule, not because any fact improved: Nscale's confirmed pause is one top-tier pause, which now sets capex stress rather than Stage 4, and OpenAI's reported revenue stall is one Stage 3 red, which sets revenue stress, so the price reds in Pillar A put the stage at a price break. The one color that moved is C2: whalequant's tech high-yield spread over the 10-year printed 3.62% for Dec 10 (8.55% minus 4.93%), a second straight close above the 3.5% line after 3.55% on Dec 9, so it turns yellow and the count goes to 7 red, 11 yellow, 7 green. US high-yield spreads widened to 376bp on Dec 10 from 365bp. Markets split along the line of the Nscale news: CoreWeave fell 7.24% to $40.75, 70.5% below its high, Nebius 6.58% and IREN 12.23%, which CNBC tied to worries about the build-out after Nscale halted work for Anthropic, while chips bounced, the SOX up 4.24% and Broadcom up 8.72% on its Dec 9 results. Cutting the other way, Broadcom's AI chip revenue rose 245% with $26.0bn guided for next quarter, TSMC's November revenue grew 63.5% and Anthropic's shares closed at $121.64, 46.6% above the IPO price: demand at the suppliers holds, and the strain sits in financing the builders. Net: Stage 1 with credit, revenue and capex stress, amplifier MEDIUM, circularity HIGH, and Oracle's Dec 14 results are the next hard test.",
+    "read_parts": {
+      "headline": "The stage falls from 4 to 1 under the new breadth rule, not new facts, while C2 turns yellow and neoclouds keep sliding.",
+      "happened": [
+        {
+          "k": "Spreads widen",
+          "t": "US high-yield spreads widened to 376bp on Dec 10 from 365bp."
+        },
+        {
+          "k": "Neoclouds fall, chips bounce",
+          "t": "Markets split along the line of the Nscale news: CoreWeave fell 7.24% to $40.75, 70.5% below its high, Nebius 6.58% and IREN 12.23%, which CNBC tied to worries about the build-out after Nscale halted work for Anthropic, while chips bounced, the SOX up 4.24% and Broadcom up 8.72% on its Dec 9 results."
+        }
+      ],
+      "changes": [
+        {
+          "k": "Stage re-scored by rule",
+          "t": "The stage falls from 4 to 1 today because of the Dec 11 breadth rule, not because any fact improved: Nscale's confirmed pause is one top-tier pause, which now sets capex stress rather than Stage 4, and OpenAI's reported revenue stall is one Stage 3 red, which sets revenue stress, so the price reds in Pillar A put the stage at a price break."
+        },
+        {
+          "k": "C2 turns yellow",
+          "t": "The one color that moved is C2: whalequant's tech high-yield spread over the 10-year printed 3.62% for Dec 10 (8.55% minus 4.93%), a second straight close above the 3.5% line after 3.55% on Dec 9, so it turns yellow and the count goes to 7 red, 11 yellow, 7 green."
+        }
+      ],
+      "against": [
+        {
+          "k": "Supplier demand holds",
+          "t": "Cutting the other way, Broadcom's AI chip revenue rose 245% with $26.0bn guided for next quarter, TSMC's November revenue grew 63.5% and Anthropic's shares closed at $121.64, 46.6% above the IPO price: demand at the suppliers holds, and the strain sits in financing the builders."
+        }
+      ],
+      "net": [
+        {
+          "k": "Bottom line",
+          "t": "Net: Stage 1 with credit, revenue and capex stress, amplifier MEDIUM, circularity HIGH, and Oracle's Dec 14 results are the next hard test."
+        }
+      ]
+    },
+    "changed": [
+      {
+        "signal": "C2",
+        "from": "G",
+        "to": "Y",
+        "why": "whalequant's HY-tech-minus-10y spread printed 3.62% for Dec 10 after 3.55% for Dec 9: two consecutive closes above 3.5%, opened at whalequant.io."
+      }
+    ],
+    "signals": {
+      "A1": {
+        "c": "R",
+        "v": "NVDA $127.53 (Dec11 close, +1.56% day), -47.60% from its $243.37 intraday high (Oct6)",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "A2": {
+        "c": "R",
+        "v": "SOX 9,167.84 (Dec11, +4.24% day), -37.44% from 14,655.29 (Jun22)",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "A3": {
+        "c": "Y",
+        "v": "NDX 26,312.85 (Dec11, +1.28% day), -16.10% from 31,361.37 (Oct6); inside the 10-20% band",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "A4": {
+        "c": "Y",
+        "v": "20 sessions to Dec11: RSP -3.99% (down, not flat/up); NVDA -23.26% (-19.3 pts), AMD -28.19%, MU -5.22%, AVGO -3.72% (in line), META +10.22% (ahead). Leaders lag broadly but RSP is falling too, so the red clause is not met",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "A5": {
+        "c": "Y",
+        "v": "VIX 23.25 (Dec11, -11.36% day); inside the 20-30 band",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "A6": {
+        "c": "R",
+        "v": "Two rout days in the last five sessions (Dec7 NVDA -5.72%, Dec10 NVDA -5.46%); Dec11 NVDA +1.56%, SOX +4.24%",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "B1": {
+        "c": "G",
+        "v": "Carried: no hyperscaler capex cut or pause; last guidance from Q3 reports (Amazon Oct29 ~$220bn 2026, 'meaningfully more' in 2027; Meta, Microsoft, Alphabet no trims). Bloomberg Intelligence's Dec7 forecast trims (Microsoft -11%, Amazon -2%) are analyst forecasts, a lead only. Free cash flow after capex, last four reported quarters (SEC data, fetched 2026-12-11): Microsoft $60.0bn, Alphabet $19.7bn, Amazon -$46.9bn, Meta $28.6bn, Oracle -$28.7bn; together $32.7bn on capex of $691.0bn, against $201.1bn on capex of $357.1bn a year earlier.",
+        "basis": "carried",
+        "as_of": "2026-10-29"
+      },
+      "B2": {
+        "c": "R",
+        "v": "Carried: Nscale's construction pause at Anthropic's West Virginia campus (Dec10) stands; CNBC (Dec11) tied today's neocloud selloff to it. One top-tier company in the pauses list, so capex stress, not Stage 4",
+        "basis": "carried",
+        "as_of": "2026-12-10"
+      },
+      "B3": {
+        "c": "G",
+        "v": "Carried: Nvidia's Nov17 beat and raise stands. Context: Broadcom's Dec9 results (AI chip revenue $22.3bn, +245%; guide $26.0bn) are the latest supplier report",
+        "basis": "carried",
+        "as_of": "2026-11-17"
+      },
+      "B4": {
+        "c": "G",
+        "v": "Carried: TSMC November revenue NT$561.9bn, +63.5% YoY (6-K, Dec10), accelerating",
+        "basis": "carried",
+        "as_of": "2026-12-10"
+      },
+      "B5": {
+        "c": "R",
+        "v": "Carried: Texas's grid-connection freeze stands; Rowan Digital paused a Texas project on it (Dec10); no reversal found",
+        "basis": "carried",
+        "as_of": "2026-12-10"
+      },
+      "C1": {
+        "c": "R",
+        "v": "Unconfirmed since Oct 15: last dated print 288bp (Oct15, wire via aggregators). Lead only: a TIKR piece (T4) says Oracle 5y CDS broke above 400bp around Dec9, citing CNBC; original not opened",
+        "basis": "carried",
+        "as_of": "2026-10-15",
+        "stale": true
+      },
+      "C2": {
+        "c": "Y",
+        "v": "whalequant: 3.62% as of Dec10 (tech HY 8.55% minus 10y 4.93%), second straight close above 3.5% after Dec9's 3.55%: turns yellow under hysteresis",
+        "basis": "opened",
+        "as_of": "2026-12-10"
+      },
+      "C3": {
+        "c": "Y",
+        "v": "US HY OAS 376bp (Dec10, FRED fredgraph.csv; API secret injection failed), up from 365bp; IG OAS 97bp. FINRA breadth could not be read (data API 401)",
+        "basis": "opened",
+        "as_of": "2026-12-10"
+      },
+      "C4": {
+        "c": "Y",
+        "v": "Carried: CoreWeave's Dec9 $3.0bn share-and-warrant offering and IREN's Dec3 converts still lack a first-week secondary read; no new AI debt deal found",
+        "basis": "carried",
+        "as_of": "2026-12-09"
+      },
+      "C5": {
+        "c": "Y",
+        "v": "CRWV $40.75 (Dec11, -7.24%), -70.52% from its May6 high; NBIS -6.58%, IREN -12.23%, APLD -8.38%. No fresh opened bond print below 80",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "D1": {
+        "c": "R",
+        "v": "Carried: WSJ/CNBC Dec4 report of OpenAI's run-rate stalled near $50bn; no second source yet (c65, Dec18). Single Stage 3 red: revenue stress",
+        "basis": "carried",
+        "as_of": "2026-12-04"
+      },
+      "D2": {
+        "c": "G",
+        "v": "Anthropic (ANT) $121.64 (Dec11, +4.68%), 46.6% above its $83 IPO price; no down round or cancelled tender found",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "D3": {
+        "c": "G",
+        "v": "Unconfirmed since Oct 24: last dated index reading Silicon Data H100 $2.88/hr (Oct24, via secondary reports), up from $2.00 a year earlier; silicondata.com refused by the proxy today",
+        "basis": "carried",
+        "as_of": "2026-10-24",
+        "stale": true
+      },
+      "D4": {
+        "c": "Y",
+        "v": "BTOS Q7 'Yes': 24.6% (202624, published Dec3), 25.0% (202623), 24.2% (202622): plateau. Next cycle 202625 Dec17",
+        "basis": "opened",
+        "as_of": "2026-12-03"
+      },
+      "D5": {
+        "c": "Y",
+        "v": "Carried: Scale AI cuts (Dec4), 'Anything' shutdown (Dec6), Rocket's planned Dec31 shutdown, Character.AI's Chapter 11 sale; a cluster, not a wave",
+        "basis": "carried",
+        "as_of": "2026-12-06"
+      },
+      "E1": {
+        "c": "Y",
+        "v": "Carried: BofA November FMS (Nov17) AI bubble #1 tail risk at 34%; December survey due ~Dec15 (c49)",
+        "basis": "carried",
+        "as_of": "2026-11-17"
+      },
+      "E2": {
+        "c": "G",
+        "v": "Google News RSS 'AI bubble': 100 items (feed full) over 6.94 days (Dec4 23:51 to Dec11 22:30 UTC), 14.4/day = 1.05x the 13.7/day baseline",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "E3": {
+        "c": "G",
+        "v": "vs the Dec4 row: aibubble.watch 85.5 (vs 83, +2.5), aibubblemonitor 41.8 (vs 46.3), Polymarket 2027 Yes 75% (vs 44.5%, +30.5): one of three deteriorating",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "E4": {
+        "c": "Y",
+        "v": "Carried: CoreWeave's Dec9 offering with $95 warrants and Oracle's Nov2 stock sale ~11% below the prior close. Dec11 Forms 3/4/5/144: Nvidia 5, Microsoft 5, Applied Digital 2, CoreWeave 1, AMD 1",
+        "basis": "carried",
+        "as_of": "2026-12-09"
+      },
+      "F1": {
+        "c": "Y",
+        "v": "10y 4.88% (Dec11, Treasury CSV; ^TNX 4.88)",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "F2": {
+        "c": "G",
+        "v": "MOVE 87.59 (Dec11)",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "F3": {
+        "c": "R",
+        "v": "Carried: the Nov12 tailed 30-year auction. Dec8 10-year reopening $39bn at 4.977%, bid-to-cover 2.64; Dec10 30-year reopening $22bn at 5.300%, 2.57 (TreasuryDirect): bid-to-cover up from November, tail not established. Term premium 0.9048% (Dec4, FRED CSV), yellow band",
+        "basis": "carried",
+        "as_of": "2026-11-12"
+      },
+      "F4": {
+        "c": "Y",
+        "v": "10y breakeven 2.09% (Dec11, FRED T10YIE CSV; Treasury 4.88% nominal minus 2.79% real), Brent $82.74 (Dec11, -8.25%), November CPI 3.7% headline / 2.9% core: CPI and Brent in the yellow band",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "F5": {
+        "c": "Y",
+        "v": "2-year 4.74% (Dec11, Treasury CSV) minus 4.125% (Dec9 FOMC statement: 4 to 4-1/4 percent) = +61.5bp",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "G1": {
+        "c": "G",
+        "v": "Carried: OpenAI's $11bn first tranche closed Nov6 at $1.25T, outside-led; Anthropic's IPO Nov18. OpenAI's round passes 90 days from the Sep15 first report on Dec14 unless closed (c11)",
+        "basis": "carried",
+        "as_of": "2026-11-19"
+      },
+      "G2": {
+        "c": "Y",
+        "v": "Carried: OpenAI's reported revenue stall and Microsoft's reported capacity wind-down stand; Nscale/Anthropic sits outside G2's OpenAI scope",
+        "basis": "carried",
+        "as_of": "2026-12-04"
+      },
+      "G3": {
+        "c": "Y",
+        "v": "Carried from Nvidia's Q3 FY27 10-Q (Dec9): DSO ~64 vs ~53 days a year earlier, $15.4bn stake additions (13% of revenue), $105bn-capped guarantee for an OpenAI affiliate. Oracle leg due with its Dec14 results",
+        "basis": "carried",
+        "as_of": "2026-12-09"
+      },
+      "G4": {
+        "c": "Y",
+        "v": "Carried: Anthropic Q3 operating loss of $567mn and commitments of $895.4bn (S-1/A); OpenAI run-rate restated and reportedly stalled",
+        "basis": "carried",
+        "as_of": "2026-11-17"
+      }
+    },
+    "circularity": "HIGH",
+    "circularity_note": "Unchanged at HIGH: G1 green, G2, G3, G4 yellow, all carried. OpenAI's round reaches 90 days from its Sep15 first report on Dec14 unless it closes, which would turn G1 yellow; Oracle's Dec14 10-Q-bound results re-score G3's Oracle leg.",
+    "market": {
+      "spx": 7066.17,
+      "ndx": 26312.85,
+      "sox": 9167.84,
+      "sox_dd": -37.44,
+      "nvda": 127.53,
+      "nvda_dd": -47.6,
+      "ndx_dd": -16.1,
+      "tnx": 4.88,
+      "vix": 23.25,
+      "hy_oas": 376,
+      "move": 87.59,
+      "term_premium": 0.9048,
+      "breakeven": 2.09,
+      "brent": 82.74,
+      "orcl": 97.18,
+      "crwv": 40.75,
+      "e2_ratio": 1.05
+    },
+    "trackers": {
+      "aibubble_watch": {
+        "v": 85.5,
+        "label": "Extreme",
+        "date": "2026-12-11",
+        "carried": false
+      },
+      "aibubblemonitor": {
+        "v": 41.8,
+        "label": "Neutral",
+        "date": "2026-12-11",
+        "carried": false
+      },
+      "polymarket_burst": {
+        "v": 51.05,
+        "v2027": 75,
+        "date": "2026-12-11",
+        "carried": false
+      }
+    },
+    "top": [
+      {
+        "kind": "HARD",
+        "t": "whalequant's tech high-yield spread over the 10-year closed 3.62% for Dec 10 after 3.55% for Dec 9, a second close above 3.5% that turns C2 yellow; US HY OAS widened to 376bp.",
+        "url": "https://whalequant.io/en/tech-bubble-spread"
+      },
+      {
+        "kind": "HARD",
+        "t": "Neoclouds kept falling on Nscale's pause (CoreWeave -7.24% to $40.75, Nebius -6.58%, IREN -12.23%) while Broadcom rose 8.72% on AI chip revenue up 245% and the SOX rebounded 4.24%.",
+        "url": "https://www.cnbc.com/2026/12/11/stocks-moving-the-most-today-live-updates.html"
+      },
+      {
+        "kind": "HARD",
+        "t": "Under the Dec 11 breadth rule one top-tier pause and one Stage 3 red set stress flags, not stages: the stage reads 1 (price break) with credit, revenue and capex stress, down from 4 on unchanged facts.",
+        "url": "briefs/2026-12-11.md"
+      }
+    ],
+    "sources": {
+      "T1": 9,
+      "T2": 1,
+      "T3": 1,
+      "T4": 5,
+      "T5": 2
+    },
+    "run_url": null,
+    "brief": "briefs/2026-12-11.md"
   }
 ]

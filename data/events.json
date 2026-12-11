@@ -2209,7 +2209,7 @@
       "A1",
       "A2"
     ],
-    "t": "SoftBank Group (9984.T) closed Tokyo trading Dec3 up 8.74% to \u00a53,409 and South Korea's Kospi closed up 3.17% to 5,518.27 (Yahoo chart API), both crossing the overnight watch's single-name (7%) and Asian-index (3%) alert thresholds, even as NVDA traded roughly 2.9% lower premarket ($147.31 vs Dec2's $151.72 close) amid a same-day AP wire citing a widening SEC inquiry into Nvidia. This bears on Pillar A's price read (A1 NVDA, A2 SOX) and on the OpenAI-funding watch (G1/D1), since SoftBank is OpenAI's largest outside investor and its rally diverges from NVDA's own pre-market weakness tied to open concern c50 (SEC Nvidia probe, deadline Jan4 2027).",
+    "t": "SoftBank Group (9984.T) closed Tokyo trading Dec3 up 8.74% to ¥3,409 and South Korea's Kospi closed up 3.17% to 5,518.27 (Yahoo chart API), both crossing the overnight watch's single-name (7%) and Asian-index (3%) alert thresholds, even as NVDA traded roughly 2.9% lower premarket ($147.31 vs Dec2's $151.72 close) amid a same-day AP wire citing a widening SEC inquiry into Nvidia. This bears on Pillar A's price read (A1 NVDA, A2 SOX) and on the OpenAI-funding watch (G1/D1), since SoftBank is OpenAI's largest outside investor and its rally diverges from NVDA's own pre-market weakness tied to open concern c50 (SEC Nvidia probe, deadline Jan4 2027).",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/9984.T?range=5d&interval=1d&includePrePost=true",
     "tag": null
   },
@@ -2402,7 +2402,7 @@
     "signals": [
       "C4"
     ],
-    "t": "SoftBank Group (9984.T) closed Tokyo trading at \u00a53,362, up 7.52% from Dec7's \u00a53,127 close (Yahoo chart API, same-day). No dated T1-T3 report of SoftBank-specific news was found; the move looks like a mechanical rebound alongside a broader but milder Asia bounce (Nikkei +0.65%, KOSPI +2.00%, SK Hynix +2.92%, Taiwan Weighted +0.23%, TSMC -0.47%), bearing loosely on C4 (SoftBank's OpenAI-stake bond).",
+    "t": "SoftBank Group (9984.T) closed Tokyo trading at ¥3,362, up 7.52% from Dec7's ¥3,127 close (Yahoo chart API, same-day). No dated T1-T3 report of SoftBank-specific news was found; the move looks like a mechanical rebound alongside a broader but milder Asia bounce (Nikkei +0.65%, KOSPI +2.00%, SK Hynix +2.92%, Taiwan Weighted +0.23%, TSMC -0.47%), bearing loosely on C4 (SoftBank's OpenAI-stake bond).",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/9984.T",
     "tag": null
   },
@@ -2630,5 +2630,94 @@
     "basis": "opened",
     "h": "Asia chip stocks slide on Nscale financing fallout",
     "dir": "toward"
+  },
+  {
+    "date": "2026-12-11",
+    "type": "hard",
+    "tier": "T3",
+    "signals": [
+      "C2"
+    ],
+    "t": "whalequant's tech high-yield yield minus the 10-year printed 3.62% as of Dec 10 (tech HY 8.55%, 10-year 4.93%, ICE BofA and FRED data), a second straight close above 3.5% after 3.55% on Dec 9. C2 turns from green to yellow under the two-close rule, settling concern c62.",
+    "url": "https://whalequant.io/en/tech-bubble-spread",
+    "tag": null,
+    "basis": "opened",
+    "h": "Tech junk-bond spread holds above 3.5% for a second day",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-11",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "C5",
+      "B2"
+    ],
+    "t": "CNBC's midday movers (Dec 11) tied a second day of neocloud selling to worries about the AI build-out after Nscale halted work on its West Virginia campus for Anthropic; CoreWeave closed -7.24% at $40.75, Nebius -6.58% and IREN -12.23% (Yahoo closes). Broadcom rose for a fourth day on its Dec 9 results, AI chip sales up 245% to $22.3bn.",
+    "url": "https://www.cnbc.com/2026/12/11/stocks-moving-the-most-today-live-updates.html",
+    "tag": null,
+    "basis": "opened",
+    "h": "Neoclouds fall again on Nscale while Broadcom rallies",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-11",
+    "type": "opinion",
+    "tier": "T4",
+    "signals": [
+      "B2",
+      "C5"
+    ],
+    "t": "Lead only: secondary reports say Bloomberg Intelligence cut its 2027-2030 neocloud capex forecast about 40%, to $754.8bn from $1.27T, citing financing, permits and delivery, and trimmed its Microsoft and Amazon spending forecasts by 11% and 2% (dated Dec 7). Data Center Dynamics' report could not be opened (host refused); an analyst forecast, not a company cut.",
+    "url": "https://stockanalysis.com/news/neocloud-spending-forecast-cut-40-percent/",
+    "tag": "conflicted: underwriter and strategist",
+    "basis": "snippet",
+    "h": "Bloomberg Intelligence reportedly cuts neocloud capex forecast",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-11",
+    "type": "opinion",
+    "tier": "T4",
+    "signals": [
+      "C1"
+    ],
+    "t": "Lead only: a TIKR article says Oracle's five-year CDS broke above 400bp around Dec 9, a record, citing a strategist on CNBC. No opened T1-T3 source states the level and date, so C1 stays red on its stale Oct 15 print and the lead does not count toward Stage 5.",
+    "url": "https://www.tikr.com/blog/oracles-credit-swaps-imply-roughly-a-30-probability-of-default-in-five-years-shareholders-stand-behind-the-bondholders",
+    "tag": "engagement incentive: bubble headline",
+    "basis": "snippet",
+    "h": "Report says Oracle CDS tops 400bp, unconfirmed",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-11",
+    "type": "framework",
+    "tier": "T1",
+    "signals": [
+      "F3"
+    ],
+    "t": "Calendar item 'Dec 10-12, 30-year auction' passed: Treasury's results show the Dec 10 30-year reopening at 5.300%, bid-to-cover 2.57 (2.36 in November), and the Dec 8 10-year reopening at 4.977%, 2.64. A search snippet giving a 0.4bp tail on a $25bn sale at 5.441% does not match Treasury's figures and was set aside; the tail is not established, so F3 stays red on the Nov 12 trigger.",
+    "url": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&days=8",
+    "tag": null,
+    "basis": "opened",
+    "h": "Treasury's December long-bond auctions: tail not established",
+    "dir": "neutral"
+  },
+  {
+    "date": "2026-12-11",
+    "type": "framework",
+    "tier": "T1",
+    "signals": [
+      "A1",
+      "A2",
+      "B2",
+      "D1"
+    ],
+    "t": "First row under the Dec 11 breadth rule: the stage moves from 4 to 1 on unchanged facts. Nscale is the only top-tier pause in the 20-day window (capex stress), D1 is the only Stage 3 red (revenue stress), and C1's Oct 15 print is past its age limit (credit stress, unconfirmed); Pillar A's reds set Stage 1.",
+    "url": "briefs/2026-12-11.md",
+    "tag": null,
+    "basis": "opened",
+    "h": "Stage re-scored 4 to 1 under the new breadth rule",
+    "dir": "neutral"
   }
 ]

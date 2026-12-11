@@ -402,8 +402,8 @@
   ],
   "calendar": [
     {
-      "when": "Dec 10-12",
-      "what": "Dec10's 30-year Treasury auction result not yet found; watch for its reception (F3, concern c69)."
+      "when": "Dec 14",
+      "what": "Oracle Q2 FY27 results after the close: total and current RPO (G3), capex plan (B1), financing (C1) -- concern c73."
     },
     {
       "when": "~Jan 9, 2027",
@@ -411,7 +411,7 @@
     },
     {
       "when": "Mid-Dec",
-      "what": "Oracle Q2 FY27: current vs total RPO (G3). OpenAI's round reaches 90 days open unless closed (G1); reported $11bn first tranche closed Nov6 at $1.25T, target reportedly $15-20bn. BofA's December FMS (E1, concern c49)."
+      "what": "OpenAI's round reaches 90 days from its Sep 15 first report on Dec 14 unless closed (G1, c11); reported $11bn first tranche closed Nov6 at $1.25T. BofA's December FMS (E1, concern c49)."
     },
     {
       "when": "~Dec 17",

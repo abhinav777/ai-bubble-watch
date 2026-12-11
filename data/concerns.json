@@ -915,10 +915,10 @@
     ],
     "resolve_if": "A dated whalequant.io reading above 3.5% for two consecutive closes, a GDELT/RSS reading above 1.5x baseline, or 14 days passing with both readings still below those lines.",
     "deadline": "2026-12-15",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "materialized",
+    "resolved": "2026-12-11",
+    "outcome": "whalequant's spread closed 3.55% for Dec 9 and 3.62% for Dec 10, two consecutive closes above 3.5%, and C2 turned yellow; the Dec 1 de-escalation did not hold (VIX also back above 20 since Dec 4).",
+    "url": "https://whalequant.io/en/tech-bubble-spread"
   },
   {
     "id": "c63",
@@ -1030,10 +1030,10 @@
     ],
     "resolve_if": "TSMC's own monthly revenue release (investor.tsmc.com) or a T1-T3 wire report of it",
     "deadline": "2026-12-15",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "did_not",
+    "resolved": "2026-12-11",
+    "outcome": "TSMC's November revenue (6-K, Dec 10) was NT$561.9bn, up 63.5% year over year, faster than October's 59.7%: no deceleration.",
+    "url": "https://www.sec.gov/Archives/edgar/data/0001046179/000104617926000870/tsm-revenue20261210.htm"
   },
   {
     "id": "c71",
@@ -1061,6 +1061,22 @@
     ],
     "resolve_if": "A company-confirmed pause, missed payment, or financing-gap disclosure at a second top neocloud, or 30 days passing with Nscale still the only instance",
     "deadline": "2027-01-09",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c73",
+    "opened": "2026-12-11",
+    "concern": "Oracle's Q2 FY27 results (Dec 14) show total remaining performance obligations falling quarter on quarter, a disclosed modification of its largest customer's contract, or a cut to its capex plan, which would turn G3 red or move B1",
+    "signals": [
+      "G3",
+      "B1",
+      "C1"
+    ],
+    "resolve_if": "Oracle's Dec 14 release and the 10-Q that follows, read at source",
+    "deadline": "2026-12-28",
     "status": "open",
     "resolved": null,
     "outcome": null,
