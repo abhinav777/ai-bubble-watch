@@ -6,9 +6,9 @@
     "as_of": "close"
   },
   "overnight": {
-    "last_run_utc": "2026-12-10T13:08:49Z",
-    "date": "2026-12-10",
+    "last_run_utc": "2026-12-11T13:10:36Z",
+    "date": "2026-12-11",
     "result": "alert",
-    "note": "TSMC Nov revenue +63.5% YoY (vs Oct's +59.7%), no deceleration -- settles concern c70, B4 stays green."
+    "note": "Asia selloff on Nscale fallout: Kospi -5.4%, Taiwan -5.3%, Nikkei -3.8%, SK Hynix -8.1% (B2). US futures flat."
   }
 }
