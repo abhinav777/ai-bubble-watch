@@ -945,10 +945,10 @@
     ],
     "resolve_if": "An SEC EDGAR filing (10-Q or NT 10-Q) for Nvidia, or a dated T1-T3 report of one, or 14 days passing with none found",
     "deadline": "2026-12-18",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "partly",
+    "resolved": "2026-12-10",
+    "outcome": "Nvidia filed a late-filing notice on Dec4 and the 10-Q itself on Dec9, inside the five-day extension (both read on EDGAR; the daily runs missed them because sec.gov is blocked in their environment). The filing half of this concern happened, but not cleanly: the filings disclose material weaknesses in internal control, withdraw reliance on the fiscal 2026 controls opinion, and add disclosures that the SEC, Justice, Commerce and state authorities are investigating matters tied to Mr. Huang and the board's handling of him.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm"
   },
   {
     "id": "c67",

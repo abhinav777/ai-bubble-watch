@@ -2530,5 +2530,76 @@
     "t": "November CPI (released Dec10, delayed BLS schedule) held flat at 3.7% headline YoY (matching September; October had no YoY reading due to the 2025 shutdown gap) with core at 2.9%; gasoline fell 8.6% for the month. F4 stays yellow.",
     "url": "https://www.cbsnews.com/news/cpi-report-inflation-november-2026/",
     "tag": null
+  },
+  {
+    "date": "2026-12-09",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "G3",
+      "B3"
+    ],
+    "t": "Nvidia filed its Q3 FY27 10-Q on Dec9 (accepted 4:41 PM ET), inside the five-day extension from its Dec4 late-filing notice; this tracker's runs could not see it because sec.gov is blocked in their environment (read directly on EDGAR for this entry). Fingerprints: receivables $81.0bn on $115.8bn of revenue, about 64 days of sales vs about 53 a year earlier; three direct customers at 14%, 11% and 11% of revenue (22/15/13/11% a year earlier); private equity stakes $61.7bn, up from $22.3bn in January, with $15.4bn of net additions and a $1.8bn impairment in the quarter (investee not named); gross guarantee exposure $118.0bn -- $105bn capped credit support for an OpenAI affiliate's leases at SB Energy's Ohio campus (about 4.25 GW, first phase scheduled for fiscal 2029), $9.5bn for power and systems, $3.5bn for neocloud land, power and shell; $32bn of neocloud cloud-service commitments; notes outstanding $32.4bn vs $8.5bn in January; inventory $39.7bn vs $21.4bn. A new risk passage says neoclouds have experienced delays or changes in planned capital raising and trouble completing sites on schedule. G3 is scored yellow on this filing. Correction: a Dec7 entry here called the 10-Q roughly a month overdue; it was three days past the Dec4 deadline and inside the extension.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "tag": null
+  },
+  {
+    "date": "2026-12-09",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "A1",
+      "B3",
+      "G3"
+    ],
+    "t": "Nvidia's 10-Q (filed Dec9) confirms in the company's own words that government entities including the SEC, the Departments of Justice and Commerce and multiple state authorities are investigating matters related to Megaspeed and other customers, export-control compliance, Mr. Huang's relationships, decisions and actions, internal controls, the board's decisions regarding Mr. Huang, and public disclosures. It also discloses a grand jury subpoena from the US Attorney for the Northern District of California (December 2025) about Megaspeed, plus securities class actions and derivative suits filed in November 2026. This upgrades the SEC inquiry from a WSJ report to a company disclosure and, with the material weaknesses disclosed Dec4, bears on concern c50; no Wells notice, enforcement action or restatement is disclosed.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "tag": null
+  },
+  {
+    "date": "2026-12-09",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "A1"
+    ],
+    "t": "Nvidia 8-K (Item 5.02, filed Dec9): the compensation committee states that Mr. Huang resigned on Nov11 due to his violations of the company's Code of Conduct and Conflict of Interest Policy, forfeiting about $189m of unvested equity. After reinstatement his base salary is cut to $1 through fiscal 2028, with no cash incentive and no new equity awards in the March 2027 cycle. Retention stock awards of $15m each go to the CFO, chief commercial officer, operations chief and general counsel, and CFO Colette Kress receives a further $20m award and a $250,000 stipend for her time as interim CEO.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
+    "tag": null
+  },
+  {
+    "date": "2026-12-10",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "F3"
+    ],
+    "t": "Treasury's own results for this week's $119bn of coupon auctions (TreasuryDirect, read directly): 3-year notes $58bn at 4.819%, bid-to-cover 2.74 (Dec7); 10-year reopening $39bn at 4.977%, bid-to-cover 2.64 (Dec8), up from 2.46 at November's tailed sale; 30-year reopening $22bn at 5.300%, bid-to-cover 2.57 (Dec10), up from 2.36 in November. Treasury does not publish the when-issued yield, so whether either sale tailed is not established here; F3 stays carried and concern c69 stays open for a wire or specialist report of the tail.",
+    "url": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&days=8",
+    "tag": null
+  },
+  {
+    "date": "2026-12-10",
+    "type": "framework",
+    "tier": null,
+    "signals": [
+      "C4",
+      "E4"
+    ],
+    "t": "Correction to the Dec9 CoreWeave entry, from the company's 8-K and pricing release (filed Dec9, read on EDGAR): the $3.0bn raise was an underwritten registered offering led by J.P. Morgan under the Dec7 automatic shelf, not a private placement. It comprised 7 million shares and pre-funded warrants for 43 million more at $60 each, each sold with a detachable five-year warrant to buy one further share at $95 (50 million in total); net proceeds were about $2.96bn, it closed Dec9, and the company and insiders accepted a 60-day lock-up. The filing names no buyer and does not mention a term loan, so Jane Street's role and the $4.3bn delayed-draw loan rest on press reports not opened here.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000490/crwv-20261207.htm",
+    "tag": null
+  },
+  {
+    "date": "2026-12-10",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "B5",
+      "B2"
+    ],
+    "t": "Data-center developer Rowan Digital said it is pausing a Texas project because the state's grid-connection audit is delaying its hookup (Yahoo Finance live coverage, Dec10). It is a developer rather than a top neocloud, so this is a second pause on the same day as Nscale's but does not by itself settle concern c72; it is the first named project pause attributed to the Texas audit behind B5's red.",
+    "url": "https://finance.yahoo.com/markets/live/stock-market-today-thursday-december-10-dow-sp-500-nasdaq-cpi-report-jensen-huang-135446470.html",
+    "tag": null
   }
 ]
