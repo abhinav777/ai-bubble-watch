@@ -72,6 +72,7 @@ def base():
         s['as_of'] = DAY
     five_back = (runs + [row])[len(runs) - 5]
     row['trackers'] = copy.deepcopy(five_back.get('trackers') or {})
+    row['trackers'].pop('boomorbubble', None)      # retired by its publisher: rows from Dec 11 leave it out
     for t in row['trackers'].values():
         t['carried'] = False
     # make E2 and E3 green and consistent with their numbers, whatever the last real row said
@@ -177,6 +178,16 @@ case('a read cut into points that give it back word for word passes', None,
 case('a day with no cut and an unmarked event still passes, with warnings', None, bad_event(),
      also=[f'WARN: runs.json {DAY}: no read_parts', "no 'h' or 'dir'"])
 case('a marked event passes without a warning', None, bad_event(**MARKED), absent=["no 'h' or 'dir'"])
+
+
+def carries_retired(row, runs, events):
+    row['trackers']['boomorbubble'] = {'v': 0, 'label': 'Boom', 'date': '2026-11-03', 'carried': True}
+
+
+case('a new row that still carries the retired tracker passes, with a warning', None, carries_retired,
+     also=[f"WARN: runs.json {DAY}: trackers still carries 'boomorbubble'"])
+case('a new row without the retired tracker draws no such warning, and the older rows that hold it draw none', None, lambda row, runs, events: None,
+     absent=["trackers still carries 'boomorbubble'"])
 case('an alert logged after the latest row is not yet due its marks', None,
      bad_event(date=next_trading_day(DAY), type='overnight'), absent=["no 'h' or 'dir'"])
 case('a point that changes a word of the read', 'is not in the read word for word',

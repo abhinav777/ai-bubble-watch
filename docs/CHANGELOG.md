@@ -2,6 +2,10 @@
 
 Changes to the rules, the data sources and the dashboard, newest first. This file is written from the `changelog` array in `data/framework.json` by `scripts/changelog_md.py`; daily readings live in `data/runs.json` and the briefs.
 
+## 2026-12-11 (new rows leave out the retired tracker)
+
+The daily check no longer copies the retired Exponential View reading into each new row. Since November it had only repeated a last value from Nov 3, marked carried, and nothing reads it now that its tile is gone. Rows through Dec 10 keep the readings they recorded. The checker warns if a later row carries the entry. No rule, threshold, color or count changed.
+
 ## 2026-12-11 (the retired Exponential View tracker leaves the page)
 
 The Trackers strip no longer shows the Exponential View tile and its trend line. Its publisher retired the gauge in November, so the tile only repeated a last value from Nov 3, and signal E3 no longer counts it. The strip now shows the three gauges E3 reads. The readings already recorded stay in the data, and the September 15 baseline still lists the gauge as it stood that day. No rule, threshold, color or count changed.

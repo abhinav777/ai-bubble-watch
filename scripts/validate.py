@@ -18,6 +18,7 @@ import sys
 
 ROOT = os.environ.get('ABW_ROOT') or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))  # ABW_ROOT is for the tests
 STRICT_FROM = '2026-12-11'      # rows and events dated on or after this follow the Dec 11 rules
+RETIRED_TRACKER = ('boomorbubble', '2026-12-11')   # its publisher retired it; rows from this date leave it out
 CUT_FROM = '2026-12-11'         # from this date the daily check writes read_parts on its row and h and dir on its events
 STAGE_RULES_FROM = '2026-11-11'  # stage rule in its current form
 HYSTERESIS_FROM = '2026-11-09'   # first row whose previous row was also scored under the Nov 6 rules
@@ -370,6 +371,9 @@ def main():
                 err(f'{tag}: read_parts {problem}')
         elif d >= CUT_FROM:
             warn(f"{tag}: no read_parts, so the dashboard shows this day's read plain (run scripts/split_read.py)")
+
+        if d >= RETIRED_TRACKER[1] and RETIRED_TRACKER[0] in (r.get('trackers') or {}):
+            warn(f"{tag}: trackers still carries '{RETIRED_TRACKER[0]}', a gauge its publisher retired: leave it out of new rows")
 
         for i, tp in enumerate(r.get('top') or []):
             if not isinstance(tp, dict) or not ok_url(tp.get('url')):
