@@ -2719,5 +2719,20 @@
     "basis": "opened",
     "h": "Stage re-scored 4 to 1 under the new breadth rule",
     "dir": "neutral"
+  },
+  {
+    "date": "2026-12-11",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "G1",
+      "D2"
+    ],
+    "t": "Previously missed, logged by hand after the Dec 11 row was scored: the Financial Times reported on Dec 1 that OpenAI is struggling to close its $20bn funding round as investors doubt its valuation and capital needs (CNBC, Dec 1, crediting the FT; the FT article itself was not opened). Details read only in secondary relays of the same report (New York Post on Yahoo Finance, Gizmodo; T4, leads): the target was cut from $30bn and the valuation from $1.4tn to $1.25tn, the window for investors was extended with no new end date, the listing is now aimed at the first half of 2027, and last quarter's operating loss was about $13.5bn against $567m at Anthropic. OpenAI told the FT its revenue run-rate grew more than 70% in the third quarter. No row has scored this report: G1 and D2 have read green since Nov 18 on Anthropic's listing. It bears on concern c11.",
+    "url": "https://www.cnbc.com/2026/12/01/investors-await-huangs-hearing-with-stock-futures-cautiously-higher.html",
+    "tag": null,
+    "basis": "opened",
+    "h": "FT says OpenAI is struggling to fill its $20bn round",
+    "dir": "toward"
   }
 ]
