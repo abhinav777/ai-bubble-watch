@@ -52,7 +52,9 @@ stages = {s['n']: s['rule'] for s in fw['stages']}
 for name, text in (('the prompt', stage_rule), ('framework.json', stages.get(3, '') + ' ' + stages.get(4, '')), ('the framework document', doc)):
     check('%s: Stage 3 needs two of its six signals' % name, re.search(r'[Tt]wo or more of D1, D3, B3, G2, G3, G4 red', text) is not None)
     check('%s: Stage 4 needs B1, or B2 and B4 together' % name, re.search(r'B1 red, or B2 and B4 both red', text) is not None)
+    check('%s: Stage 4 has the third path, two top-tier pauses inside 20 trading days' % name, re.search(r'pauses at two or more different top-tier companies inside 20 trading days', text) is not None)
 check('the prompt asks for the counter-evidence section by the name the checker looks for', sum('## Evidence against deflation' in l for l in prompt) >= 3)
+check('the prompt puts the pauses list in the row', '"pauses":[{"company"' in '\n'.join(prompt))
 check('the prompt names the three stress flags in the row', all(('"%s"' % f) in '\n'.join(prompt) for f in ('credit_stress', 'revenue_stress', 'capex_stress')))
 
 counted = sum(1 for sid in signals if sid[0] in 'ABCDE')

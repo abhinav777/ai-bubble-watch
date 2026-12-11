@@ -162,7 +162,8 @@ test('g2 stress: one line for each flag that is set, in the order credit, revenu
   const html = S.stressHTML({ capex_stress: true, credit_stress: true, revenue_stress: true, signals: { C1: sig('R'), D1: sig('R'), B2: sig('R') } });
   eq((html.match(/<p /g) || []).length, 3, 'three lines');
   eq(html.indexOf('Credit stress') < html.indexOf('Revenue stress') && html.indexOf('Revenue stress') < html.indexOf('Capex stress'), true, 'order');
-  eq(/Stage 3 needs two/.test(html) && /Stage 4 needs both/.test(html), true, 'each says what the stage needs');
+  eq(/Stage 3 needs two/.test(html) && /Stage 4 needs a hyperscaler cutting its guidance/.test(html) && /two top-tier companies inside 20 trading days/.test(html), true, 'each says what the stage needs');
+  eq(/Pauses counted/.test(html), false, 'no list, no names');
   eq(/Unconfirmed/.test(html), false, 'fresh reds carry no age note');
 });
 test('g3 stress: when every red behind a flag is past its age limit the line says since when', () => {
@@ -172,6 +173,12 @@ test('g3 stress: when every red behind a flag is past its age limit the line say
   eq(/Unconfirmed/.test(mixed), false, 'one fresh red is enough to drop the note');
   const noDate = S.stressHTML({ credit_stress: true, signals: { C1: sig('R', { stale: true, as_of: '<img src=x>' }) } });
   eq(/Unconfirmed: the reading/.test(noDate) && !/<img/.test(noDate), true, 'a bad date is left out, not printed');
+});
+test('g4 stress: the capex line names the companies whose pauses count, safely', () => {
+  const html = S.stressHTML({ capex_stress: true, signals: { B2: sig('R') }, pauses: [{ company: 'Nscale', date: '2026-12-10', url: 'https://example.com' }, { company: '<b>X</b>' }, { company: '  ' }, null] });
+  eq(/Pauses counted now: Nscale, &lt;b&gt;X&lt;\/b&gt;\./.test(html), true, 'names, escaped, blanks dropped');
+  eq(/Pauses counted/.test(S.stressHTML({ capex_stress: true, signals: { B2: sig('R') }, pauses: 'Nscale' })), false, 'a list that is not a list is ignored');
+  eq(/Pauses counted/.test(S.stressHTML({ credit_stress: true, signals: { C1: sig('R') }, pauses: [{ company: 'Nscale' }] })), false, 'only on the capex line');
 });
 
 console.log(failed ? `${failed} case(s) failed` : 'all cases passed');

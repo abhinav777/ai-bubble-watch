@@ -20,6 +20,7 @@ ROOT = os.environ.get('ABW_ROOT') or os.path.dirname(os.path.dirname(os.path.abs
 STRICT_FROM = '2026-12-11'      # rows and events dated on or after this follow the Dec 11 rules
 RETIRED_TRACKER = ('boomorbubble', '2026-12-11')   # its publisher retired it; rows from this date leave it out
 CUT_FROM = '2026-12-11'         # from this date the daily check writes read_parts on its row and h and dir on its events
+PAUSE_WINDOW = 20               # trading days in which two top-tier pauses make Stage 4
 BREADTH_FROM = '2026-12-11'     # from this date: Stages 3 and 4 need breadth, readings have age limits, A6 and E2 are steadier
 STAGE_RULES_FROM = '2026-11-11'  # the stage rule as it stood until BREADTH_FROM
 HYSTERESIS_FROM = '2026-11-09'   # first row whose previous row was also scored under the Nov 6 rules
@@ -174,7 +175,7 @@ def mech_stage(sig):
 STAGE3 = ('D1', 'D3', 'B3', 'G2', 'G3', 'G4')
 
 
-def staged(sig, stale):
+def staged(sig, stale, pauses=0):
     """Stage 0 to 4 and the stress flags under the Dec 11 rule. A red past its age limit does not count toward a stage,
     but it still sets its stress flag: an old red is shown as unconfirmed, not as gone."""
     c = lambda k: sig.get(k, {}).get('c')  # noqa: E731
@@ -187,7 +188,7 @@ def staged(sig, stale):
     three = sum(1 for k in STAGE3 if fresh(k)) >= 2
     if three:
         s = 3
-    four = fresh('B1') or (fresh('B2') and fresh('B4'))
+    four = fresh('B1') or (fresh('B2') and fresh('B4')) or (fresh('B2') and pauses >= 2)  # pauses: companies in the row's list
     if four:
         s = 4
     return s, {'revenue_stress': not three and any(c(k) == 'R' for k in STAGE3),
@@ -299,7 +300,7 @@ def main():
         if d >= ALL34_FROM:
             need += ['close_date', 'stage_label', 'circularity', 'trackers', 'top', 'sources', 'brief', 'credit_stress']
         if d >= BREADTH_FROM:
-            need += ['revenue_stress', 'capex_stress']
+            need += ['revenue_stress', 'capex_stress', 'pauses']
         for k in need:
             if k not in r:
                 err(f"{tag}: missing '{k}'")
@@ -390,8 +391,30 @@ def main():
             if r.get('circularity') != circ:
                 (err if d >= ALL34_FROM else warn)(f"{tag}: circularity is {r.get('circularity')} but pillar G gives {circ}")
 
+        # the list of top-tier companies with a confirmed pause inside the window: two of them make Stage 4
+        n_pauses = 0
+        if d >= BREADTH_FROM and 'pauses' in r:
+            if not isinstance(r['pauses'], list):
+                err(f"{tag}: 'pauses' must be a list, empty when no top-tier company confirmed a pause in the last {PAUSE_WINDOW} trading days")
+            else:
+                upto, companies = (cd if is_date(cd) and cd <= d else d), set()
+                for i, ps in enumerate(r['pauses']):
+                    name = str(ps.get('company') or '').strip() if isinstance(ps, dict) else ''
+                    when = ps.get('date') if isinstance(ps, dict) else None
+                    if not name or not is_date(when) or when > d or not str(ps.get('url') or '').startswith(('http://', 'https://')):
+                        err(f"{tag}: pauses[{i}] needs a company, the date its pause was confirmed and the http(s) address of the source")
+                        continue
+                    if name.lower() in companies:
+                        err(f"{tag}: pauses lists {name} twice; one entry a company")
+                    companies.add(name.lower())
+                    if when <= upto and sessions_between(when, upto) > PAUSE_WINDOW:
+                        err(f"{tag}: pauses[{i}] ({name}, {when}) is more than {PAUSE_WINDOW} trading days old: leave it out of the list; B2 keeps its color")
+                n_pauses = len(companies)
+                if n_pauses and col('B2') != 'R':
+                    err(f"{tag}: pauses lists {n_pauses} confirmed pause(s) but B2 is {col('B2')}; a company-confirmed pause at a top-tier company makes B2 red")
+
         if d >= STAGE_RULES_FROM:
-            ms, flags = staged(sig, stale) if d >= BREADTH_FROM else (mech_stage(sig), {})
+            ms, flags = staged(sig, stale, n_pauses) if d >= BREADTH_FROM else (mech_stage(sig), {})
             c_reds = sum(1 for k in ('C1', 'C3', 'C4', 'C5') if col(k) == 'R')
             if r.get('stage') == 5:
                 if c_reds < 2 and col('C3') != 'R' and col('C5') != 'R':

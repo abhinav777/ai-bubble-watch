@@ -95,7 +95,8 @@ def restage(row):
     s = 1 if any(fresh(k) for k in row['signals'] if k[0] == 'A') else 0
     s = 2 if any(fresh(k) for k in ('D2', 'E4', 'G1')) else s
     three = sum(1 for k in STAGE3 if fresh(k)) >= 2
-    four = fresh('B1') or (fresh('B2') and fresh('B4'))
+    paused = len({str(p.get('company')).lower() for p in row.get('pauses') or [] if isinstance(p, dict)})
+    four = fresh('B1') or (fresh('B2') and fresh('B4')) or (fresh('B2') and paused >= 2)
     row.update(stage=4 if four else 3 if three else s,
                revenue_stress=not three and any(c(k) == 'R' for k in STAGE3),
                capex_stress=not four and (c('B2') == 'R' or c('B4') == 'R'),
@@ -127,6 +128,7 @@ def base():
     for t in row['trackers'].values():
         t['carried'] = False
     row['brief'] = BRIEF
+    row['pauses'] = []
     # make E2, E3 and A6 consistent with their numbers, whatever the last real row said
     pr = last['market'].get('e2_ratio')
     ratio = pr if isinstance(pr, (int, float)) else 1.1  # the same band two rows running, so the two-close rule gives that band
@@ -258,6 +260,30 @@ case('one paused project scored as Stage 4', 'but the colors give Stage', painte
 case('a pause with falling supply-chain orders makes Stage 4', None, painted(B2='R', B4='R', then=expect_row(stage=4, capex_stress=False)))
 case('a hyperscaler cut alone makes Stage 4', None, painted(B1='R', then=expect_row(stage=4)))
 case('a row without the stress flags', "missing 'capex_stress'", lambda row, *_: row.pop('capex_stress'))
+
+
+def pause(company, sessions_ago, **more):
+    return dict({'company': company, 'date': sessions_back(sessions_ago), 'url': 'https://example.com/' + company.lower()}, **more)
+
+
+def paused(*entries, then=None, **colors):
+    def after(row):
+        row['pauses'] = list(entries)
+        restage(row)
+        if then:
+            then(row)
+    return painted(then=after, **dict({'B2': 'R'}, **colors))
+
+
+case('pauses at two top-tier companies inside the window make Stage 4', None, paused(pause('Nscale', 1), pause('CoreWeave', 20), then=expect_row(stage=4, capex_stress=False)))
+case('one listed pause is stress, not Stage 4', None, paused(pause('Nscale', 1), then=expect_row(capex_stress=True)))
+case('two listed pauses scored below Stage 4', 'but the colors give Stage 4', paused(pause('Nscale', 1), pause('CoreWeave', 3), then=lambda row: row.update(stage=1, capex_stress=True)))
+case('a pause that has left the 20-day window', 'is more than 20 trading days old', paused(pause('Nscale', 1), pause('CoreWeave', 21)))
+case('the same company listed twice does not make two', 'pauses lists nscale twice', paused(pause('Nscale', 1), pause('nscale', 2)))
+case('a pause listed while B2 is not red', 'but B2 is G', paused(pause('Nscale', 1), B2='G'))
+case('a pause without its source', 'needs a company, the date its pause was confirmed', paused(pause('Nscale', 1, url='')))
+case('a pauses field that is not a list', "'pauses' must be a list", lambda row, *_: row.update(pauses='Nscale'))
+case('a row without the pauses list', "missing 'pauses'", lambda row, *_: row.pop('pauses'))
 case('a reading past its age limit without the mark', "age limit 10: 'stale' must be true", painted(then=aged('C2', 11, False)))
 case('a reading past its age limit with the mark passes', None, painted(then=aged('C2', 11, True)))
 case('a reading at its age limit is not stale', "'stale' must be absent or false", painted(then=aged('C2', 10, True)))

@@ -94,7 +94,7 @@
   const STRESS=[
     ['credit_stress','Credit stress',['C1','C4','C5'],'in the leveraged layer: a credit signal is red, but not broadly, freshly or verifiably enough for Stage 5.'],
     ['revenue_stress','Revenue stress',['D1','D3','B3','G2','G3','G4'],'one revenue signal is red. Stage 3 needs two.'],
-    ['capex_stress','Capex stress',['B2','B4'],'a pause or a supply-chain signal is red. Stage 4 needs both, or a hyperscaler cutting its guidance.'],
+    ['capex_stress','Capex stress',['B2','B4'],'a pause or a supply-chain signal is red. Stage 4 needs a hyperscaler cutting its guidance, a pause together with falling supply-chain orders, or pauses at two top-tier companies inside 20 trading days.'],
   ];
   const fmtDay=(iso)=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
   function stressHTML(row){
@@ -104,7 +104,9 @@
       const old=reds.length>0&&reds.every(s=>s.stale===true);
       const since=old?reds.map(s=>String(s.as_of||'')).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().pop():null;
       const note=old?` Unconfirmed${since?' since '+esc(fmtDay(since)):''}: the reading is past its age limit.`:'';
-      return `<p class="small" style="margin-top:-6px"><span class="chip r">${f[1]}</span> ${f[3]}${note}</p>`;
+      const named=(f[0]==='capex_stress'&&Array.isArray(row.pauses))?row.pauses.filter(p=>p&&typeof p.company==='string'&&p.company.trim()).slice(0,6).map(p=>esc(p.company.trim())):[];
+      const counted=named.length?` Pauses counted now: ${named.join(', ')}.`:'';
+      return `<p class="small" style="margin-top:-6px"><span class="chip r">${f[1]}</span> ${f[3]}${counted}${note}</p>`;
     }).join('');
   }
 

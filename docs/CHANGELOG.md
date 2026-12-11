@@ -2,6 +2,10 @@
 
 Changes to the rules, the data sources and the dashboard, newest first. This file is written from the `changelog` array in `data/framework.json` by `scripts/changelog_md.py`; daily readings live in `data/runs.json` and the briefs.
 
+## 2026-12-11 (Stage 4: a third path, two top-tier pauses inside 20 trading days)
+
+A third way to reach Stage 4, added the same day as the breadth rule, under which two confirmed pauses at different companies would not have counted. Stage 4 now needs B1 red, or B2 and B4 both red, or confirmed pauses at two or more different top-tier companies (a hyperscaler, Stargate, xAI or a top neocloud) inside 20 trading days. The reason: supply-chain revenue reflects orders placed months earlier, so the second path alone could miss a cliff that shows first as several builders stopping. Each row now carries a pauses list naming the companies that count, with the date and source of each, the checker holds the stage to it, and the dashboard's capex-stress line names them. With the Dec 10 facts the stage is unchanged: Nscale counts, and Rowan Digital does not, because it is a developer and B2 scores developer delays yellow.
+
 ## 2026-12-11 (license and security policy)
 
 The repository now has a license and a security policy. The code is under the MIT License. The data, the briefs, the framework and the other writing are under Creative Commons Attribution 4.0: reuse them, changed or not, with credit. Neither covers the headlines, quotations and figures of the sources that are cited, which stay with their owners. Security problems can be reported privately from the repository's Security tab; a wrong reading is an ordinary issue. No rule, signal or reading changed.
