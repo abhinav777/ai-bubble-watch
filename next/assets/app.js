@@ -36,7 +36,10 @@
   // ---------- THE DAY READER ----------
   let di = runs.length-1;
   const partsOf = (r)=> r.read_parts || rdx[r.date] || null;
-  const sentences = (t)=>String(t||'').split(/(?<=[.!?])\s+(?=[A-Z"'(])/).filter(Boolean);
+  // split prose into sentences, without breaking after a title or an abbreviation such as "Mr." or "vs."
+  const ABBR = /(?:^|[\s(])(?:Mr|Mrs|Ms|Dr|Gov|Sen|Rep|Inc|Corp|Co|Ltd|vs|No|St|Jr|Sr|approx|est|U\.S|e\.g|i\.e|Jan|Feb|Mar|Apr|Jun|Jul|Aug|Sep|Sept|Oct|Nov|Dec)\.$/;
+  const sentences = (t)=>String(t||'').split(/(?<=[.!?])\s+(?=[A-Z"'(])/).filter(Boolean)
+    .reduce((a,s)=>{ if(a.length && ABBR.test(a[a.length-1])) a[a.length-1]+=' '+s; else a.push(s); return a; },[]);
   const signed = (v,d,suf)=> (v>=0?'+':'−')+Math.abs(v).toFixed(d)+suf;
   const TAPE = [
     {k:'spx',  l:'S&P 500',       f:v=>num(v,0),      d:(v,p)=>signed((v/p-1)*100,1,'%')},
@@ -64,26 +67,36 @@
     const circClass = r.circularity==='BREAKING'?'r':r.circularity==='HIGH'?'y':r.circularity?'g':'';
     const nAE = r.signals ? Object.keys(r.signals).filter(k=>/^[A-E]\d/.test(k)).length : 24;
     const parts = partsOf(r);
-    const label = String(r.stage_label||stageName(r.stage)).replace(/[.\s]+$/,''), shortLabel = label.length<=110;
+    const label = String(r.stage_label||stageName(r.stage)).replace(/\s*\(Stage \d\)/i,'').replace(/[.\s]+$/,''), shortLabel = label.length<=110;
     // long pillar notes read better as rows under the read than squeezed into the tiles
     const ampLong = (r.amplifier_note||'').length>90, circLong = (r.circularity_note||'').length>90;
-    const notes = (ampLong?`<dt>Macro amplifier</dt><dd>${esc(r.amplifier_note)}</dd>`:'') + (circLong?`<dt>Circularity</dt><dd>${esc(r.circularity_note)}</dd>`:'');
+    // A part is either plain prose or a list of labelled points [{k,t}]. Both render as a list, so no part is a wall of text:
+    // labelled points put the label in a left column that reads as an outline; plain prose is shown one sentence per line.
+    const ptsOf = (v)=> Array.isArray(v) ? v.filter(x=>x&&x.t) : sentences(v).map(x=>({k:'',t:x}));
+    const part = (title, v, cls, empty)=>{
+      const pts = ptsOf(v);
+      if(!pts.length && !empty) return '';
+      const labelled = pts.some(x=>x.k);
+      return `<section class="part ${cls||''}"><h3 class="ph">${title}</h3>${
+        pts.length ? `<ul class="pts${labelled?'':' plain'}">${pts.map(x=>`<li>${labelled?`<b>${esc(x.k||'')}</b>`:''}<span>${esc(x.t)}</span></li>`).join('')}</ul>`
+                   : `<p class="none">${empty}</p>`}</section>`;
+    };
+    const notes = (ampLong?part('Macro amplifier, in full',r.amplifier_note):'') + (circLong?part('Circularity, in full',r.circularity_note):'');
     let readHtml;
-    if(parts && (parts.happened||parts.changes||parts.net)){
-      const row=(label,text,cls)=> text ? `<dt class="${cls||''}">${label}</dt><dd>${esc(text)}</dd>` : '';
+    if(parts && (ptsOf(parts.happened).length||ptsOf(parts.changes).length||ptsOf(parts.net).length)){
       readHtml = `${parts.headline?`<p class="headline">${esc(parts.headline)}</p>`:''}
-        <dl class="parts">
-          ${row('What happened',parts.happened)}
-          ${row('What it changes',parts.changes)}
-          <dt class="against">What cuts the other way</dt>${parts.against?`<dd>${esc(parts.against)}</dd>`:`<dd class="none">The read for this day named nothing on the other side.</dd>`}
-          ${row('Net',parts.net)}
+        <div class="read">
+          ${part('What happened',parts.happened)}
+          ${part('What it changes',parts.changes)}
+          ${part('What cuts the other way',parts.against,'against','The read for this day named nothing on the other side.')}
+          ${part('Net',parts.net)}
           ${notes}
-        </dl>`;
+        </div>`;
     } else {
       const s=sentences(r.read);
-      readHtml = `${s.length?`<p class="headline">${esc(s[0])}</p>`:''}${s.slice(1).map(x=>`<p style="max-width:74ch;font-size:15px">${esc(x)}</p>`).join('')}
-        <p class="parts-note">This day's read has not been split into labelled parts yet, so it is shown sentence by sentence.</p>
-        ${notes?`<dl class="parts">${notes}</dl>`:''}`;
+      readHtml = `${s.length?`<p class="headline">${esc(s[0])}</p>`:''}
+        <div class="read">${part('The read',s.slice(1).join(' '))}${notes}</div>
+        <p class="parts-note">This day's read has not been split into labelled parts yet, so it is shown sentence by sentence.</p>`;
     }
     const changedHtml = (r.changed&&r.changed.length)
       ? `<ul class="changed">${r.changed.map(c=>`<li><b>${esc(c.signal)}</b> ${chip(c.from)} &rarr; ${chip(c.to)} &middot; ${esc(c.why)}</li>`).join('')}</ul>`
