@@ -668,6 +668,10 @@
     },
     {
       "date": "2026-12-11",
+      "t": "Filing wording checks. The cloud environment still cannot open the text of SEC filings, but SEC's full-text search answers from it, so each run can now confirm that an exact figure or sentence a report attributes to a filing is really in that filing, establish that phrases such as 'going concern' or 'event of default' are absent, and spot wording that is new since the previous quarter. A confirmed figure counts as read at source; the presence of a generic phrase never changes a color by itself."
+    },
+    {
+      "date": "2026-12-11",
       "t": "New default layout for the dashboard and the Retro page. The earlier layout stays at classic.html and classic-retro.html, and a Layout switch in every page header moves between the two. The daily read is shown as a one-sentence headline and four parts (what happened, what it changes, what cuts the other way, net), each a list of short labelled points, and any earlier day can be opened in the same box. The event log is shown in full, grouped by week, with a short headline and a direction mark per entry, a marker on entries that moved a signal, a one-line map of the whole log, and filters that fade rather than hide. The Retro page shows the whole record as one square per concern, the hit rate by pillar, the downgrades no open concern had named, and every concern open on the page; concerns written with hindsight stay out of the hit rate, the pillar table and the blind-spot test. The headlines, direction marks and point labels were written by a language model after the fact and sit in data/extra/; the wording of every read is unchanged, a split is ignored once the read it was cut from changes, and a day or an event without them is shown plain. No rule, threshold, color or count changed."
     }
   ],
