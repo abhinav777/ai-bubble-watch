@@ -38,6 +38,23 @@ for sid, s in sorted(signals.items()):
     check('%s thresholds appear in the prompt' % sid, want <= numbers(in_prompt.get(sid, '')), sorted(want - numbers(in_prompt.get(sid, ''))))
     check('%s thresholds appear in the framework document' % sid, want <= numbers(in_doc.get(sid, '')), sorted(want - numbers(in_doc.get(sid, ''))))
 
+# age limits: the prompt and the framework document list one per signal, and they are the numbers in framework.json
+want_ages = {sid: ('none' if s.get('max_age') is None else str(s.get('max_age'))) for sid, s in signals.items()}
+for name, text in (('the prompt', next((l for l in prompt if l.startswith('Age limits (added Dec 11)')), '')),
+                   ('the framework document', next((l for l in doc.split('\n') if l.startswith('Age limits (added 2026-12-11)')), ''))):
+    listed = dict(re.findall(r'\b([A-G]\d) (\d+|none)\b', text.split(' (the same numbers')[0].split('. "none" marks')[0]))
+    check('%s lists the age limits that framework.json holds' % name, listed == want_ages, sorted(set(listed.items()) ^ set(want_ages.items())))
+check('every signal in framework.json has an age limit', all('max_age' in s for s in signals.values()))
+
+# the stage tests: the same sets in all three places
+stage_rule = next((l for l in prompt if l.startswith('Stage rule:')), '')
+stages = {s['n']: s['rule'] for s in fw['stages']}
+for name, text in (('the prompt', stage_rule), ('framework.json', stages.get(3, '') + ' ' + stages.get(4, '')), ('the framework document', doc)):
+    check('%s: Stage 3 needs two of its six signals' % name, re.search(r'[Tt]wo or more of D1, D3, B3, G2, G3, G4 red', text) is not None)
+    check('%s: Stage 4 needs B1, or B2 and B4 together' % name, re.search(r'B1 red, or B2 and B4 both red', text) is not None)
+check('the prompt asks for the counter-evidence section by the name the checker looks for', sum('## Evidence against deflation' in l for l in prompt) >= 3)
+check('the prompt names the three stress flags in the row', all(('"%s"' % f) in '\n'.join(prompt) for f in ('credit_stress', 'revenue_stress', 'capex_stress')))
+
 counted = sum(1 for sid in signals if sid[0] in 'ABCDE')
 readme = read('README.md')
 check('the README gives the number of signals', ('%d signals' % len(signals)) in readme, len(signals))

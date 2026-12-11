@@ -2209,7 +2209,7 @@
       "A1",
       "A2"
     ],
-    "t": "SoftBank Group (9984.T) closed Tokyo trading Dec3 up 8.74% to \u00a53,409 and South Korea's Kospi closed up 3.17% to 5,518.27 (Yahoo chart API), both crossing the overnight watch's single-name (7%) and Asian-index (3%) alert thresholds, even as NVDA traded roughly 2.9% lower premarket ($147.31 vs Dec2's $151.72 close) amid a same-day AP wire citing a widening SEC inquiry into Nvidia. This bears on Pillar A's price read (A1 NVDA, A2 SOX) and on the OpenAI-funding watch (G1/D1), since SoftBank is OpenAI's largest outside investor and its rally diverges from NVDA's own pre-market weakness tied to open concern c50 (SEC Nvidia probe, deadline Jan4 2027).",
+    "t": "SoftBank Group (9984.T) closed Tokyo trading Dec3 up 8.74% to ¥3,409 and South Korea's Kospi closed up 3.17% to 5,518.27 (Yahoo chart API), both crossing the overnight watch's single-name (7%) and Asian-index (3%) alert thresholds, even as NVDA traded roughly 2.9% lower premarket ($147.31 vs Dec2's $151.72 close) amid a same-day AP wire citing a widening SEC inquiry into Nvidia. This bears on Pillar A's price read (A1 NVDA, A2 SOX) and on the OpenAI-funding watch (G1/D1), since SoftBank is OpenAI's largest outside investor and its rally diverges from NVDA's own pre-market weakness tied to open concern c50 (SEC Nvidia probe, deadline Jan4 2027).",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/9984.T?range=5d&interval=1d&includePrePost=true",
     "tag": null
   },
@@ -2402,7 +2402,7 @@
     "signals": [
       "C4"
     ],
-    "t": "SoftBank Group (9984.T) closed Tokyo trading at \u00a53,362, up 7.52% from Dec7's \u00a53,127 close (Yahoo chart API, same-day). No dated T1-T3 report of SoftBank-specific news was found; the move looks like a mechanical rebound alongside a broader but milder Asia bounce (Nikkei +0.65%, KOSPI +2.00%, SK Hynix +2.92%, Taiwan Weighted +0.23%, TSMC -0.47%), bearing loosely on C4 (SoftBank's OpenAI-stake bond).",
+    "t": "SoftBank Group (9984.T) closed Tokyo trading at ¥3,362, up 7.52% from Dec7's ¥3,127 close (Yahoo chart API, same-day). No dated T1-T3 report of SoftBank-specific news was found; the move looks like a mechanical rebound alongside a broader but milder Asia bounce (Nikkei +0.65%, KOSPI +2.00%, SK Hynix +2.92%, Taiwan Weighted +0.23%, TSMC -0.47%), bearing loosely on C4 (SoftBank's OpenAI-stake bond).",
     "url": "https://query1.finance.yahoo.com/v8/finance/chart/9984.T",
     "tag": null
   },
@@ -2566,6 +2566,21 @@
     "t": "Nvidia 8-K (Item 5.02, filed Dec9): the compensation committee states that Mr. Huang resigned on Nov11 due to his violations of the company's Code of Conduct and Conflict of Interest Policy, forfeiting about $189m of unvested equity. After reinstatement his base salary is cut to $1 through fiscal 2028, with no cash incentive and no new equity awards in the March 2027 cycle. Retention stock awards of $15m each go to the CFO, chief commercial officer, operations chief and general counsel, and CFO Colette Kress receives a further $20m award and a $250,000 stipend for her time as interim CEO.",
     "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000100/nvda-20261207.htm",
     "tag": null
+  },
+  {
+    "date": "2026-12-09",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "B3",
+      "B4"
+    ],
+    "t": "Logged late, on Dec 11, after an outside review noted its absence: Broadcom's results for its fiscal fourth quarter, ended Nov 1 (8-K and release filed Dec 9, read on EDGAR). Revenue was $35.4bn, up 97% from a year earlier. AI semiconductor revenue was $22.3bn, up 245%. For the quarter ending Jan 31, 2027 the company guided to revenue of about $38.7bn, up 100%, with AI semiconductor revenue of $26.0bn. This is evidence against deflation on the demand side: a second large AI chip supplier is still growing fast and guiding higher. It was missed because Broadcom was not on the filing watchlist and B3 follows Nvidia alone; Broadcom, AMD and Micron joined the watchlist on Dec 11. It changes no color.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000089/avgo-11012026x8kxex99.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "Broadcom AI chip revenue up 245%, guides higher",
+    "dir": "against"
   },
   {
     "date": "2026-12-10",

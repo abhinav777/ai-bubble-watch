@@ -26,13 +26,13 @@
     {
       "n": 3,
       "name": "Revenue misses",
-      "rule": "Red in D1, D3, B3, G2, G3 or G4",
+      "rule": "Two or more of D1, D3, B3, G2, G3, G4 red. A single red sets the revenue-stress flag instead",
       "dotcom": "Q3 - Q4 2000: orders slow, 'visibility' language"
     },
     {
       "n": 4,
       "name": "Capex cliff",
-      "rule": "Red in B1 or B2, or B5 red together with B2 red. This is when 'the bubble is popping' becomes the right headline",
+      "rule": "B1 red, or B2 and B4 both red. B2 or B4 red alone sets the capex-stress flag instead. This is when 'the bubble is popping' becomes the right headline",
       "dotcom": "Jan - Apr 2001: telecom capex cut 20-40%; Cisco $2.2B write-down"
     },
     {
@@ -56,42 +56,48 @@
           "name": "Nvidia drawdown from 52-week high",
           "g": "< 15%",
           "y": "15-25%",
-          "r": "> 25%"
+          "r": "> 25%",
+          "max_age": 5
         },
         {
           "id": "A2",
           "name": "Semiconductor index (SOX) drawdown",
           "g": "< 10%",
           "y": "10-20%",
-          "r": "> 20%"
+          "r": "> 20%",
+          "max_age": 5
         },
         {
           "id": "A3",
           "name": "Nasdaq-100 drawdown",
           "g": "< 10%",
           "y": "10-20%",
-          "r": "> 20%"
+          "r": "> 20%",
+          "max_age": 5
         },
         {
           "id": "A4",
           "name": "Rotation: AI leaders vs equal-weight S&P, 20 days",
           "g": "Leaders ahead",
           "y": "Lag 5-10 pts",
-          "r": "Lag > 10 pts while RSP flat or up"
+          "r": "Lag > 10 pts while RSP flat or up",
+          "max_age": 5
         },
         {
           "id": "A5",
           "name": "VIX",
           "g": "< 20",
           "y": "20-30",
-          "r": "> 30"
+          "r": "> 30",
+          "max_age": 5
         },
         {
           "id": "A6",
-          "name": "Single-day rout",
+          "name": "Rout days in the last five sessions",
           "g": "None",
-          "y": "NVDA or SOX -5% in a day",
-          "r": "NVDA -10% or SOX -8% in a day, or two -5% days in a week"
+          "y": "One session with NVDA or SOX down 5% or more",
+          "r": "Two such sessions, or one with NVDA down 10% or SOX down 8%; falls back only when the five sessions hold none",
+          "max_age": 5
         }
       ]
     },
@@ -105,35 +111,40 @@
           "name": "Hyperscaler capex guidance",
           "g": "Raised or maintained",
           "y": "One trims or uses 'digestion' language",
-          "r": "Two or more cut 2027 guidance, or any announces a pause"
+          "r": "Two or more cut 2027 guidance, or any announces a pause",
+          "max_age": 75
         },
         {
           "id": "B2",
           "name": "Data-center pauses and lease cancellations",
           "g": "None credible",
           "y": "Analyst reports",
-          "r": "Company-confirmed pause at a hyperscaler, Stargate, xAI or top neocloud"
+          "r": "Company-confirmed pause at a hyperscaler, Stargate, xAI or top neocloud",
+          "max_age": null
         },
         {
           "id": "B3",
           "name": "Nvidia results vs consensus",
           "g": "Beat and raise",
           "y": "In line or sharp deceleration",
-          "r": "Miss, guide below, or sequential data-center decline"
+          "r": "Miss, guide below, or sequential data-center decline",
+          "max_age": 75
         },
         {
           "id": "B4",
           "name": "Supply chain: TSMC revenue, memory prices, ODM orders",
           "g": "Growing, prices firm",
           "y": "TSMC growth halves or memory flat",
-          "r": "TSMC YoY negative, memory falling, ODM cuts"
+          "r": "TSMC YoY negative, memory falling, ODM cuts",
+          "max_age": 25
         },
         {
           "id": "B5",
           "name": "Policy and power: state and local actions in the top data-center states",
           "g": "Nothing beyond ordinary permitting",
           "y": "Proposed state moratoria, a governor-elect's pause commitment, local ballot measures, interconnection rule changes under consideration",
-          "r": "Enacted or executive-ordered state pause, a permit denial halting a named project, or a utility order curtailing large loads"
+          "r": "Enacted or executive-ordered state pause, a permit denial halting a named project, or a utility order curtailing large loads",
+          "max_age": null
         }
       ]
     },
@@ -147,35 +158,40 @@
           "name": "Oracle 5-year CDS (absolute bands)",
           "g": "< 150 bp",
           "y": "150-250 bp",
-          "r": "> 250 bp"
+          "r": "> 250 bp",
+          "max_age": 10
         },
         {
           "id": "C2",
           "name": "High-yield tech spread over 10-year",
           "g": "< 3.5%",
           "y": "3.5-5.0%",
-          "r": "> 5.0%"
+          "r": "> 5.0%",
+          "max_age": 10
         },
         {
           "id": "C3",
           "name": "US high-yield OAS",
           "g": "< 350 bp",
           "y": "350-500 bp",
-          "r": "> 500 bp"
+          "r": "> 500 bp",
+          "max_age": 10
         },
         {
           "id": "C4",
           "name": "AI debt deal reception, judged on first-week secondary trading",
           "g": "Recent deals trade at or above issue a week after pricing, or no deal and no stress",
           "y": "A new deal below 98 in week one, or repriced wider, downsized or delayed; oversubscription alone is not green",
-          "r": "Pulled deal, below 95 in week one, covenant breach, downgrade to junk, or a fund gating redemptions"
+          "r": "Pulled deal, below 95 in week one, covenant breach, downgrade to junk, or a fund gating redemptions",
+          "max_age": null
         },
         {
           "id": "C5",
           "name": "Neocloud health (CRWV, NBIS, IREN, APLD)",
           "g": "Stable",
           "y": "CRWV -30% from high or bonds < 90",
-          "r": "Bonds < 80, going-concern language, or a peer default"
+          "r": "Bonds < 80, going-concern language, or a peer default",
+          "max_age": 10
         }
       ]
     },
@@ -189,35 +205,40 @@
           "name": "Lab revenue run-rate growth (OpenAI, Anthropic, xAI)",
           "g": "Still doubling",
           "y": "Growth rate halves or targets missed",
-          "r": "Flat or down, or layoffs at a top lab"
+          "r": "Flat or down, or layoffs at a top lab",
+          "max_age": null
         },
         {
           "id": "D2",
           "name": "Private-market pricing",
           "g": "Rounds oversubscribed",
           "y": "Secondaries 10-20% below, or a round/IPO delayed",
-          "r": "Down round at a top-5 lab, secondaries > 25% below, or tender cancelled"
+          "r": "Down round at a top-5 lab, secondaries > 25% below, or tender cancelled",
+          "max_age": null
         },
         {
           "id": "D3",
           "name": "H100 rental price, 3-month change",
           "g": "Flat or up",
           "y": "-15% to -30%",
-          "r": "< -30% or idle-capacity reports"
+          "r": "< -30% or idle-capacity reports",
+          "max_age": 25
         },
         {
           "id": "D4",
           "name": "Enterprise adoption: Census BTOS share of firms using AI, biweekly",
           "g": "Rising over three readings",
           "y": "Flat over three readings; negative ROI studies move green to yellow only",
-          "r": "Falling over three readings, or disclosed seat declines at a major vendor"
+          "r": "Falling over three readings, or disclosed seat declines at a major vendor",
+          "max_age": 25
         },
         {
           "id": "D5",
           "name": "AI-startup casualties",
           "g": "Isolated",
           "y": "Several notable shutdowns in a month",
-          "r": "A wave, or a secondhand GPU glut"
+          "r": "A wave, or a secondhand GPU glut",
+          "max_age": null
         }
       ]
     },
@@ -231,28 +252,32 @@
           "name": "BofA FMS 'AI bubble' tail-risk share",
           "g": "< 30%",
           "y": "30-45%",
-          "r": "> 45% with rising cash"
+          "r": "> 45% with rising cash",
+          "max_age": 25
         },
         {
           "id": "E2",
           "name": "Narrative volume: Google News 'AI bubble' pace vs the Sep 15 baseline",
           "g": "< 1.5x",
           "y": "1.5-3x",
-          "r": "> 3x; Not scored when the feed fails"
+          "r": "> 3x; Not scored when the feed fails",
+          "max_age": 5
         },
         {
           "id": "E3",
           "name": "Public trackers: aibubble.watch, aibubblemonitor.com, Polymarket June 2027 odds",
           "g": "Fewer than two deteriorating",
           "y": "Two of three deteriorating",
-          "r": "All three deteriorating; Not scored when fewer than two can be read"
+          "r": "All three deteriorating; Not scored when fewer than two can be read",
+          "max_age": 5
         },
         {
           "id": "E4",
           "name": "Equity issuance and insider selling at AI infrastructure names",
           "g": "Ordinary issuance and insider sales",
           "y": "Large secondary or convertible at a discount above 5%, record insider sales, or day-one IPO doublings",
-          "r": "Pulled or failed offering, or an IPO withdrawal or postponement"
+          "r": "Pulled or failed offering, or an IPO withdrawal or postponement",
+          "max_age": null
         }
       ]
     },
@@ -266,35 +291,40 @@
           "name": "10-year Treasury yield",
           "g": "< 4.5%",
           "y": "4.5-5.25%",
-          "r": "> 5.25%"
+          "r": "> 5.25%",
+          "max_age": 5
         },
         {
           "id": "F2",
           "name": "Bond volatility (MOVE)",
           "g": "< 100",
           "y": "100-130",
-          "r": "> 130"
+          "r": "> 130",
+          "max_age": 5
         },
         {
           "id": "F3",
           "name": "Term premium or auction reception",
           "g": "< 0.5%",
           "y": "0.5-1.0%, or one tailed 10y/30y auction",
-          "r": "> 1.0%, or two consecutive tails"
+          "r": "> 1.0%, or two consecutive tails",
+          "max_age": 25
         },
         {
           "id": "F4",
           "name": "Inflation regime: breakeven, Brent, CPI",
           "g": "Breakeven < 2.4%, Brent < $80, CPI < 3%",
           "y": "Any of breakeven 2.4-2.7%, Brent $80-100, CPI 3-4%",
-          "r": "Breakeven > 2.7%, or Brent > $100 with CPI > 4%"
+          "r": "Breakeven > 2.7%, or Brent > $100 with CPI > 4%",
+          "max_age": 25
         },
         {
           "id": "F5",
           "name": "Fed path proxy: 2-year yield minus fed funds midpoint",
           "g": "Below zero",
           "y": "0 to 75 bp",
-          "r": "Above 75 bp, or 2027 median dot above 4.5%"
+          "r": "Above 75 bp, or 2027 median dot above 4.5%",
+          "max_age": 5
         }
       ]
     },
@@ -308,28 +338,32 @@
           "name": "Insider share of frontier-lab funding (OpenAI, Anthropic, xAI)",
           "g": "Latest round majority outside capital, plain terms, step-up",
           "y": "Suppliers 50%+ of a round, structured terms, or a round open 90+ days",
-          "r": "Flat/down round with suppliers as majority, a supplier topping up because outsiders declined, or credits converted to equity"
+          "r": "Flat/down round with suppliers as majority, a supplier topping up because outsiders declined, or credits converted to equity",
+          "max_age": null
         },
         {
           "id": "G2",
           "name": "Loop cash gap: OpenAI annualized commitments over revenue run-rate, and contract status",
           "g": "< 2x and not rising; no deferrals",
           "y": "2-5x or rising, or credible reports of a site delay or renegotiation",
-          "r": "Company-confirmed deferral, downsizing or restructuring of a major commitment, or a receivable problem tied to a lab"
+          "r": "Company-confirmed deferral, downsizing or restructuring of a major commitment, or a receivable problem tied to a lab",
+          "max_age": null
         },
         {
           "id": "G3",
           "name": "Vendor filing fingerprints: Nvidia DSO, concentration and stakes in customers; Oracle current vs total RPO; useful-life changes",
           "g": "DSO steady, concentration flat, stakes < 10% of quarterly revenue, current RPO keeping pace, no life extensions",
           "y": "DSO +10 days, top-two share +5 pts, a new multi-billion stake with a purchase commitment, current RPO lagging, or a useful-life extension",
-          "r": "Credit-loss provision or write-down tied to an AI customer, an impaired stake, total RPO falling or a contract modification, or a neocloud GPU impairment"
+          "r": "Credit-loss provision or write-down tied to an AI customer, an impaired stake, total RPO falling or a contract modification, or a neocloud GPU impairment",
+          "max_age": 75
         },
         {
           "id": "G4",
           "name": "Lab economics from filings: revenue, margin, cash flow vs commitments (Anthropic filings; OpenAI reported)",
           "g": "Both labs: revenue outgrowing commitments, positive operating cash flow",
           "y": "Either lab: negative adjusted margin, commitments outgrowing revenue, or a run-rate restatement",
-          "r": "Either lab: quarterly revenue decline, missed vendor payment, or going-concern qualification"
+          "r": "Either lab: quarterly revenue decline, missed vendor payment, or going-concern qualification",
+          "max_age": 75
         }
       ]
     }
@@ -711,13 +745,18 @@
       "date": "2026-12-11",
       "title": "new rows leave out the retired tracker",
       "t": "The daily check no longer copies the retired Exponential View reading into each new row. Since November it had only repeated a last value from Nov 3, marked carried, and nothing reads it now that its tile is gone. Rows through Dec 10 keep the readings they recorded. The checker warns if a later row carries the entry. No rule, threshold, color or count changed."
+    },
+    {
+      "date": "2026-12-11",
+      "title": "analysis reviews: evidence against the thesis, age limits, breadth for Stages 3 and 4, steadier A6 and E2, cash flow after capex",
+      "t": "Response to two outside reviews of the analysis. Five changes, all applying from the Dec 11 row; earlier rows are not restated. (1) Evidence against the thesis. Broadcom's Dec 9 results (revenue $35.4bn, up 97%; AI chip revenue $22.3bn, up 245%; guidance of about $38.7bn for the next quarter, $26.0bn of it from AI chips) were in no brief, because Broadcom was not on the filing watchlist and B3 follows Nvidia alone. They are now in the event log, Broadcom, AMD and Micron are on the watchlist, and every run must search for evidence against deflation and report it in its own section of the brief, found or not. (2) Age limits. Every signal has a maximum age in trading days, from 5 for daily prices to 75 for quarterly results. Readings that hold until an event reverses them, such as a confirmed pause, have none. A reading past its limit keeps its color and is shown as unconfirmed; it does not count toward a stage but still sets its stress flag. The case behind this: Oracle's CDS red rests on a print dated Oct 15. (3) Breadth for Stages 3 and 4. Stage 3 needs two of D1, D3, B3, G2, G3, G4 red. Stage 4 needs B1 red, or B2 and B4 both red. A single red sets a revenue-stress or capex-stress flag, as a single credit red already set credit stress. Under the old rule one report of flat revenue at one lab set Stage 3 on Dec 4, and one neocloud's pause set Stage 4 on Dec 10; under the new rule the same colors read Stage 1 with stress flags, so the next row's stage falls because of the rule, not the facts. B5 no longer joins the Stage 4 rule. (4) Less flicker. A6 changed color ten times in the 24 sessions from Nov 6. It now counts rout days over the last five sessions and falls back only when those sessions hold none; replayed on the stored closes, that changes color four times over the same stretch. A ten-session window was tested and rejected: it never changed because it was red throughout. E2 now needs two readings beyond a threshold to change color, like the other level signals. (5) Free cash flow after capex. scripts/fcf.py reads the five hyperscalers' cash-flow lines from SEC data, and B1's reading ends with the result as context. First reading: together $32.7bn over the last four reported quarters on capex of $691.0bn, against $201.1bn on capex of $357.1bn a year earlier. It sets no color. The checker enforces all five, and the dashboard shows the new flags and an 'unconfirmed' mark on readings past their limit. Not adopted from the reviews: GPU utilization, inference margins, estimate revisions and forward multiples, because no source a run can open carries them."
     }
   ],
   "circularity": {
     "rule": "Pillar G is scored on funding events and filings, not daily prices, and is excluded from the 25-signal count. LOW = 0 red and at most 1 yellow (N not counted); HIGH = 0 red and 2+ yellow; BREAKING = any red. A G1 red joins the Stage 2 rule; a G2, G3 or G4 red joins the Stage 3 rule. Confirmed Sep 25, 2026 with dated sources: G1 Y, G2 Y, G3 N, G4 N, level HIGH."
   },
   "scoring": {
-    "rule": "Revised 2026-11-06 after the seven-week retrospective. Hysteresis: level-based signals (A1, A2, A3, A5, C2, C3, F1, F2, F3's term-premium leg, F5) change color only after two consecutive closes beyond the threshold; event-based signals change immediately; Pillar F moves are not listed as changed signals. Credit stress: when any of C1, C4, C5 is red but Stage 5's breadth-and-freshness test is not met, the row is flagged 'credit stress in the leveraged layer'. Confirmation (added 2026-11-11): a credit print counts toward Stage 5 only when read in a T1-T3 source published on or after the print's date; a level relayed only by aggregators keeps the signal's color, leaves the stage where confirmed evidence puts it, labels the row 'credit stress (fresh print unconfirmed)' and opens a concern to confirm it within five trading days. Counts cover the 25 signals in pillars A to E. Cadence: the full check runs after the US close (23:00 UTC); an overnight watch before the open (13:00 UTC) alerts only on moves or facts that would flip a signal or settle a concern, and writes an event rather than a row. Revised 2026-12-11: E2 is the Google News RSS pace of 'AI bubble' items over seven days relative to the Sep 15 baseline of 13.7 a day. E3 counts a tracker as deteriorating when its own reading today is above its reading five rows earlier by more than 3 points (the two scores) or 10 percentage points (Polymarket's June 2027 market). Both read Not scored when their feeds fail, and neither set of thresholds is calibrated. F5 is a yield-spread proxy for the policy path, not a meeting-by-meeting probability. Every signal records its basis (opened, carried, snippet or none) and the date of its observation, and the run skips US market holidays."
+    "rule": "Revised 2026-11-06 after the seven-week retrospective. Hysteresis: level-based signals (A1, A2, A3, A5, C2, C3, F1, F2, F3's term-premium leg, F5) change color only after two consecutive closes beyond the threshold; event-based signals change immediately; Pillar F moves are not listed as changed signals. Credit stress: when any of C1, C4, C5 is red but Stage 5's breadth-and-freshness test is not met, the row is flagged 'credit stress in the leveraged layer'. Confirmation (added 2026-11-11): a credit print counts toward Stage 5 only when read in a T1-T3 source published on or after the print's date; a level relayed only by aggregators keeps the signal's color, leaves the stage where confirmed evidence puts it, labels the row 'credit stress (fresh print unconfirmed)' and opens a concern to confirm it within five trading days. Counts cover the 25 signals in pillars A to E. Cadence: the full check runs after the US close (23:00 UTC); an overnight watch before the open (13:00 UTC) alerts only on moves or facts that would flip a signal or settle a concern, and writes an event rather than a row. Revised 2026-12-11: E2 is the Google News RSS pace of 'AI bubble' items over seven days relative to the Sep 15 baseline of 13.7 a day. E3 counts a tracker as deteriorating when its own reading today is above its reading five rows earlier by more than 3 points (the two scores) or 10 percentage points (Polymarket's June 2027 market). Both read Not scored when their feeds fail, and neither set of thresholds is calibrated. F5 is a yield-spread proxy for the policy path, not a meeting-by-meeting probability. Every signal records its basis (opened, carried, snippet or none) and the date of its observation, and the run skips US market holidays. Revised 2026-12-11, second part, after two outside reviews of the analysis. Breadth: Stage 3 needs two of its six signals red, and Stage 4 needs B1 red or B2 and B4 both red; a single red sets a revenue-stress or capex-stress flag, as a single credit red already set credit stress. Age limits: every signal has a maximum age in trading days (max_age in this file; null for a reading that holds until an event reverses it). A reading older than its limit keeps its color, is marked unconfirmed, does not count toward a stage and still sets its stress flag. A6 counts rout days over the last five sessions and falls back only when those sessions hold none. E2 changes color on two consecutive readings beyond a threshold. Every run searches for evidence against deflation and reports it in its own section of the brief. B1's reading ends with the five hyperscalers' free cash flow after capex, computed from SEC data (data/fcf.json), as context that sets no color."
   },
   "reviews": [
     {
@@ -772,7 +811,7 @@
     },
     {
       "date": "2026-12-11",
-      "t": "E2 and E3 redefined on the feeds actually read; only an opened source can change a color; checker runs before every publish"
+      "t": "E2 and E3 redefined on the feeds actually read; only an opened source can change a color; checker runs before every publish; Stages 3 and 4 need breadth, readings have age limits, A6 and E2 steadied"
     }
   ]
 }

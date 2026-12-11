@@ -256,6 +256,10 @@ test('6 optional fields: coverage line, basis marks, as_of, snippet events, meth
   ids.forEach((id, i) => { latest.signals[id] = { c: 'G', v: 'reading ' + id, basis: i < 3 ? 'carried' : i < 5 ? 'snippet' : i < 6 ? 'none' : 'opened' }; });
   latest.signals[ids[0]].as_of = '2026-11-05';
   latest.signals[ids[7]].c = 'N';                                          // opened, but not scored
+  // the Dec 11 flags: a red too narrow to move the stage, and a red past its age limit
+  Object.assign(latest, { credit_stress: true, revenue_stress: true, capex_stress: false });
+  Object.assign(latest.signals.C1, { c: 'R', stale: true, as_of: '2026-10-15' });
+  latest.signals.D1.c = 'R';
   fw.method_note = 'Method note text.';
   fw.evidence = { rule: 'Evidence rule text.' };
   const events = [
@@ -269,6 +273,11 @@ test('6 optional fields: coverage line, basis marks, as_of, snippet events, meth
   eq(countOf(score, '<span class="mark">carried</span>'), 3, 'carried marks');
   eq(countOf(score, '<span class="mark">lead, not opened</span>'), 2, 'lead marks');
   eq(countOf(score, 'as of Nov 5'), 1, 'as_of notes');
+  has(a, 'now-body', 'Revenue stress</span> one revenue signal is red. Stage 3 needs two.');
+  has(a, 'now-body', 'Credit stress</span> in the leveraged layer');
+  has(a, 'now-body', 'Unconfirmed since Oct 15: the reading is past its age limit.');
+  hasNot(a, 'now-body', 'Capex stress');
+  eq(countOf(score, 'unconfirmed: past its age limit'), 1, 'age marks');
   eq(countOf(a.els.log.innerHTML, 'lead, not opened'), 1, 'lead marks in the event log');
   has(a, 'log', '<a href="docs/x.md">source</a>');
   ok(a.els['framework-body'].innerHTML.startsWith('<p>Method note text.</p>'), 'method note should be the first paragraph');

@@ -90,6 +90,24 @@
     else { mem.rowTries=0; rows = !beat && !!due && mem.tick%5===0; }                          // no heartbeat to go by: look every ten minutes while a scoring is due
     return {rows, events};
   }
-  const api={daily,overnight,headerHTML,stripHTML,throughHTML,fmtDate,plan,ovnKey};
+  // The stress flags beside the stage: a red that is real but too narrow, or too old, to move the stage.
+  const STRESS=[
+    ['credit_stress','Credit stress',['C1','C4','C5'],'in the leveraged layer: a credit signal is red, but not broadly, freshly or verifiably enough for Stage 5.'],
+    ['revenue_stress','Revenue stress',['D1','D3','B3','G2','G3','G4'],'one revenue signal is red. Stage 3 needs two.'],
+    ['capex_stress','Capex stress',['B2','B4'],'a pause or a supply-chain signal is red. Stage 4 needs both, or a hyperscaler cutting its guidance.'],
+  ];
+  const fmtDay=(iso)=>new Date(iso+'T12:00:00Z').toLocaleDateString('en-US',{month:'short',day:'numeric',timeZone:'UTC'});
+  function stressHTML(row){
+    const sig=(row&&row.signals&&typeof row.signals==='object')?row.signals:{};
+    return STRESS.filter(f=>row&&row[f[0]]===true).map(f=>{
+      const reds=f[2].map(k=>sig[k]).filter(s=>s&&s.c==='R');
+      const old=reds.length>0&&reds.every(s=>s.stale===true);
+      const since=old?reds.map(s=>String(s.as_of||'')).filter(d=>/^\d{4}-\d{2}-\d{2}$/.test(d)).sort().pop():null;
+      const note=old?` Unconfirmed${since?' since '+esc(fmtDay(since)):''}: the reading is past its age limit.`:'';
+      return `<p class="small" style="margin-top:-6px"><span class="chip r">${f[1]}</span> ${f[3]}${note}</p>`;
+    }).join('');
+  }
+
+  const api={daily,overnight,headerHTML,stripHTML,throughHTML,fmtDate,plan,ovnKey,stressHTML};
   if(typeof module!=='undefined'&&module.exports) module.exports=api; else root.AIBW=api;
 })(typeof window!=='undefined'?window:globalThis);

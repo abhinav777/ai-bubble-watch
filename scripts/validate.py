@@ -20,7 +20,8 @@ ROOT = os.environ.get('ABW_ROOT') or os.path.dirname(os.path.dirname(os.path.abs
 STRICT_FROM = '2026-12-11'      # rows and events dated on or after this follow the Dec 11 rules
 RETIRED_TRACKER = ('boomorbubble', '2026-12-11')   # its publisher retired it; rows from this date leave it out
 CUT_FROM = '2026-12-11'         # from this date the daily check writes read_parts on its row and h and dir on its events
-STAGE_RULES_FROM = '2026-11-11'  # stage rule in its current form
+BREADTH_FROM = '2026-12-11'     # from this date: Stages 3 and 4 need breadth, readings have age limits, A6 and E2 are steadier
+STAGE_RULES_FROM = '2026-11-11'  # the stage rule as it stood until BREADTH_FROM
 HYSTERESIS_FROM = '2026-11-09'   # first row whose previous row was also scored under the Nov 6 rules
 ALL34_FROM = '2026-11-06'
 G_FROM = '2026-09-25'
@@ -170,6 +171,54 @@ def mech_stage(sig):
     return s
 
 
+STAGE3 = ('D1', 'D3', 'B3', 'G2', 'G3', 'G4')
+
+
+def staged(sig, stale):
+    """Stage 0 to 4 and the stress flags under the Dec 11 rule. A red past its age limit does not count toward a stage,
+    but it still sets its stress flag: an old red is shown as unconfirmed, not as gone."""
+    c = lambda k: sig.get(k, {}).get('c')  # noqa: E731
+    fresh = lambda k: c(k) == 'R' and k not in stale  # noqa: E731
+    s = 0
+    if any(fresh(k) for k in sig if k[0] == 'A'):
+        s = 1
+    if any(fresh(k) for k in ('D2', 'E4', 'G1')):
+        s = 2
+    three = sum(1 for k in STAGE3 if fresh(k)) >= 2
+    if three:
+        s = 3
+    four = fresh('B1') or (fresh('B2') and fresh('B4'))
+    if four:
+        s = 4
+    return s, {'revenue_stress': not three and any(c(k) == 'R' for k in STAGE3),
+               'capex_stress': not four and (c('B2') == 'R' or c('B4') == 'R')}
+
+
+def a6_color(rows, prev_color, sessions_between):
+    """A6 from the stored closes: rout days in the last five sessions, held until the window is clean. None when it cannot be told."""
+    sess = []
+    for x in rows:
+        m, cd = x.get('market') or {}, x.get('close_date') or x.get('date')
+        if isinstance(m.get('nvda'), (int, float)) and isinstance(m.get('sox'), (int, float)) and m['nvda'] > 0 and m['sox'] > 0 and is_date(cd):
+            if sess and sess[-1][0] == cd:
+                sess[-1] = (cd, m['nvda'], m['sox'])
+            elif not sess or cd > sess[-1][0]:
+                sess.append((cd, m['nvda'], m['sox']))
+    sess = sess[-6:]
+    if len(sess) < 6:
+        return None
+    moves = []
+    for (d0, n0, s0), (d1, n1, s1) in zip(sess, sess[1:]):
+        if sessions_between(d0, d1) != 1:
+            return None  # a session is missing from the history, so a two-day move would pass for one
+        moves.append((100 * (n1 / n0 - 1), 100 * (s1 / s0 - 1)))
+    if any(abs(n + 5) < 0.05 or abs(n + 10) < 0.05 or abs(s + 5) < 0.05 or abs(s + 8) < 0.05 for n, s in moves):
+        return None  # on the line: rounding decides
+    rout = sum(1 for n, s in moves if n <= -5 or s <= -5)
+    raw = 2 if rout >= 2 or any(n <= -10 or s <= -8 for n, s in moves) else (1 if rout else 0)
+    return COL[raw if raw == 0 or prev_color not in SEV else max(raw, SEV[prev_color])]
+
+
 def main():
     fw = load('framework.json')
     runs = load('runs.json')
@@ -190,6 +239,10 @@ def main():
         for k in ('id', 'name', 'g', 'y', 'r'):
             if not isinstance(s.get(k), str) or not s[k]:
                 err(f"framework.json: signal {s.get('id')} lacks '{k}'")
+        age = s.get('max_age', 0)
+        if 'max_age' not in s or not (age is None or (isinstance(age, int) and not isinstance(age, bool) and age > 0)):
+            err(f"framework.json: signal {s.get('id')} needs 'max_age': a number of trading days, or null for a reading that holds until an event reverses it")
+    max_age = {s.get('id'): s.get('max_age') for p in fw.get('pillars', []) for s in p.get('signals', [])}
     holidays = fw.get('market_holidays', [])
     if not isinstance(holidays, list) or not all(is_date(h) for h in holidays):
         err('framework.json: market_holidays must be a list of YYYY-MM-DD dates')
@@ -212,6 +265,14 @@ def main():
 
     def trading_day(d):
         return datetime.date.fromisoformat(d).weekday() < 5 and d not in holidays
+
+    def sessions_between(a, b):
+        """Trading days after a, up to and including b."""
+        x, end, n = datetime.date.fromisoformat(a), datetime.date.fromisoformat(b), 0
+        while x < end:
+            x += datetime.timedelta(days=1)
+            n += trading_day(x.isoformat())
+        return n
 
     # --------------------------------------------------------------------- runs
     if not isinstance(runs, list) or not runs:
@@ -237,6 +298,8 @@ def main():
         need = ['as_of', 'stage', 'reds', 'yellows', 'greens', 'amplifier', 'read', 'changed', 'market']
         if d >= ALL34_FROM:
             need += ['close_date', 'stage_label', 'circularity', 'trackers', 'top', 'sources', 'brief', 'credit_stress']
+        if d >= BREADTH_FROM:
+            need += ['revenue_stress', 'capex_stress']
         for k in need:
             if k not in r:
                 err(f"{tag}: missing '{k}'")
@@ -257,6 +320,10 @@ def main():
                 seen_close[cd] = d
         if r.get('brief') and not os.path.exists(os.path.join(ROOT, r['brief'])):
             err(f"{tag}: brief file {r['brief']} does not exist")
+        elif r.get('brief') and d >= BREADTH_FROM and not str(r['brief']).startswith(('http://', 'https://')):
+            with open(os.path.join(ROOT, r['brief'])) as f:
+                if not any(line.startswith('## Evidence against deflation') for line in f):
+                    err(f"{tag}: {r['brief']} has no '## Evidence against deflation' section; every run looks for evidence against the thesis and reports it, found or not")
 
         # which signals this row must carry
         if d >= ALL34_FROM:
@@ -290,6 +357,22 @@ def main():
                 if prev and k in prev.get('signals', {}) and prev['signals'][k].get('c') != c and b != 'opened' and c != 'N':
                     err(f"{tag} {k}: color changed {prev['signals'][k].get('c')} to {c} on basis {b!r}; only an opened source may change a color")
 
+        # age limits: a reading older than its signal allows keeps its color and is marked, and the mark must be right
+        stale = set()
+        if d >= BREADTH_FROM:
+            upto = cd if is_date(cd) and cd <= d else d
+            for k, s in sig.items():
+                if not isinstance(s, dict):
+                    continue
+                lim, seen = max_age.get(k), s.get('as_of')
+                if s.get('c') in ('R', 'Y', 'G') and lim is not None and is_date(seen) and seen <= upto and sessions_between(seen, upto) > lim:
+                    stale.add(k)
+                if 'stale' in s and not isinstance(s['stale'], bool):
+                    err(f"{tag} {k}: 'stale' must be true or false")
+                elif bool(s.get('stale')) != (k in stale):
+                    age = sessions_between(seen, upto) if is_date(seen) and seen <= upto else '?'
+                    err(f"{tag} {k}: observed {seen}, {age} trading days before {upto}, age limit {lim}: 'stale' must be {'true' if k in stale else 'absent or false'}")
+
         col = lambda k: sig.get(k, {}).get('c')  # noqa: E731
         cnt = {x: sum(1 for k in sig if k[0] in 'ABCDE' and col(k) == x) for x in 'RYGN'}
         if (cnt['R'], cnt['Y'], cnt['G']) != (r.get('reds'), r.get('yellows'), r.get('greens')):
@@ -308,7 +391,7 @@ def main():
                 (err if d >= ALL34_FROM else warn)(f"{tag}: circularity is {r.get('circularity')} but pillar G gives {circ}")
 
         if d >= STAGE_RULES_FROM:
-            ms = mech_stage(sig)
+            ms, flags = staged(sig, stale) if d >= BREADTH_FROM else (mech_stage(sig), {})
             c_reds = sum(1 for k in ('C1', 'C3', 'C4', 'C5') if col(k) == 'R')
             if r.get('stage') == 5:
                 if c_reds < 2 and col('C3') != 'R' and col('C5') != 'R':
@@ -318,6 +401,9 @@ def main():
             cs = r.get('stage') != 5 and any(col(k) == 'R' for k in ('C1', 'C4', 'C5'))
             if bool(r.get('credit_stress')) != cs:
                 (err if strict else warn)(f"{tag}: credit_stress is {r.get('credit_stress')} but C1, C4, C5 and the stage give {cs}")
+            for name, want_flag in flags.items():
+                if r.get(name) is not want_flag:
+                    err(f"{tag}: {name} is {r.get(name)!r} but the colors give {str(want_flag).lower()} (one red sets the flag; the stage itself needs breadth)")
 
         # the 'changed' list against the previous row (pillar F was listed until the Nov 6 revision)
         if prev and isinstance(r.get('changed'), list):
@@ -351,8 +437,19 @@ def main():
                     err(f'{tag} E2: Not scored, so market.e2_ratio must be null')
             elif not isinstance(ratio, (int, float)):
                 err(f'{tag} E2: market.e2_ratio is required when E2 is scored')
-            elif col('E2') != COL[band(ratio, 1.5, 3)]:
-                err(f"{tag} E2: ratio {ratio} gives {COL[band(ratio, 1.5, 3)]}, row has {col('E2')}")
+            else:
+                b0, pr, pc = band(ratio, 1.5, 3), pm.get('e2_ratio'), (prev or {}).get('signals', {}).get('E2', {}).get('c')
+                if d >= BREADTH_FROM and isinstance(pr, (int, float)) and pc in SEV:
+                    b1 = band(pr, 1.5, 3)
+                    want_c = COL[max(min(b0, b1), min(SEV[pc], max(b0, b1)))]  # two closes beyond a line move the color
+                    if col('E2') != want_c:
+                        err(f"{tag} E2: ratio {ratio} today and {pr} in the previous row, previous color {pc}: expected {want_c}, row has {col('E2')}")
+                elif col('E2') != COL[b0]:
+                    err(f"{tag} E2: ratio {ratio} gives {COL[b0]}, row has {col('E2')}")
+            if d >= BREADTH_FROM and prev and col('A6') in SEV:
+                want_c = a6_color(runs[:n + 1], prev.get('signals', {}).get('A6', {}).get('c'), sessions_between)
+                if want_c and col('A6') != want_c:
+                    err(f"{tag} A6: the stored NVDA and SOX closes of the last five sessions, with the previous color {prev.get('signals', {}).get('A6', {}).get('c')}, give {want_c}; row has {col('A6')}")
             if n >= 5:
                 t, t5 = r.get('trackers') or {}, runs[n - 5].get('trackers') or {}
                 read = worse = 0
@@ -470,6 +567,22 @@ def main():
         if not isinstance(side, dict):
             err('extra/events-extra.json: must be an object')
 
+    # ------------------------------------------------- cash flow after capex (written by scripts/fcf.py)
+    fcf_path = os.path.join(ROOT, 'data', 'fcf.json')
+    if os.path.exists(fcf_path):
+        try:
+            with open(fcf_path) as f:
+                fcf = json.load(f)
+            num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)  # noqa: E731
+            rows_ok = isinstance(fcf.get('companies'), list) and len(fcf['companies']) == 5 and all(
+                isinstance(c, dict) and c.get('name') and is_date(c.get('period_end')) and num(c.get('fcf')) and num(c.get('capex')) and num(c.get('cash_from_operations'))
+                and abs(c['cash_from_operations'] - c['capex'] - c['fcf']) < 0.21 and all(ok_url(u) and str(u).startswith('https://data.sec.gov/') for u in c.get('sources') or [None])
+                for c in fcf['companies'])
+            if not is_date(fcf.get('fetched')) or not rows_ok or not num((fcf.get('total') or {}).get('fcf')):
+                err('fcf.json: not in the shape scripts/fcf.py writes (five companies, each with period_end, cash_from_operations, capex, fcf and SEC sources); do not edit it by hand, run python3 scripts/fcf.py --force')
+        except ValueError:
+            err('fcf.json: not valid JSON; run python3 scripts/fcf.py --force')
+
     # ------------------------------------------------------------------- status
     if not isinstance(status, dict) or not isinstance(status.get('daily'), dict):
         err("status.json: needs a 'daily' object")
@@ -480,10 +593,11 @@ def main():
                 err(f'status.json: {part}.last_run_utc must look like 2026-12-11T23:05:00Z')
 
 
-main()
-for w in warns:
-    print('WARN: ' + w)
-for e in errors:
-    print('ERROR: ' + e)
-print(f"{stats['rows']} rows and {stats['levels']} level readings checked: {len(errors)} error(s), {len(warns)} warning(s)")
-sys.exit(1 if errors else 0)
+if __name__ == '__main__':  # the tests import this file for its helpers
+    main()
+    for w in warns:
+        print('WARN: ' + w)
+    for e in errors:
+        print('ERROR: ' + e)
+    print(f"{stats['rows']} rows and {stats['levels']} level readings checked: {len(errors)} error(s), {len(warns)} warning(s)")
+    sys.exit(1 if errors else 0)

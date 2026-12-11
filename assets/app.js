@@ -79,7 +79,7 @@
     const top = list(latest.top);
     const nowHtml = `
     <p class="lead">Stage ${num(latest.stage)} of 5: ${esc(latest.stage_label||stageName(stage))}.</p>
-    ${latest.credit_stress?`<p class="small" style="margin-top:-6px"><span class="chip r">Credit stress</span> in the leveraged layer: a credit signal is red, but not broadly, freshly or verifiably enough for Stage 5.</p>`:''}
+    ${AIBW.stressHTML(latest)}
     <div class="now-grid">
       <div class="kpi"><div class="k">Stage</div><div class="v ${stageClass}">${num(latest.stage)}</div><div class="s">${esc(stageName(stage))}</div></div>
       <div class="kpi"><div class="k">Signals, A to E</div><div class="v"><span class="r">${num(latest.reds)}</span> <span style="color:var(--muted);font-size:18px">red</span> <span class="y">${num(latest.yellows)}</span> <span style="color:var(--muted);font-size:18px">yellow</span></div><div class="s">${num(latest.greens)} green of ${nAE}</div></div>
@@ -139,6 +139,7 @@
         let marks='';
         if(cur && cur.basis==='carried') marks += `<span class="mark">carried</span>`;
         if(cur && cur.basis==='snippet') marks += `<span class="mark">lead, not opened</span>`;
+        if(cur && cur.stale===true) marks += `<span class="mark hot">unconfirmed: past its age limit</span>`;
         if(was && cur && was.c!==cur.c) marks += `<span class="mark hot">vs baseline ${esc(was.c)}&rarr;${esc(cur.c)}</span>`;
         if(pv && cur && pv.c!==cur.c) marks += `<span class="mark hot">vs prev ${esc(pv.c)}&rarr;${esc(cur.c)}</span>`;
         const asOf = (cur && cur.as_of) ? `<div class="small">as of ${esc(fmtShort(cur.as_of))}</div>` : '';

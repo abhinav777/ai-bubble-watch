@@ -45,6 +45,7 @@ The full rules are in [docs/routine-prompt.md](docs/routine-prompt.md), which is
 - `docs/`: the framework document, the two prompts, the changelog and periodic retrospectives.
 - `scripts/validate.py`, `scripts/split_read.py`, `tests/`, `.github/workflows/validate.yml`: the checker, the cutter for the daily read, their tests and the dashboard tests.
 - `scripts/changelog_md.py`: writes `docs/CHANGELOG.md` from the changelog array in `data/framework.json`.
+- `scripts/fcf.py`: writes `data/fcf.json`, the five hyperscalers' free cash flow after capex over the last four reported quarters, from the tagged cash-flow lines in their SEC filings. Context for signal B1; it sets no color.
 - `scripts/sec_text.py`: the reader the runs use to print the passages of an SEC filing. To use it yourself, set `SEC_USER_AGENT` to your own name and contact address first, as SEC asks of automated readers.
 
 ## Run it yourself
@@ -62,6 +63,7 @@ python3 scripts/validate.py
 python3 tests/validate_test.py
 python3 tests/sec_text_test.py
 python3 tests/docs_sync_test.py
+python3 tests/fcf_test.py
 for f in tests/*.test.js; do node "$f"; done
 ```
 

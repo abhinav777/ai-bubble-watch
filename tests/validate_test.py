@@ -27,7 +27,11 @@ def run(files, spec=None):
     try:
         for d in ('data', 'briefs', 'docs'):
             shutil.copytree(os.path.join(ROOT, d), os.path.join(tmp, d))
-        for name, obj in files.items():
+        for name, obj in dict({BRIEF: BRIEF_TEXT}, **files).items():
+            if isinstance(obj, str):  # a text file, addressed from the repository root
+                with open(os.path.join(tmp, name), 'w') as f:
+                    f.write(obj)
+                continue
             with open(os.path.join(tmp, 'data', name), 'w') as f:
                 json.dump(obj, f)
         env = dict(os.environ, ABW_ROOT=tmp)
@@ -59,6 +63,53 @@ def next_trading_day(after):
 
 
 DAY = max(next_trading_day(load('runs.json')[-1]['date']), '2026-12-11')  # the synthetic row's date
+BRIEF = os.path.join('briefs', DAY + '.md')
+BRIEF_TEXT = '## AI Bubble Check\n\n## Evidence against deflation\nNone found. Searched: supplier results, capex guidance.\n'
+sys.path.insert(0, os.path.join(ROOT, 'scripts'))
+import validate as V  # noqa: E402  (only for the base row: the cases below state their own expectations)
+HOLIDAYS = set(load('framework.json').get('market_holidays', []))
+STAGE3 = ('D1', 'D3', 'B3', 'G2', 'G3', 'G4')
+
+
+def sessions_between(a, b):
+    x, end, n = datetime.date.fromisoformat(a), datetime.date.fromisoformat(b), 0
+    while x < end:
+        x += datetime.timedelta(days=1)
+        n += x.weekday() < 5 and x.isoformat() not in HOLIDAYS
+    return n
+
+
+def sessions_back(n):
+    """The date n trading days before the synthetic row."""
+    x = datetime.date.fromisoformat(DAY)
+    while n:
+        x -= datetime.timedelta(days=1)
+        n -= x.weekday() < 5 and x.isoformat() not in HOLIDAYS
+    return x.isoformat()
+
+
+def restage(row):
+    """Stage and stress flags as the Dec 11 rule gives them for the row's colors."""
+    c = lambda k: row['signals'][k]['c']  # noqa: E731
+    fresh = lambda k: c(k) == 'R' and not row['signals'][k].get('stale')  # noqa: E731
+    s = 1 if any(fresh(k) for k in row['signals'] if k[0] == 'A') else 0
+    s = 2 if any(fresh(k) for k in ('D2', 'E4', 'G1')) else s
+    three = sum(1 for k in STAGE3 if fresh(k)) >= 2
+    four = fresh('B1') or (fresh('B2') and fresh('B4'))
+    row.update(stage=4 if four else 3 if three else s,
+               revenue_stress=not three and any(c(k) == 'R' for k in STAGE3),
+               capex_stress=not four and (c('B2') == 'R' or c('B4') == 'R'),
+               credit_stress=any(c(k) == 'R' for k in ('C1', 'C4', 'C5')))
+
+
+def paint(row, runs, **colors):
+    """Give signals these colors on opened sources, then make the changed list, counts, stage and flags follow."""
+    prev = runs[-2]['signals']
+    for k, c in colors.items():
+        row['signals'][k].update(c=c, basis='opened')
+    row['changed'] = [{'signal': k, 'from': prev[k]['c'], 'to': s['c']} for k, s in row['signals'].items() if k[0] != 'F' and k in prev and prev[k]['c'] != s['c']]
+    recount(row)
+    restage(row)
 
 
 def base():
@@ -75,14 +126,19 @@ def base():
     row['trackers'].pop('boomorbubble', None)      # retired by its publisher: rows from Dec 11 leave it out
     for t in row['trackers'].values():
         t['carried'] = False
-    # make E2 and E3 green and consistent with their numbers, whatever the last real row said
-    for k, c in (('E2', 'G'), ('E3', 'G')):
+    row['brief'] = BRIEF
+    # make E2, E3 and A6 consistent with their numbers, whatever the last real row said
+    pr = last['market'].get('e2_ratio')
+    ratio = pr if isinstance(pr, (int, float)) else 1.1  # the same band two rows running, so the two-close rule gives that band
+    a6 = V.a6_color(runs + [row], last['signals']['A6']['c'], sessions_between) or row['signals']['A6']['c']
+    for k, c in (('E2', V.COL[V.band(ratio, 1.5, 3)]), ('E3', 'G'), ('A6', a6)):
         old = row['signals'][k]['c']
         if old != c:
             row['signals'][k].update(c=c, basis='opened')
             row['changed'].append({'signal': k, 'from': old, 'to': c})
-    row['market']['e2_ratio'] = 1.1
+    row['market']['e2_ratio'] = ratio
     recount(row)
+    restage(row)
     return runs + [row], events
 
 
@@ -99,12 +155,14 @@ def report(name, ok, expect, code, out):
         print('     ' + '\n     '.join(l for l in out.splitlines() if l.startswith(('ERROR', 'REFUSED')))[:1500])
 
 
-def case(name, expect, mutate, also=(), absent=(), side=None):
+def case(name, expect, mutate, also=(), absent=(), side=None, brief=None):
     """expect: text of the ERROR the checker must print, or None for a pass. also / absent: text that must / must not be printed.
     side: a function that edits the default layout's side file of reads before the check."""
     runs, events = base()
     mutate(runs[-1], runs, events)
     files = {'runs.json': runs, 'events.json': events}
+    if brief is not None:
+        files[BRIEF] = brief
     if side:
         reads = load(os.path.join('extra', 'reads.json'))
         side(reads)
@@ -158,11 +216,117 @@ case('a color changed on an unopened lead', 'only an opened source may change a 
 case('a color change left out of the changed list', "'changed' lists",
      lambda row, *_: (flip(row, 'D5', 'R' if row['signals']['D5']['c'] != 'R' else 'Y', 'opened'), row['changed'].pop()))
 case('a stage the colors do not give', 'but the colors give Stage', lambda row, *_: row.update(stage=(row['stage'] + 1) % 5))
+
+
+# ---- the Dec 11 revision: breadth for Stages 3 and 4, age limits, A6 on five sessions, E2 on two closes, the counter-evidence section
+CALM = dict(B1='G', B2='G', B4='G', D1='Y', D3='G', B3='G', G2='Y', G3='Y', G4='Y')  # nothing red in the Stage 3 and 4 tests
+
+
+def expect_row(**want):
+    def check(row):
+        bad = {k: row.get(k) for k, v in want.items() if row.get(k) != v}
+        assert not bad, 'the test itself is wrong: %s, wanted %s' % (bad, want)
+    return check
+
+
+def painted(then=None, **colors):
+    def m(row, runs, events):
+        paint(row, runs, **dict(CALM, **colors))
+        if then:
+            then(row)
+    return m
+
+
+def aged(k, sessions, mark):
+    """Give signal k an observation `sessions` trading days old, with or without the stale mark."""
+    def m(row):
+        row['signals'][k]['as_of'] = sessions_back(sessions)
+        row['signals'][k].pop('stale', None)
+        if mark:
+            row['signals'][k]['stale'] = True
+        restage(row)
+    return m
+
+
+case('one revenue red is stress, not Stage 3', None, painted(D1='R', then=expect_row(revenue_stress=True, capex_stress=False)))
+case('one revenue red scored as Stage 3', 'but the colors give Stage', painted(D1='R', then=lambda row: row.update(stage=3)))
+case('two revenue reds make Stage 3', None, painted(D1='R', D3='R', then=expect_row(stage=3, revenue_stress=False)))
+case('a revenue-stress flag the colors do not give', 'revenue_stress is True but the colors give false',
+     painted(D1='R', D3='R', then=lambda row: row.update(revenue_stress=True)))
+case('one paused project is stress, not Stage 4', None, painted(B2='R', then=expect_row(capex_stress=True)))
+case('one paused project scored as Stage 4', 'but the colors give Stage', painted(B2='R', then=lambda row: row.update(stage=4)))
+case('a pause with falling supply-chain orders makes Stage 4', None, painted(B2='R', B4='R', then=expect_row(stage=4, capex_stress=False)))
+case('a hyperscaler cut alone makes Stage 4', None, painted(B1='R', then=expect_row(stage=4)))
+case('a row without the stress flags', "missing 'capex_stress'", lambda row, *_: row.pop('capex_stress'))
+case('a reading past its age limit without the mark', "age limit 10: 'stale' must be true", painted(then=aged('C2', 11, False)))
+case('a reading past its age limit with the mark passes', None, painted(then=aged('C2', 11, True)))
+case('a reading at its age limit is not stale', "'stale' must be absent or false", painted(then=aged('C2', 10, True)))
+case('a reading that holds until reversed never ages out', "'stale' must be absent or false", painted(B2='R', then=aged('B2', 200, True)))
+case('an old red does not count toward a stage but keeps its flag', None,
+     painted(D3='R', B3='R', then=lambda row: (aged('B3', 80, True)(row), expect_row(stage=row['stage'], revenue_stress=True)(row), expect_row(stage=min(row['stage'], 2))(row))))
+case('an old red counted toward Stage 3', 'but the colors give Stage',
+     painted(D3='R', B3='R', then=lambda row: (aged('B3', 80, True)(row), row.update(stage=3, revenue_stress=False))))
+case('a brief without the counter-evidence section', "has no '## Evidence against deflation' section", lambda row, *_: None, brief='## AI Bubble Check\n')
+
+
+def a6_wrong(row, runs, events):
+    want = V.a6_color(runs, runs[-2]['signals']['A6']['c'], sessions_between)
+    assert want, 'the stored closes do not settle A6, so this case proves nothing'
+    paint(row, runs, A6='G' if want != 'G' else 'R')
+
+
+case('an A6 color that ignores the stored closes', 'A6: the stored NVDA and SOX closes', a6_wrong)
+
+
+def a6_window():
+    """The rule itself, on made-up closes: (date, NVDA, SOX), one row a session."""
+    days = ['2026-12-01', '2026-12-02', '2026-12-03', '2026-12-04', '2026-12-07', '2026-12-08', '2026-12-09', '2026-12-10']
+    def color(nvda, prev, sox=None):
+        rows = [{'close_date': d, 'market': {'nvda': n, 'sox': s}} for d, n, s in zip(days, nvda, sox or [100] * len(nvda))]
+        return V.a6_color(rows, prev, sessions_between)
+    flat = [100, 100, 100, 100, 100, 100]
+    return [('no rout day in five sessions is green, whatever came before', color(flat, 'R'), 'G'),
+            ('one 5% day is yellow', color([100, 100, 100, 100, 100, 94], 'G'), 'Y'),
+            ('two 5% days are red', color([100, 94, 94, 94, 88, 88], 'G'), 'R'),
+            ('one 10% day is red', color([100, 100, 100, 100, 100, 89], 'G'), 'R'),
+            ('an 8% day in the index is red', color(flat, 'G', sox=[100, 100, 100, 100, 100, 91.5]), 'R'),
+            ('red holds while one rout day is still in the window', color([100, 94, 94, 94, 94, 94], 'R'), 'R'),
+            ('yellow after green needs no hold', color([100, 94, 94, 94, 94, 94], 'G'), 'Y'),
+            ('a rout day six sessions back has left the window', color([100, 94, 94, 94, 94, 94, 94], 'R'), 'G'),
+            ('a missing session leaves it undecided', V.a6_color([{'close_date': d, 'market': {'nvda': 100, 'sox': 100}} for d in days[:3] + days[4:]], 'G', sessions_between), None),
+            ('fewer than six closes leave it undecided', color([100, 100, 100], 'G'), None)]
+
+
+for name, got, want in a6_window():
+    report('A6: ' + name, got == want, want, 0, 'got %r' % (got,))
+
+
+def e2_two_closes(agree):
+    """Today's ratio sits in a different band from the previous row's: the color may move only as the two-close rule says."""
+    def m(row, runs, events):
+        prev = runs[-2]
+        pc = prev['signals']['E2']['c']
+        assert pc in V.SEV, 'the previous row has no E2 color, so this case proves nothing'
+        if not isinstance(prev['market'].get('e2_ratio'), (int, float)):
+            prev['market']['e2_ratio'] = {'G': 1.0, 'Y': 2.0, 'R': 4.0}[pc]
+        b1 = V.band(prev['market']['e2_ratio'], 1.5, 3)
+        today = 2.0 if b1 == 0 else 1.0
+        b0 = V.band(today, 1.5, 3)
+        want = V.COL[max(min(b0, b1), min(V.SEV[pc], max(b0, b1)))]
+        wrong = next(c for c in 'GYR' if c != want)
+        row['market']['e2_ratio'] = today
+        paint(row, runs, E2=want if agree else wrong)
+    return m
+
+
+case('E2 after one reading in a new band keeps to the two-close rule', None, e2_two_closes(True))
+case('E2 moved on a single reading', 'in the previous row, previous color', e2_two_closes(False))
 case('an amplifier the macro pillar does not give', 'amplifier is',
      lambda row, *_: row.update(amplifier='LOW' if row['amplifier'] != 'LOW' else 'HIGH'))
 case('a VIX color that ignores the stored VIX', 'expected',
      lambda row, *_: (row['market'].update(vix=12.0), row['signals']['A5'].update(c='R'), recount(row)))
-case('an E2 color that ignores its ratio', 'E2: ratio', lambda row, *_: row['market'].update(e2_ratio=4.2))
+case('an E2 color that ignores its ratio', 'E2: ratio',
+     lambda row, runs, _e: (runs[-2]['market'].pop('e2_ratio', None), row['signals']['E2'].update(c='G'), paint(row, runs), row['market'].update(e2_ratio=4.2)))
 case('Not scored outside the allowed signals', 'Not scored is allowed only',
      lambda row, *_: (row['signals']['B1'].update(c='N', basis='none'), recount(row)))
 case('a close on a market holiday', 'is not a US trading day', lambda row, *_: row.update(close_date='2026-11-26'))

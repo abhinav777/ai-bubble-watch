@@ -1,0 +1,107 @@
+{
+  "fetched": "2026-12-11",
+  "unit": "USD bn",
+  "definition": "Cash from operations minus purchases of property and equipment over the last four reported quarters, in billions of US dollars, from the tagged cash-flow lines of each company's 10-Q and 10-K at SEC. Finance leases and proceeds from equipment sales are left out, so a company's own \"free cash flow\" may differ.",
+  "companies": [
+    {
+      "name": "Microsoft",
+      "cik": "0000789019",
+      "period_end": "2026-09-30",
+      "cash_from_operations": 195.9,
+      "capex": 135.9,
+      "fcf": 60.0,
+      "year_earlier": {
+        "period_end": "2025-09-30",
+        "cash_from_operations": 147.0,
+        "capex": 69.0,
+        "fcf": 78.0
+      },
+      "sources": [
+        "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+        "https://data.sec.gov/api/xbrl/companyconcept/CIK0000789019/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json"
+      ]
+    },
+    {
+      "name": "Alphabet",
+      "cik": "0001652044",
+      "period_end": "2026-09-30",
+      "cash_from_operations": 179.6,
+      "capex": 159.8,
+      "fcf": 19.7,
+      "year_earlier": {
+        "period_end": "2025-09-30",
+        "cash_from_operations": 151.4,
+        "capex": 77.9,
+        "fcf": 73.6
+      },
+      "sources": [
+        "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+        "https://data.sec.gov/api/xbrl/companyconcept/CIK0001652044/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json"
+      ]
+    },
+    {
+      "name": "Amazon",
+      "cik": "0001018724",
+      "period_end": "2026-09-30",
+      "cash_from_operations": 168.3,
+      "capex": 215.2,
+      "fcf": -46.9,
+      "year_earlier": {
+        "period_end": "2025-09-30",
+        "cash_from_operations": 130.7,
+        "capex": 120.1,
+        "fcf": 10.6
+      },
+      "sources": [
+        "https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+        "https://data.sec.gov/api/xbrl/companyconcept/CIK0001018724/us-gaap/PaymentsToAcquireProductiveAssets.json"
+      ]
+    },
+    {
+      "name": "Meta",
+      "cik": "0001326801",
+      "period_end": "2026-09-30",
+      "cash_from_operations": 133.1,
+      "capex": 104.4,
+      "fcf": 28.6,
+      "year_earlier": {
+        "period_end": "2025-09-30",
+        "cash_from_operations": 107.6,
+        "capex": 62.7,
+        "fcf": 44.8
+      },
+      "sources": [
+        "https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+        "https://data.sec.gov/api/xbrl/companyconcept/CIK0001326801/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json"
+      ]
+    },
+    {
+      "name": "Oracle",
+      "cik": "0001341439",
+      "period_end": "2026-08-31",
+      "cash_from_operations": 46.9,
+      "capex": 75.7,
+      "fcf": -28.7,
+      "year_earlier": {
+        "period_end": "2025-08-31",
+        "cash_from_operations": 21.5,
+        "capex": 27.4,
+        "fcf": -5.9
+      },
+      "sources": [
+        "https://data.sec.gov/api/xbrl/companyconcept/CIK0001341439/us-gaap/NetCashProvidedByUsedInOperatingActivities.json",
+        "https://data.sec.gov/api/xbrl/companyconcept/CIK0001341439/us-gaap/PaymentsToAcquirePropertyPlantAndEquipment.json"
+      ]
+    }
+  ],
+  "total": {
+    "fcf": 32.7,
+    "capex": 691.0,
+    "cash_from_operations": 723.8,
+    "year_earlier": {
+      "fcf": 201.1,
+      "capex": 357.1,
+      "cash_from_operations": 558.2
+    }
+  }
+}

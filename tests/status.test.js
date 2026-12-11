@@ -152,5 +152,27 @@ test('f5 plan: with no daily heartbeat the history is read every fifth tick, and
   eq(many(11, {}, { overnight: O10 }, row, false).split(' ').map((x) => x[0]).join(''), '-----------', 'not due');
 });
 
+const sig = (c, more) => Object.assign({ c, v: 'x' }, more || {});
+test('g1 stress: no flag, no line', () => {
+  eq(S.stressHTML({ credit_stress: false, signals: { C1: sig('R') } }), '', 'flag false');
+  eq(S.stressHTML(null), '', 'no row');
+  eq(S.stressHTML({ credit_stress: 'true' }), '', 'a flag that is not a real true');
+});
+test('g2 stress: one line for each flag that is set, in the order credit, revenue, capex', () => {
+  const html = S.stressHTML({ capex_stress: true, credit_stress: true, revenue_stress: true, signals: { C1: sig('R'), D1: sig('R'), B2: sig('R') } });
+  eq((html.match(/<p /g) || []).length, 3, 'three lines');
+  eq(html.indexOf('Credit stress') < html.indexOf('Revenue stress') && html.indexOf('Revenue stress') < html.indexOf('Capex stress'), true, 'order');
+  eq(/Stage 3 needs two/.test(html) && /Stage 4 needs both/.test(html), true, 'each says what the stage needs');
+  eq(/Unconfirmed/.test(html), false, 'fresh reds carry no age note');
+});
+test('g3 stress: when every red behind a flag is past its age limit the line says since when', () => {
+  const old = S.stressHTML({ credit_stress: true, signals: { C1: sig('R', { stale: true, as_of: '2026-10-15' }), C5: sig('Y') } });
+  eq(/Unconfirmed since Oct 15: the reading is past its age limit\./.test(old), true, 'date of the old print');
+  const mixed = S.stressHTML({ credit_stress: true, signals: { C1: sig('R', { stale: true, as_of: '2026-10-15' }), C5: sig('R', { as_of: '2026-12-10' }) } });
+  eq(/Unconfirmed/.test(mixed), false, 'one fresh red is enough to drop the note');
+  const noDate = S.stressHTML({ credit_stress: true, signals: { C1: sig('R', { stale: true, as_of: '<img src=x>' }) } });
+  eq(/Unconfirmed: the reading/.test(noDate) && !/<img/.test(noDate), true, 'a bad date is left out, not printed');
+});
+
 console.log(failed ? `${failed} case(s) failed` : 'all cases passed');
 process.exit(failed ? 1 : 0);
