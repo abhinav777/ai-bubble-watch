@@ -235,17 +235,17 @@
         },
         {
           "id": "E2",
-          "name": "Narrative volume: GDELT 7-day 'AI bubble' volume vs 12-month mean",
+          "name": "Narrative volume: Google News 'AI bubble' pace vs the Sep 15 baseline",
           "g": "< 1.5x",
           "y": "1.5-3x",
-          "r": "> 3x or a new 12-month high"
+          "r": "> 3x; Not scored when the feed fails"
         },
         {
           "id": "E3",
-          "name": "Public composite trackers",
-          "g": "Disagreeing",
+          "name": "Public trackers: aibubble.watch, aibubblemonitor.com, Polymarket June 2027 odds",
+          "g": "Fewer than two deteriorating",
           "y": "Two of three deteriorating",
-          "r": "All three deteriorating, or boomorbubble 2+ red gauges"
+          "r": "All three deteriorating; Not scored when fewer than two can be read"
         },
         {
           "id": "E4",
@@ -291,8 +291,8 @@
         },
         {
           "id": "F5",
-          "name": "Fed path: 2-year yield minus fed funds midpoint",
-          "g": "Below zero, cuts priced",
+          "name": "Fed path proxy: 2-year yield minus fed funds midpoint",
+          "g": "Below zero",
           "y": "0 to 75 bp",
           "r": "Above 75 bp, or 2027 median dot above 4.5%"
         }
@@ -661,13 +661,17 @@
         "F5"
       ],
       "t": "First Stage 4 (capex cliff) call of the tracker's life. Nscale, a neocloud building a $44.6bn, six-year data-center campus for Anthropic in West Virginia, paused construction after failing to close at least $30bn in debt and equity financing and stalled Nvidia credit-backstop talks; its IPO has slipped to roughly March 2027 at $16-19bn (Bloomberg, Dec9-10). That is a company-confirmed pause at a top neocloud -- B2's red criterion outright -- moving the Stage from 3 to 4 independent of B1's still-green hyperscaler guidance. The news coincided with the sharpest AI-complex selloff since Dec4 (NVDA -5.46% to $125.57, -48.4% from high; SOX -4.69% to 8,794.95, -40.0% from high; VIX +26.5% to 26.23), read here as downstream of the Nscale news plus a hawkish gloss on Wednesday's Fed hike rather than a separate catalyst. Partly offsetting: F5 confirmed its hysteresis flip from red to yellow on a second 2-year close 65.5bp over the new 4.125% FOMC midpoint, cutting the macro amplifier from HIGH to MEDIUM for the first time since mid-November; November CPI held flat at 3.7%/2.9%. Reds rise from 6 to 7, yellows fall from 11 to 10, greens hold at 8; circularity holds HIGH."
+    },
+    {
+      "date": "2026-12-11",
+      "t": "Response to an outside review of the code and the method, plus a source fix. (1) E2 and E3 are redefined on the feeds the run can actually read. E2 was defined on GDELT volume but had been scored on a Google News stand-in since mid-October, because GDELT rate-limits this environment; it is now defined on that Google News pace and reads Not scored when the feed fails. E3 named a tracker its publisher has retired; it now uses aibubble.watch, aibubblemonitor.com and Polymarket's June 2027 market, and 'deteriorating' has a number. Neither set of thresholds is calibrated. (2) Evidence rule: every reading records whether its source was opened or is only a lead from a search snippet; only an opened primary, wire or specialist source can change a color; a refused source is reported as 'could not check', not 'not found'. (3) A checker, scripts/validate.py, runs before every publish and on every push: the shape of every file, all 34 signals present, counts, amplifier, circularity and stage recomputed from the colors, level signals against their stored numbers, and trading-day closes. (4) Two data errors it found are fixed: the Dec 9 row was published without F4 (restored from that day's brief), and a row had been written on Thanksgiving, Nov 26, re-scoring the Nov 25 close (removed; its brief and events stay). Runs now skip market holidays. (5) SEC filings are read from the SEC's data service on every run (the filing index and reported numbers for an eleven-company watchlist); Treasury auction results come from TreasuryDirect, CPI from the BLS API and the policy rate from the Fed's feed. The text of filings is still out of reach from the cloud environment. (6) Dashboard: freshness is holiday-aware and judged by the close a row covers, the overnight strip refreshes in an open tab, all data is escaped, rule changes are marked in the trend, and the Retro page separates the 28 concerns written with hindsight on Nov 4 from those logged as they happened. F5 is relabelled a yield-spread proxy."
     }
   ],
   "circularity": {
-    "rule": "Pillar G is scored on funding events and filings, not daily prices, and is excluded from the 24-signal count. LOW = 0 red and at most 1 yellow (N not counted); HIGH = 0 red and 2+ yellow; BREAKING = any red. A G1 red joins the Stage 2 rule; a G2, G3 or G4 red joins the Stage 3 rule. Confirmed Sep 25, 2026 with dated sources: G1 Y, G2 Y, G3 N, G4 N, level HIGH."
+    "rule": "Pillar G is scored on funding events and filings, not daily prices, and is excluded from the 25-signal count. LOW = 0 red and at most 1 yellow (N not counted); HIGH = 0 red and 2+ yellow; BREAKING = any red. A G1 red joins the Stage 2 rule; a G2, G3 or G4 red joins the Stage 3 rule. Confirmed Sep 25, 2026 with dated sources: G1 Y, G2 Y, G3 N, G4 N, level HIGH."
   },
   "scoring": {
-    "rule": "Revised 2026-11-06 after the seven-week retrospective. Hysteresis: level-based signals (A1, A2, A3, A5, C2, C3, F1, F2, F3's term-premium leg, F5) change color only after two consecutive closes beyond the threshold; event-based signals change immediately; Pillar F moves are not listed as changed signals. Credit stress: when any of C1, C4, C5 is red but Stage 5's breadth-and-freshness test is not met, the row is flagged 'credit stress in the leveraged layer'. Confirmation (added 2026-11-11): a credit print counts toward Stage 5 only when read in a T1-T3 source published on or after the print's date; a level relayed only by aggregators keeps the signal's color, leaves the stage where confirmed evidence puts it, labels the row 'credit stress (fresh print unconfirmed)' and opens a concern to confirm it within five trading days. Counts cover the 25 signals in pillars A to E. Cadence: the full check runs after the US close (23:00 UTC); an overnight watch before the open (13:00 UTC) alerts only on moves or facts that would flip a signal or settle a concern, and writes an event rather than a row."
+    "rule": "Revised 2026-11-06 after the seven-week retrospective. Hysteresis: level-based signals (A1, A2, A3, A5, C2, C3, F1, F2, F3's term-premium leg, F5) change color only after two consecutive closes beyond the threshold; event-based signals change immediately; Pillar F moves are not listed as changed signals. Credit stress: when any of C1, C4, C5 is red but Stage 5's breadth-and-freshness test is not met, the row is flagged 'credit stress in the leveraged layer'. Confirmation (added 2026-11-11): a credit print counts toward Stage 5 only when read in a T1-T3 source published on or after the print's date; a level relayed only by aggregators keeps the signal's color, leaves the stage where confirmed evidence puts it, labels the row 'credit stress (fresh print unconfirmed)' and opens a concern to confirm it within five trading days. Counts cover the 25 signals in pillars A to E. Cadence: the full check runs after the US close (23:00 UTC); an overnight watch before the open (13:00 UTC) alerts only on moves or facts that would flip a signal or settle a concern, and writes an event rather than a row. Revised 2026-12-11: E2 is the Google News RSS pace of 'AI bubble' items over seven days relative to the Sep 15 baseline of 13.7 a day. E3 counts a tracker as deteriorating when its own reading today is above its reading five rows earlier by more than 3 points (the two scores) or 10 percentage points (Polymarket's June 2027 market). Both read Not scored when their feeds fail, and neither set of thresholds is calibrated. F5 is a yield-spread proxy for the policy path, not a meeting-by-meeting probability. Every signal records its basis (opened, carried, snippet or none) and the date of its observation, and the run skips US market holidays."
   },
   "reviews": [
     {
@@ -675,6 +679,54 @@
       "title": "Seven-week retrospective: source failures, signal behaviour, stage calls against outcomes",
       "url": "https://github.com/abhinav777/ai-bubble-watch/blob/main/docs/review-2026-11-04.md",
       "note": "Led to the Nov 6 framework revision."
+    }
+  ],
+  "evidence": {
+    "rule": "Added 2026-12-11. A reading is 'opened' when the run read the fact in the source itself: an API, a data file, a filing index, or the full text of an article or release. It is a 'lead' when it arrived only through a search snippet, a headline, or a page citing an outlet the run could not open. A signal may change color only on an opened primary, wire or specialist source, or on mechanics computed from stored data. A lead keeps the previous color, is shown as pending, and opens a concern to confirm it within five trading days. A source that was refused is reported as 'could not check', never as 'not found'. scripts/validate.py enforces the mechanical parts before every publish and on every push."
+  },
+  "method_note": "The stages are a rule-based classification on a dot-com template. They are a heuristic for organising evidence, not a validated model: there is one historical episode to compare against, the thresholds were set by judgment, and several signals move together, so the red count is not a count of independent confirmations.",
+  "market_holidays": [
+    "2026-01-01",
+    "2026-01-19",
+    "2026-02-16",
+    "2026-04-03",
+    "2026-05-25",
+    "2026-06-19",
+    "2026-07-03",
+    "2026-09-07",
+    "2026-11-26",
+    "2026-12-25",
+    "2027-01-01",
+    "2027-01-18",
+    "2027-02-15",
+    "2027-03-26",
+    "2027-05-31",
+    "2027-06-18",
+    "2027-07-05",
+    "2027-09-06",
+    "2027-11-25",
+    "2027-12-24"
+  ],
+  "rule_changes": [
+    {
+      "date": "2026-09-17",
+      "t": "Oracle CDS moved to absolute bands; source tiers and the macro pillar added"
+    },
+    {
+      "date": "2026-09-25",
+      "t": "Circularity pillar added; its reds join the Stage 2 and 3 rules"
+    },
+    {
+      "date": "2026-11-06",
+      "t": "Stage 5 needs two fresh credit reds; two-close hysteresis; B5 added; C4, D4, E2, E4, F5, G4 redefined"
+    },
+    {
+      "date": "2026-11-11",
+      "t": "Credit prints count toward Stage 5 only when read at source"
+    },
+    {
+      "date": "2026-12-11",
+      "t": "E2 and E3 redefined on the feeds actually read; only an opened source can change a color; checker runs before every publish"
     }
   ]
 }

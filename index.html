@@ -13,13 +13,13 @@
 <body>
 <div class="wrap">
   <div class="top">
-    <div class="eyebrow">AI bubble watch &middot; daily check, weekdays after the US close</div>
+    <div class="eyebrow">AI bubble watch &middot; daily check, US trading days after the close</div>
     <nav class="nav" aria-label="Pages"><a href="./" aria-current="page">Dashboard</a><a href="retro.html">Retro</a></nav>
     <div class="live" id="live">Loading&hellip;</div>
   </div>
   <div class="strip" id="strip" hidden></div>
   <h1 style="margin-top:10px">Is the AI bubble popping?</h1>
-  <p class="dek">A fixed framework of 34 signals, scored every trading day after the close by an automated check that reads filings, prices, spreads and wires, and weights every source by reliability and incentive. Price breaks are noise; capex cuts, revenue misses and credit events are the confirmations.</p>
+  <p class="dek">A fixed framework of 34 signals, scored every trading day after the close by an automated check that reads filings, prices, spreads and wires, and weights every source by reliability and incentive. Price breaks are noise; capex cuts, revenue misses and credit events are the confirmations. The stages are a rule-based heuristic built on the dot-com sequence, not a validated model.</p>
 
   <section class="verdict" id="now" aria-labelledby="now-h">
     <div class="eyebrow" id="now-h">Now</div>
@@ -27,12 +27,12 @@
   </section>
 
   <h2>Trend</h2>
-  <p class="sub">One row per trading day. The counts are for the twenty-five stage-setting signals in pillars A to E; the amplifier is pillar F and the circularity level is pillar G, which is scored on funding events and filings rather than prices. The shape of these columns over weeks matters more than any single day.</p>
+  <p class="sub">One row per trading day. The counts are for the twenty-five stage-setting signals in pillars A to E; the amplifier is pillar F and the circularity level is pillar G, which is scored on funding events and filings rather than prices. The shape of these columns over weeks matters more than any single day. A grey line marks each date the rules changed: rows below it were scored under the earlier rules and were not re-scored.</p>
   <div class="sparks" id="sparks"></div>
   <div class="tblwrap"><table class="trend" id="trend"></table></div>
 
   <h2>Scoreboard</h2>
-  <p class="sub">Current colors for all 34 signals. A marker shows when a signal differs from the September 15 baseline or from the previous run. Thresholds are fixed; readings refresh with each run.</p>
+  <p class="sub">Current colors for all 34 signals. A marker shows when a signal differs from the September 15 baseline or from the previous run. &ldquo;Carried&rdquo; means no fresh reading was found and the last one was kept, with its date. &ldquo;Lead, not opened&rdquo; means a report was seen only as a search snippet, so the color was not changed on it. &ldquo;Not scored&rdquo; means the source could not be read. Thresholds are fixed; readings refresh with each run.</p>
   <div class="tblwrap"><table id="score"></table></div>
 
   <h2>Event log</h2>
@@ -45,7 +45,7 @@
   <ul class="cal" id="cal"></ul>
 
   <h2>Trackers</h2>
-  <p class="sub">Four public gauges the check reads every day, kept for context. They feed signal E3, which turns yellow when two of the three composite trackers deteriorate. Values are as the sites report them; a "carried" mark means no fresh reading was found that day and the previous one was kept.</p>
+  <p class="sub">Public gauges kept for context. Three are read every day and feed signal E3, which turns yellow when two of them deteriorate against their own reading five trading days earlier. The fourth, from Exponential View, was retired by its publisher and shows its last value. Values are as the sites report them; a "carried" mark means no fresh reading was found that day and the previous one was kept.</p>
   <div class="tiles" id="trackers"></div>
 
   <details class="ref" id="ref-framework">
@@ -59,7 +59,7 @@
   </details>
 
   <hr class="rule">
-  <p class="small" style="margin-top:24px">Data: <a href="data/runs.json">runs.json</a>, <a href="data/events.json">events.json</a>, <a href="data/framework.json">framework.json</a>, <a href="data/concerns.json">concerns.json</a>. Each weekday the check appends a row and commits it to this repository; the page renders from those files. Sources are tiered: only primary and wire sources can change a signal's color. Nothing here is investment advice. <a href="https://github.com/abhinav777/ai-bubble-watch">Repository</a>.</p>
+  <p class="small" style="margin-top:24px">Data: <a href="data/runs.json">runs.json</a>, <a href="data/events.json">events.json</a>, <a href="data/framework.json">framework.json</a>, <a href="data/concerns.json">concerns.json</a>. Each US trading day the check appends a row and commits it to this repository; the page renders from those files. Sources are tiered: only a primary, wire or specialist source that the check itself opened can change a signal's color, and a checker recomputes every count, level and stage before a row is published. Nothing here is investment advice. <a href="https://github.com/abhinav777/ai-bubble-watch">Repository</a>.</p>
 </div>
 <script src="assets/status.js"></script>
 <script src="assets/app.js"></script>
