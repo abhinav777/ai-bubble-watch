@@ -6,9 +6,9 @@
     "as_of": "close"
   },
   "overnight": {
-    "last_run_utc": "2026-12-11T13:10:36Z",
-    "date": "2026-12-11",
-    "result": "alert",
-    "note": "Asia selloff on Nscale fallout: Kospi -5.4%, Taiwan -5.3%, Nikkei -3.8%, SK Hynix -8.1% (B2). US futures flat."
+    "last_run_utc": "2026-12-14T13:05:34Z",
+    "date": "2026-12-14",
+    "result": "quiet",
+    "note": "Nothing crossed a threshold. ES +1.1%, NQ +0.1%; Asia rebounded: SoftBank +5.9%, Nikkei +1.9%, Kospi +1.3%, TSMC +2.0%."
   }
 }
