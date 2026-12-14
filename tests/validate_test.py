@@ -113,42 +113,67 @@ def paint(row, runs, **colors):
     restage(row)
 
 
-def base():
-    """Real history plus one clean synthetic row scored under the Dec 11 rules."""
-    runs, events = load('runs.json'), load('events.json')
+def base(history=None, day=None):
+    """Real history plus one clean synthetic row scored under the Dec 11 rules.
+
+    The row starts as a copy of the latest real row, so every field the checker derives is derived again here:
+    a copy is only clean by luck. Whatever the real row carried (stale marks, a cut, a level one close short of
+    moving, a red in pillar G), the synthetic row has to stand on its own."""
+    runs, events = history if history is not None else load('runs.json'), load('events.json')
+    day = day or DAY
     last = runs[-1]
     row = copy.deepcopy(last)
-    row.update(date=DAY, close_date=DAY, as_of='close', changed=[])
-    row.pop('read_parts', None)                    # the synthetic row starts without a cut, whatever the real row carried; cases add one
+    row.update(date=day, close_date=day, as_of='close', changed=[])
+    row.pop('read_parts', None)                    # no cut to start with; cases add one
     for s in row['signals'].values():
         s['basis'] = 'none' if s['c'] == 'N' else 'opened'
-        s['as_of'] = DAY
-        s.pop('stale', None)                       # every reading in the synthetic row is observed today, whatever the real row carried
+        s['as_of'] = day
+        s.pop('stale', None)                       # every reading is observed today
     five_back = (runs + [row])[len(runs) - 5]
     row['trackers'] = copy.deepcopy(five_back.get('trackers') or {})
     row['trackers'].pop('boomorbubble', None)      # retired by its publisher: rows from Dec 11 leave it out
     for t in row['trackers'].values():
         t['carried'] = False
-    row['brief'] = BRIEF
+    row['brief'] = os.path.join('briefs', day + '.md')
     row['pauses'] = []
-    # make E2, E3 and A6 consistent with their numbers, whatever the last real row said
+    want = {}
+    # level signals: the same number two closes running gives that number's band, even where the real row was one close short
+    for k, (key, fn, lo, hi) in V.LEVELS.items():
+        v = last['market'].get(key)
+        if isinstance(v, (int, float)) and row['signals'][k]['c'] in V.SEV and min(abs(fn(v) - lo), abs(fn(v) - hi)) >= 0.05:
+            want[k] = V.COL[V.band(fn(v), lo, hi)]
     pr = last['market'].get('e2_ratio')
     ratio = pr if isinstance(pr, (int, float)) else 1.1  # the same band two rows running, so the two-close rule gives that band
-    a6 = V.a6_color(runs + [row], last['signals']['A6']['c'], sessions_between) or row['signals']['A6']['c']
-    for k, c in (('E2', V.COL[V.band(ratio, 1.5, 3)]), ('E3', 'G'), ('A6', a6)):
-        old = row['signals'][k]['c']
-        if old != c:
-            row['signals'][k].update(c=c, basis='opened')
-            row['changed'].append({'signal': k, 'from': old, 'to': c})
     row['market']['e2_ratio'] = ratio
+    want['E2'] = V.COL[V.band(ratio, 1.5, 3)]
+    # E3: the trackers repeat the row five back, so none is deteriorating; fewer than two readable means Not scored
+    readable = sum(isinstance((row['trackers'].get(name) or {}).get(key), (int, float)) for name, key, _ in V.TRACKERS)
+    want['E3'] = 'G' if readable >= 2 else 'N'
+    want['A6'] = V.a6_color(runs + [row], last['signals']['A6']['c'], sessions_between) or row['signals']['A6']['c']
+    for k, c in want.items():
+        if row['signals'][k]['c'] != c:
+            row['signals'][k].update(c=c, basis='none' if c == 'N' else 'opened')
+    row['changed'] = [{'signal': k, 'from': last['signals'][k]['c'], 'to': x['c']} for k, x in row['signals'].items()
+                      if k[0] != 'F' and k in last['signals'] and last['signals'][k]['c'] != x['c']]
+    # the daily check that writes a row also marks the alerts logged since the row before it
+    for e in events:
+        if isinstance(e.get('date'), str) and last['date'] < e['date'] <= day:
+            e.setdefault('h', 'A headline')
+            e.setdefault('dir', 'neutral')
     recount(row)
     restage(row)
     return runs + [row], events
 
 
 def recount(row):
-    ae = [s['c'] for k, s in row['signals'].items() if k[0] in 'ABCDE']
+    """Everything that follows from the colors alone: the counts, the amplifier (pillar F) and the circularity level (pillar G)."""
+    of = lambda letters: [s['c'] for k, s in row['signals'].items() if k[0] in letters]  # noqa: E731
+    ae, f, g = of('ABCDE'), of('F'), of('G')
     row.update(reds=ae.count('R'), yellows=ae.count('Y'), greens=ae.count('G'))
+    if f:
+        row['amplifier'] = 'HIGH' if f.count('R') >= 2 else 'MEDIUM' if f.count('R') == 1 or f.count('Y') >= 2 else 'LOW'
+    if g:
+        row['circularity'] = 'BREAKING' if 'R' in g else 'HIGH' if g.count('Y') >= 2 else 'LOW'
 
 
 def report(name, ok, expect, code, out):
@@ -210,6 +235,18 @@ def whole(row, **change):
 
 
 case('clean synthetic row passes', None, lambda row, *_: None)
+
+
+# ---- the synthetic row must not lean on the latest real row. Each recent real row takes a turn as "the latest";
+#      a failure here means base() copied something it should have derived, and tomorrow's real row could break every case above.
+FULL = load('runs.json')
+for cut in range(len(FULL) - 1, max(len(FULL) - 11, 5), -1):
+    if FULL[cut - 1]['date'] < '2026-12-10':   # the row after it would predate the Dec 11 rules
+        break
+    then_day = next_trading_day(FULL[cut - 1]['date'])
+    runs_then, events_then = base(FULL[:cut], then_day)
+    code_then, out_then = run({'runs.json': runs_then, 'events.json': events_then, os.path.join('briefs', then_day + '.md'): BRIEF_TEXT})
+    report('the synthetic row stands on the history as of ' + FULL[cut - 1]['date'], code_then == 0, None, code_then, out_then)
 case('E2 marked Not scored when its feed fails passes', None, e2_not_scored)
 case('a signal missing from the row', "missing signals ['F4']", lambda row, *_: row['signals'].pop('F4'))
 case('a signal without a basis', 'basis must be opened, carried, snippet or none', lambda row, *_: row['signals']['B1'].pop('basis'))
