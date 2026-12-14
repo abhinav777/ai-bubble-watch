@@ -159,10 +159,10 @@
     ],
     "resolve_if": "A confirmed close with investors and valuation, or 90 days open",
     "deadline": "2026-12-15",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null,
+    "status": "partly",
+    "resolved": "2026-12-14",
+    "outcome": "The round reached 90 days open on Dec 14 without a full close: an outside-led $11bn first tranche closed Nov 6 at $1.25T, but the FT (via CNBC, Dec 1) reported the rest struggling, so G1 turned yellow.",
+    "url": "https://www.cnbc.com/2026/12/01/investors-await-huangs-hearing-with-stock-futures-cautiously-higher.html",
     "backfilled": true
   },
   {
@@ -628,10 +628,10 @@
     ],
     "resolve_if": "A directly-opened T1-T3 bond cash-price print for either issuer's dollar notes, or 30 trading days passing with none found",
     "deadline": "2026-12-13",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "expired",
+    "resolved": "2026-12-14",
+    "outcome": "No opened T1-T3 cash-price print for CoreWeave's or Oracle's dollar bonds was found by the Dec 13 deadline; CoreWeave instead closed a $4.347bn secured term loan at SOFR+3.00% (8-K, Dec 14).",
+    "url": "briefs/2026-12-14.md"
   },
   {
     "id": "c43",
@@ -1016,10 +1016,10 @@
     ],
     "resolve_if": "The Dec10 Treasury auction's bid-to-cover and high-yield-vs-when-issued tail, from Treasury's own results or a T1-T3 wire/specialist report",
     "deadline": "2026-12-12",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "expired",
+    "resolved": "2026-12-14",
+    "outcome": "Treasury's results show the Dec 8 10-year reopening at 4.977% with bid-to-cover 2.64 and the Dec 10 30-year at 5.300% with 2.57, both above November's, but no opened source gave the when-issued level, so the tail was never established.",
+    "url": "https://www.treasurydirect.gov/TA_WS/securities/auctioned?format=json&days=8"
   },
   {
     "id": "c70",
@@ -1077,6 +1077,36 @@
     ],
     "resolve_if": "Oracle's Dec 14 release and the 10-Q that follows, read at source",
     "deadline": "2026-12-28",
+    "status": "materialized",
+    "resolved": "2026-12-14",
+    "outcome": "Oracle's Q2 FY27 release (Dec 14) put total RPO at $638bn, down from $664bn at Q1, turning G3 red; capex guidance of $90-95bn was reaffirmed, so B1 did not move, and no contract modification was disclosed in the release.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+  },
+  {
+    "id": "c74",
+    "opened": "2026-12-14",
+    "concern": "Oracle's Q2 FY27 10-Q attributes the $26bn quarter-on-quarter fall in total RPO to a reduction or modification of a large customer contract (for example OpenAI's), rather than to timing or recognition of revenue, which would also move G2 toward red",
+    "signals": [
+      "G3",
+      "G2"
+    ],
+    "resolve_if": "Oracle's Q2 FY27 10-Q read at source (RPO note, customer concentration, contract modification wording)",
+    "deadline": "2026-12-31",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c75",
+    "opened": "2026-12-14",
+    "concern": "Applied Digital's $1.49bn 8.5% secured notes, issued at 95.607 on Dec 11, trade below 95 in their first week, which would turn C4 red",
+    "signals": [
+      "C4",
+      "C5"
+    ],
+    "resolve_if": "An opened T1-T3 secondary price for the notes in the week after Dec 11, or Dec 21 passing with none",
+    "deadline": "2026-12-21",
     "status": "open",
     "resolved": null,
     "outcome": null,

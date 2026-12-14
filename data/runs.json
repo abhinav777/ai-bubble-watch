@@ -14557,5 +14557,356 @@
     },
     "run_url": null,
     "brief": "briefs/2026-12-11.md"
+  },
+  {
+    "date": "2026-12-14",
+    "as_of": "close",
+    "close_date": "2026-12-14",
+    "stage": 3,
+    "stage_label": "Revenue misses (Stage 3), with credit stress in the leveraged layer (unconfirmed since Oct 15) and capex stress",
+    "credit_stress": true,
+    "revenue_stress": false,
+    "capex_stress": true,
+    "pauses": [
+      {
+        "company": "Nscale",
+        "date": "2026-12-10",
+        "url": "https://finance.yahoo.com/news/nscale-axes-1-65-billion-092442824.html"
+      }
+    ],
+    "reds": 7,
+    "yellows": 11,
+    "greens": 7,
+    "amplifier": "MEDIUM",
+    "amplifier_note": "Unchanged at MEDIUM: F3 red on the carried Nov12 tailed 30-year auction, F1, F4 and F5 yellow, F2 green. The 10-year eased to 4.86% and the 2-year to 4.72%, 59.5bp over the Fed midpoint; MOVE rose 5.4% to 92.36.",
+    "read": "Oracle's Q2 FY27 release (8-K, Dec 14) puts remaining performance obligations at $638bn, down $26bn from the $664bn in its Q1 10-Q, even though it says it signed $42bn of new cloud contracts with Google, Meta and others in the quarter, so total RPO fell quarter on quarter and G3 turns red. With D1's reported OpenAI revenue stall that makes two Stage 3 reds, and the stage moves from 1 to 3, revenue misses, with credit stress (unconfirmed since Oct 15) and capex stress. G1 also turns yellow because OpenAI's round, still unfilled when CNBC relayed the FT's Dec 1 report, reached 90 days from its Sep 15 first report today, and with G3 red circularity goes from HIGH to BREAKING. The release names no customer and no contract modification, so the cause of the drop waits for the 10-Q. Chips fell again, NVDA and the SOX each down 3.07%, and US high-yield spreads widened to 380bp on Dec 11. Cutting the other way, Oracle beat its own revenue guidance with sales up 38% to $22.1bn, reaffirmed $90-95bn of fiscal 2027 capex and says it is fully funded through fiscal 2030, while CoreWeave closed a $4.347bn GPU loan at SOFR plus 3.00% and Applied Digital $1.49bn of secured notes: lenders are still funding the build, at a price. Net: Stage 3 with credit and capex stress, amplifier MEDIUM, circularity BREAKING, and Oracle's 10-Q and Micron's Dec 17 results are the next tests.",
+    "read_parts": {
+      "headline": "Oracle's order backlog fell $26bn in a quarter, turning G3 red and moving the stage from 1 to 3 on two revenue reds.",
+      "happened": [
+        {
+          "k": "Oracle backlog falls",
+          "t": "Oracle's Q2 FY27 release (8-K, Dec 14) puts remaining performance obligations at $638bn, down $26bn from the $664bn in its Q1 10-Q, even though it says it signed $42bn of new cloud contracts with Google, Meta and others in the quarter, so total RPO fell quarter on quarter and G3 turns red."
+        },
+        {
+          "k": "Cause not yet disclosed",
+          "t": "The release names no customer and no contract modification, so the cause of the drop waits for the 10-Q."
+        },
+        {
+          "k": "Chips fall, spreads widen",
+          "t": "Chips fell again, NVDA and the SOX each down 3.07%, and US high-yield spreads widened to 380bp on Dec 11."
+        }
+      ],
+      "changes": [
+        {
+          "k": "Stage moves to 3",
+          "t": "With D1's reported OpenAI revenue stall that makes two Stage 3 reds, and the stage moves from 1 to 3, revenue misses, with credit stress (unconfirmed since Oct 15) and capex stress."
+        },
+        {
+          "k": "G1 yellow, circularity breaking",
+          "t": "G1 also turns yellow because OpenAI's round, still unfilled when CNBC relayed the FT's Dec 1 report, reached 90 days from its Sep 15 first report today, and with G3 red circularity goes from HIGH to BREAKING."
+        }
+      ],
+      "against": [
+        {
+          "k": "Oracle beats, financing closes",
+          "t": "Cutting the other way, Oracle beat its own revenue guidance with sales up 38% to $22.1bn, reaffirmed $90-95bn of fiscal 2027 capex and says it is fully funded through fiscal 2030, while CoreWeave closed a $4.347bn GPU loan at SOFR plus 3.00% and Applied Digital $1.49bn of secured notes: lenders are still funding the build, at a price."
+        }
+      ],
+      "net": [
+        {
+          "k": "Bottom line",
+          "t": "Net: Stage 3 with credit and capex stress, amplifier MEDIUM, circularity BREAKING, and Oracle's 10-Q and Micron's Dec 17 results are the next tests."
+        }
+      ]
+    },
+    "changed": [
+      {
+        "signal": "G3",
+        "from": "Y",
+        "to": "R",
+        "why": "Oracle's Q2 FY27 release (8-K, Dec14) puts total RPO at $638bn, down from $664bn in its Q1 10-Q: total RPO fell quarter on quarter, G3's red test."
+      },
+      {
+        "signal": "G1",
+        "from": "G",
+        "to": "Y",
+        "why": "OpenAI's round reached 90 days from its Sep15 first report on Dec14 still open (CNBC Dec1, crediting the FT; no close found since), G1's yellow test."
+      }
+    ],
+    "signals": {
+      "A1": {
+        "c": "R",
+        "v": "NVDA $123.62 (Dec14 close, -3.07% day), -49.20% from its $243.37 intraday high (Oct6)",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "A2": {
+        "c": "R",
+        "v": "SOX 8,886.08 (Dec14, -3.07% day), -39.37% from 14,655.29 (Jun22)",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "A3": {
+        "c": "Y",
+        "v": "NDX 25,951.63 (Dec14, -1.37% day), -17.25% from 31,361.37 (Oct6); inside the 10-20% band",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "A4": {
+        "c": "Y",
+        "v": "20 sessions to Dec14 (from Nov13): RSP -4.94% (down, not flat/up); NVDA -24.09%, MSFT -18.27%, ORCL -21.34%, TSM -18.94%, AMD -23.51% lag by 13-19 pts; META +2.72%, PLTR +4.70%, AVGO +0.32% ahead. Leaders lag broadly but RSP is falling, so the red clause is not met",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "A5": {
+        "c": "Y",
+        "v": "VIX 24.61 (Dec14, +5.85% day); inside the 20-30 band",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "A6": {
+        "c": "R",
+        "v": "One rout day in the last five sessions (Dec10 NVDA -5.46%); Dec7 has left the window. Dec14 NVDA -3.07%, SOX -3.07%. Red holds until the window holds no rout day",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "B1": {
+        "c": "G",
+        "v": "Oracle reaffirmed fiscal 2027 capex of $90-95bn gross, ~$70bn net cash outlay, in its Q2 FY27 release (8-K, Dec14); no hyperscaler capex cut or pause found. Last big-four guidance from Q3 reports (Oct29-30), no trims. Free cash flow after capex, last four reported quarters (SEC data, fetched 2026-12-11): Microsoft $60.0bn, Alphabet $19.7bn, Amazon -$46.9bn, Meta $28.6bn, Oracle -$28.7bn; together $32.7bn on capex of $691.0bn, against $201.1bn on capex of $357.1bn a year earlier.",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "B2": {
+        "c": "R",
+        "v": "Carried: Nscale's construction pause at Anthropic's West Virginia campus (Dec10) stands; no resumption or financing close found. One top-tier company in the pauses list, so capex stress, not Stage 4",
+        "basis": "carried",
+        "as_of": "2026-12-10"
+      },
+      "B3": {
+        "c": "G",
+        "v": "Carried: Nvidia's Nov17 beat and raise stands. Context: Oracle's Dec14 Q2 FY27 (revenue +38% to $22.1bn, cloud infrastructure +146%) and Broadcom's Dec9 results are the latest supplier-side reports",
+        "basis": "carried",
+        "as_of": "2026-11-17"
+      },
+      "B4": {
+        "c": "G",
+        "v": "Carried: TSMC November revenue NT$561.9bn, +63.5% YoY (6-K, Dec10), accelerating",
+        "basis": "carried",
+        "as_of": "2026-12-10"
+      },
+      "B5": {
+        "c": "R",
+        "v": "Carried: Texas's grid-connection freeze stands; Rowan Digital paused a Texas project on it (Dec10); no reversal found. Lead only: Sen. Hawley's federal one-year data-center moratorium bill (Dec9), a proposal, not law",
+        "basis": "carried",
+        "as_of": "2026-12-10"
+      },
+      "C1": {
+        "c": "R",
+        "v": "Unconfirmed since Oct 15: last dated print 288bp (Oct15, wire via aggregators). Lead only: a TIKR piece (T4) says Oracle 5y CDS broke above 400bp around Dec9, citing CNBC; no opened T1-T3 print",
+        "basis": "carried",
+        "as_of": "2026-10-15",
+        "stale": true
+      },
+      "C2": {
+        "c": "Y",
+        "v": "whalequant: 3.68% as of Dec11 (tech HY 8.56% minus 10y 4.88%), third straight close in the 3.5-5.0% band",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "C3": {
+        "c": "Y",
+        "v": "US HY OAS 380bp (Dec11, FRED fredgraph.csv; API secret injection failed), up from 376bp; IG OAS 99bp. FINRA breadth could not be read (secret injection failed)",
+        "basis": "opened",
+        "as_of": "2026-12-11"
+      },
+      "C4": {
+        "c": "Y",
+        "v": "Applied Digital closed $1.49bn of 8.500% secured notes due 2031 issued at 95.607 (8-K, Dec11-14): first-week secondary price not found. CoreWeave closed a $4.347bn delayed-draw term loan at SOFR+3.00% (8-K, Dec11). CoreWeave's Dec9 equity and IREN's Dec3 converts still lack a first-week read",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "C5": {
+        "c": "Y",
+        "v": "CRWV $39.55 (Dec14, -2.94%), -71.39% from its May6 high; NBIS +0.13%, IREN -4.31%, APLD -3.05%. No opened bond print below 80; CoreWeave closed new secured debt (Dec11)",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "D1": {
+        "c": "R",
+        "v": "Carried: WSJ/CNBC Dec4 report of OpenAI's run-rate stalled near $50bn; no second source yet (c65, Dec18). One of two Stage 3 reds with G3",
+        "basis": "carried",
+        "as_of": "2026-12-04"
+      },
+      "D2": {
+        "c": "G",
+        "v": "Anthropic (ANT) $123.21 (Dec14, +1.29%), 48.4% above its $83 IPO price; no down round or cancelled tender found",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "D3": {
+        "c": "G",
+        "v": "Unconfirmed since Oct 24: last dated index reading Silicon Data H100 $2.88/hr (Oct24, via secondary reports); no dated December index reading opened",
+        "basis": "carried",
+        "as_of": "2026-10-24",
+        "stale": true
+      },
+      "D4": {
+        "c": "Y",
+        "v": "BTOS Q7 'Yes' (National.xlsx read Dec14): 24.6% (202624, published Dec3), 25.0% (202623), 24.2% (202622): plateau. Next cycle 202625 Dec17",
+        "basis": "opened",
+        "as_of": "2026-12-03"
+      },
+      "D5": {
+        "c": "Y",
+        "v": "Carried: Scale AI cuts (Dec4), 'Anything' shutdown (Dec6), Rocket's planned Dec31 shutdown, Character.AI's Chapter 11 sale; a cluster, not a wave",
+        "basis": "carried",
+        "as_of": "2026-12-06"
+      },
+      "E1": {
+        "c": "Y",
+        "v": "Carried: BofA November FMS (Nov17) AI bubble #1 tail risk at 34%; December survey not found yet (c49)",
+        "basis": "carried",
+        "as_of": "2026-11-17"
+      },
+      "E2": {
+        "c": "G",
+        "v": "Google News RSS 'AI bubble': 100 items (feed full) over 6.88 days (Dec8 00:28 to Dec14 21:28 UTC), 14.5/day = 1.06x the 13.7/day baseline",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "E3": {
+        "c": "G",
+        "v": "vs the Dec7 row: aibubble.watch 83.7 (vs 82, +1.7), aibubblemonitor 43.1 (vs 43.6), Polymarket 2027 Yes 84.5% (vs 58.5%, +26): one of three deteriorating",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "E4": {
+        "c": "Y",
+        "v": "Carried: CoreWeave's Dec9 offering with $95 warrants and Oracle's Nov2 stock sale ~11% below the prior close. Dec14 Forms 3/4/5/144: Nvidia 1, Meta 1, Micron 1",
+        "basis": "carried",
+        "as_of": "2026-12-09"
+      },
+      "F1": {
+        "c": "Y",
+        "v": "10y 4.86% (Dec14, Treasury CSV; ^TNX 4.86)",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "F2": {
+        "c": "G",
+        "v": "MOVE 92.36 (Dec14)",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "F3": {
+        "c": "R",
+        "v": "Carried: the Nov12 tailed 30-year auction. No 10y/30y auction since Dec10 (TreasuryDirect, read Dec14); Dec8 10-year reopening bid-to-cover 2.64, Dec10 30-year 2.57, tail not established. Term premium 0.9048% (Dec4, FRED CSV), yellow band",
+        "basis": "carried",
+        "as_of": "2026-11-12"
+      },
+      "F4": {
+        "c": "Y",
+        "v": "10y breakeven 2.08% (Dec14, FRED T10YIE CSV; Treasury 4.86% nominal minus 2.78% real), Brent $84.52 (Dec14), November CPI 3.7% headline / 2.9% core: CPI and Brent in the yellow band",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "F5": {
+        "c": "Y",
+        "v": "2-year 4.72% (Dec14, Treasury CSV) minus 4.125% (Dec9 FOMC statement, still the latest in the Fed feed) = +59.5bp",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "G1": {
+        "c": "Y",
+        "v": "OpenAI's up-to-$20bn round, first reported Sep15, reached 90 days open on Dec14: CNBC (Dec1, crediting the FT) reported it struggling to close with the investor window extended, and no close of the remainder has been found since the $11bn first tranche (Nov6). Anthropic listed Nov18",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "G2": {
+        "c": "Y",
+        "v": "Carried: OpenAI's reported revenue stall and Microsoft's reported capacity wind-down stand; Nscale/Anthropic sits outside G2's OpenAI scope",
+        "basis": "carried",
+        "as_of": "2026-12-04"
+      },
+      "G3": {
+        "c": "R",
+        "v": "Oracle Q2 FY27 release (8-K EX-99.1, Dec14): total RPO $638bn, down $26bn from $664bn at Q1 (10-Q XBRL, Aug31), despite $42bn of new cloud contracts signed in the quarter; the release names no customer and no contract modification. Nvidia leg carried from its Dec9 10-Q (DSO ~64 vs ~53 days, $15.4bn stake additions, $105bn-capped guarantee)",
+        "basis": "opened",
+        "as_of": "2026-12-14"
+      },
+      "G4": {
+        "c": "Y",
+        "v": "Carried: Anthropic Q3 operating loss of $567mn and commitments of $895.4bn (S-1/A); OpenAI run-rate restated and reportedly stalled",
+        "basis": "carried",
+        "as_of": "2026-11-17"
+      }
+    },
+    "circularity": "BREAKING",
+    "circularity_note": "BREAKING on G3 red (Oracle's total RPO fell $26bn quarter on quarter). G1 turned yellow as OpenAI's round reached 90 days open; G2 and G4 yellow, carried.",
+    "market": {
+      "spx": 6984.58,
+      "ndx": 25951.63,
+      "sox": 8886.08,
+      "sox_dd": -39.37,
+      "nvda": 123.62,
+      "nvda_dd": -49.2,
+      "ndx_dd": -17.25,
+      "tnx": 4.86,
+      "vix": 24.61,
+      "hy_oas": 380,
+      "move": 92.36,
+      "term_premium": 0.9048,
+      "breakeven": 2.08,
+      "brent": 84.52,
+      "orcl": 98.6,
+      "crwv": 39.55,
+      "e2_ratio": 1.06
+    },
+    "trackers": {
+      "aibubble_watch": {
+        "v": 83.7,
+        "label": "Extreme",
+        "date": "2026-12-14",
+        "carried": false
+      },
+      "aibubblemonitor": {
+        "v": 43.1,
+        "label": "Neutral",
+        "date": "2026-12-14",
+        "carried": false
+      },
+      "polymarket_burst": {
+        "v": 29.25,
+        "v2027": 84.5,
+        "date": "2026-12-14",
+        "carried": false
+      }
+    },
+    "top": [
+      {
+        "kind": "HARD",
+        "t": "Oracle's Q2 FY27 release puts remaining performance obligations at $638bn, down $26bn from $664bn a quarter earlier despite $42bn of new cloud contracts, which turns G3 red and, with D1, sets Stage 3.",
+        "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm"
+      },
+      {
+        "kind": "HARD",
+        "t": "OpenAI's funding round reached 90 days from its Sep 15 first report with no close of the remainder found, after the FT reported on Dec 1 that it was struggling to fill it: G1 turns yellow and circularity is BREAKING.",
+        "url": "https://www.cnbc.com/2026/12/01/investors-await-huangs-hearing-with-stock-futures-cautiously-higher.html"
+      },
+      {
+        "kind": "HARD",
+        "t": "Neocloud lenders are still funding: CoreWeave closed a $4.347bn GPU loan at SOFR plus 3.00% and Applied Digital $1.49bn of 8.5% secured notes issued at 95.607, while NVDA and the SOX each fell 3.07%.",
+        "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm"
+      }
+    ],
+    "sources": {
+      "T1": 12,
+      "T2": 1,
+      "T3": 1,
+      "T4": 3,
+      "T5": 2
+    },
+    "run_url": null,
+    "brief": "briefs/2026-12-14.md"
   }
 ]

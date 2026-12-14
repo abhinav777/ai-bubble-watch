@@ -402,16 +402,12 @@
   ],
   "calendar": [
     {
-      "when": "Dec 14",
-      "what": "Oracle Q2 FY27 results after the close: total and current RPO (G3), capex plan (B1), financing (C1) -- concern c73."
-    },
-    {
       "when": "~Jan 9, 2027",
       "what": "Whether Nscale closes its $30bn+ financing for Anthropic's West Virginia campus on clean terms (concern c71), and whether a second top neocloud discloses its own pause or financing gap (concern c72)."
     },
     {
       "when": "Mid-Dec",
-      "what": "OpenAI's round reaches 90 days from its Sep 15 first report on Dec 14 unless closed (G1, c11); reported $11bn first tranche closed Nov6 at $1.25T. BofA's December FMS (E1, concern c49)."
+      "what": "BofA's December Global Fund Manager Survey (E1, concern c49). OpenAI's round passed 90 days open on Dec 14 (G1 now yellow); a close of the remainder would bear on G1 and D2."
     },
     {
       "when": "~Dec 17",
@@ -424,6 +420,14 @@
     {
       "when": "Dec 18",
       "what": "Concern c65 (second OpenAI revenue-stall corroboration) and c66 (Nvidia's overdue 10-Q) deadlines."
+    },
+    {
+      "when": "~Dec 15-21",
+      "what": "Oracle's Q2 FY27 10-Q: why total RPO fell $26bn quarter on quarter, any contract modification with its largest customer, current RPO share (G3, concern c74)."
+    },
+    {
+      "when": "~Dec 18",
+      "what": "First-week secondary trading of Applied Digital's $1.49bn 8.5% notes issued at 95.607 on Dec 11 (C4, concern c75)."
     }
   ],
   "changelog": [

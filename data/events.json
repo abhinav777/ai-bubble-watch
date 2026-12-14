@@ -2734,5 +2734,81 @@
     "basis": "opened",
     "h": "FT says OpenAI is struggling to fill its $20bn round",
     "dir": "toward"
+  },
+  {
+    "date": "2026-12-14",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "G3",
+      "B1"
+    ],
+    "t": "Oracle's Q2 FY27 results (8-K with release, Dec 14, read at source): remaining performance obligations $638bn, down $26bn from $664bn at the end of Q1 (10-Q XBRL), although Oracle says it signed $42bn of new cloud infrastructure contracts with Google, Meta and others in the quarter. The release names no customer and no contract modification. Total RPO falling quarter on quarter is G3's red test; settles concern c73 and removes the Dec 14 calendar item.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "Oracle's order backlog falls to $638bn from $664bn",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-14",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "B1",
+      "B3",
+      "C1"
+    ],
+    "t": "In the same release Oracle beat its revenue guidance: Q2 revenue up 38% to $22.1bn, cloud infrastructure up 146% to $10.0bn; it reaffirmed fiscal 2027 capex of $90-95bn gross (~$70bn net), reported free cash flow of -$24.4bn on capex pulled forward, said it is fully funded for fiscal 2027-2030 after its $20bn stock and note sale, and expects to defer ~$110bn of outlays through customer prepayments, customer-provided hardware and vendor financing.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526495937/orcl-ex99_1.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "Oracle beats revenue guide, reaffirms $90-95bn capex",
+    "dir": "against"
+  },
+  {
+    "date": "2026-12-14",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "G1",
+      "D2"
+    ],
+    "t": "OpenAI's up-to-$20bn funding round, first reported Sep 15, reached 90 days open on Dec 14: CNBC (Dec 1, crediting the FT) reported it struggling to close with the investor window extended, and no close beyond the $11bn first tranche of Nov 6 was found. A round open 90+ days is G1's yellow test; settles concern c11 in part.",
+    "url": "https://www.cnbc.com/2026/12/01/investors-await-huangs-hearing-with-stock-futures-cautiously-higher.html",
+    "tag": null,
+    "basis": "opened",
+    "h": "OpenAI's funding round passes 90 days without closing",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-14",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "C4",
+      "C5"
+    ],
+    "t": "CoreWeave's 8-K (filed Dec 14): a subsidiary entered a $4.347bn delayed-draw term loan on Dec 11, Morgan Stanley and MUFG arranging, at SOFR plus 3.00%, maturing Dec 2032, to buy GPU servers for a customer contract, with a 1.15x debt-service-coverage covenant from late 2027.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1769628/000176962826000496/crwv-20261211.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "CoreWeave closes $4.35bn GPU-backed term loan",
+    "dir": "against"
+  },
+  {
+    "date": "2026-12-14",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "C4",
+      "C5"
+    ],
+    "t": "Applied Digital's 8-K (filed Dec 14): its subsidiary completed $1.49bn of 8.500% senior secured notes due 2031 on Dec 11, issued at 95.607% of face, to build a 150 MW building at Delta Forge 1 in Louisiana leased to a Meta subsidiary. The deep issue discount prices the risk; the first-week secondary price is not yet found.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1144879/000149315226056589/form8-k.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "Applied Digital sells $1.49bn of notes at 95.6",
+    "dir": "neutral"
   }
 ]
