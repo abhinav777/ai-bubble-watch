@@ -47,6 +47,7 @@ The full rules are in [docs/routine-prompt.md](docs/routine-prompt.md), which is
 - `LICENSE`, `LICENSE-DATA`, `SECURITY.md`: the two licenses and how to report a security problem. See the last two sections.
 - `scripts/changelog_md.py`: writes `docs/CHANGELOG.md` from the changelog array in `data/framework.json`.
 - `scripts/fcf.py`: writes `data/fcf.json`, the five hyperscalers' free cash flow after capex over the last four reported quarters, from the tagged cash-flow lines in their SEC filings. Context for signal B1; it sets no color.
+- `scripts/cds.py`: writes `data/cds.json`, Oracle's five-year CDS spread day by day, from the public record of trades that DTCC's swap data repository publishes under SEC rules. Each trade is reported as a coupon plus an upfront payment; the script converts it to a spread with the standard quoting model, good to about 10bp. It is the first source for signal C1.
 - `scripts/sec_text.py`: the reader the runs use to print the passages of an SEC filing. To use it yourself, set `SEC_USER_AGENT` to your own name and contact address first, as SEC asks of automated readers.
 
 ## Run it yourself
@@ -65,6 +66,7 @@ python3 tests/validate_test.py
 python3 tests/sec_text_test.py
 python3 tests/docs_sync_test.py
 python3 tests/fcf_test.py
+python3 tests/cds_test.py
 for f in tests/*.test.js; do node "$f"; done
 ```
 
@@ -78,6 +80,7 @@ Can be recomputed from the stored data, and is, on every push:
 - the list of changed signals, against the previous row
 - E2 and E3 from their stored inputs, for rows from Dec 11, 2026
 - that an Oracle CDS print inside its age limit names its data provider, for rows from Dec 15, 2026
+- that an Oracle CDS reading taken from DTCC's trade record is a day of `data/cds.json` and wears that day's band, for rows from Dec 15, 2026. Run `python3 scripts/cds.py --force` to rebuild the last ten days of that file from DTCC yourself
 
 Cannot be reproduced:
 

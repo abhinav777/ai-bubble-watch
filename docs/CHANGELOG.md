@@ -2,6 +2,10 @@
 
 Changes to the rules, the data sources and the dashboard, newest first. This file is written from the `changelog` array in `data/framework.json` by `scripts/changelog_md.py`; daily readings live in `data/runs.json` and the briefs.
 
+## 2026-12-15
+
+C1: Oracle's CDS is now read from the public record of trades. US rules make dealers report every single-name CDS trade, and DTCC's data repository publishes them free, one file a day. scripts/cds.py reads those files, converts each new trade in Oracle's on-the-run five-year contract from its upfront payment to a spread and stores the daily median in data/cds.json. On Dec 4 the trades ran from 388 to 404bp against a Markit close of 384.87bp; two trades on which a dealer stated the spread came back within 1bp. The trade record leads and a named provider's print is its cross-check. The checker holds C1 to the file: a reading that names DTCC must be a day of it, in that day's band, and the row may not rest on an older reading than the file holds.
+
 ## 2026-12-15 (C1: a print that names its data provider counts as read)
 
 Oracle's credit default swap prices are sold by data providers and reach the public only when a wire quotes them. The wire pages could not be opened for eight weeks, so C1 sat on its Oct 15 print of 288 basis points, marked stale, while newspapers carried a Markit print of 384.87 on Dec 4. From Dec 15 a C1 print counts as read when the page opened states the level, the date it refers to and the data provider that produced it, even when that page is a newspaper or a relay of a wire story. A second publisher must give the same three facts. The row names the provider in a new field on C1, and the checker requires it whenever the print is within its 10-day age limit. Such a print also counts toward Stage 5, which still needs a second fresh credit red. A level with no date or no named provider stays a lead: reports of a level above 400 basis points give neither. The bands, the age limit and every other signal are unchanged.

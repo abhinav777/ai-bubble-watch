@@ -59,6 +59,13 @@ check("the prompt states C1's provider rule and puts the provider in the row", '
 check("Stage 5 lets C1's provider rule count, in the prompt, framework.json and the framework document",
       "a print that meets C1's provider rule counts as read at source" in '\n'.join(prompt) and 'the data provider' in stages[5]
       and 'a print that meets the provider rule above counts as read at source' in doc)
+check("the prompt, framework.json and the framework document read C1 from DTCC's trade record first",
+      'Trade record (added Dec 15)' in in_prompt.get('C1', '') and '`python3 scripts/cds.py`' in '\n'.join(prompt) and '"DTCC trades"' in in_prompt.get('C1', '')
+      and 'Trade record (added 2026-12-15)' in fw['scoring']['rule'] and "DTCC's public record of trades" in stages[5] and 'scripts/cds.py' in doc)
+check('the prompt and the script agree on the provider name, the edge and the bands',
+      all(x in read('scripts', 'cds.py') for x in ("PROVIDER = 'DTCC trades'", 'EDGE = 10', 'BANDS = (150, 250)', 'MIN_TRADES = 3')) and 'within 10bp of 150 or 250' in in_prompt.get('C1', '')
+      and all(x in read('scripts', 'validate.py') for x in ("CDS_PROVIDER = 'DTCC trades'", 'CDS_EDGE = 10', 'CDS_MIN_TRADES = 3')))
+check('the Feeds line has a place for DTCC', 'DTCC ok|kept|failed' in '\n'.join(prompt))
 check('the prompt names the three stress flags in the row', all(('"%s"' % f) in '\n'.join(prompt) for f in ('credit_stress', 'revenue_stress', 'capex_stress')))
 
 counted = sum(1 for sid in signals if sid[0] in 'ABCDE')

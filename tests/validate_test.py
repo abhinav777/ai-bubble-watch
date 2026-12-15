@@ -27,7 +27,7 @@ def run(files, spec=None):
     try:
         for d in ('data', 'briefs', 'docs'):
             shutil.copytree(os.path.join(ROOT, d), os.path.join(tmp, d))
-        for name, obj in dict({BRIEF: BRIEF_TEXT}, **files).items():
+        for name, obj in dict({BRIEF: BRIEF_TEXT, 'cds.json': NO_CDS}, **files).items():
             if isinstance(obj, str):  # a text file, addressed from the repository root
                 with open(os.path.join(tmp, name), 'w') as f:
                     f.write(obj)
@@ -65,6 +65,7 @@ def next_trading_day(after):
 DAY = max(next_trading_day(load('runs.json')[-1]['date']), '2026-12-11')  # the synthetic row's date
 BRIEF = os.path.join('briefs', DAY + '.md')
 BRIEF_TEXT = '## AI Bubble Check\n\n## Evidence against deflation\nNone found. Searched: supplier results, capex guidance.\n'
+NO_CDS = {'fetched': DAY, 'rate': 0.046, 'rate_fitted': '2026-12-04', 'days': []}  # an empty trade record: the real data/cds.json changes daily, so no case leans on it
 sys.path.insert(0, os.path.join(ROOT, 'scripts'))
 import validate as V  # noqa: E402  (only for the base row: the cases below state their own expectations)
 HOLIDAYS = set(load('framework.json').get('market_holidays', []))
@@ -119,8 +120,11 @@ def base(history=None, day=None):
     The row starts as a copy of the latest real row, so every field the checker derives is derived again here:
     a copy is only clean by luck. Whatever the real row carried (stale marks, a cut, a level one close short of
     moving, a red in pillar G), the synthetic row has to stand on its own."""
-    runs, events = history if history is not None else load('runs.json'), load('events.json')
+    runs, events = copy.deepcopy(history) if history is not None else load('runs.json'), load('events.json')
     day = day or DAY
+    for h in runs:  # the cases bring their own trade record, which does not hold the real rows' days: here a real reading from it becomes a provider's print
+        if isinstance(h.get('signals'), dict) and (h['signals'].get('C1') or {}).get('provider') == V.CDS_PROVIDER:
+            h['signals']['C1']['provider'] = 'Markit'
     last = runs[-1]
     row = copy.deepcopy(last)
     row.update(date=day, close_date=day, as_of='close', changed=[])
@@ -136,8 +140,8 @@ def base(history=None, day=None):
         t['carried'] = False
     row['brief'] = os.path.join('briefs', day + '.md')
     row['pauses'] = []
-    if row['signals']['C1']['c'] != 'N':            # every reading is fresh, and a fresh Oracle CDS print names its data provider
-        row['signals']['C1']['provider'] = row['signals']['C1'].get('provider') or 'Markit'
+    if row['signals']['C1']['c'] != 'N':            # every reading is fresh, and a fresh Oracle CDS print names its data provider:
+        row['signals']['C1']['provider'] = 'Markit'  # never the real row's 'DTCC trades', which would need today's day in the trade record
     want = {}
     # level signals: the same number two closes running gives that number's band, even where the real row was one close short
     for k, (key, fn, lo, hi) in V.LEVELS.items():
@@ -186,7 +190,7 @@ def report(name, ok, expect, code, out):
         print('     ' + '\n     '.join(l for l in out.splitlines() if l.startswith(('ERROR', 'REFUSED')))[:1500])
 
 
-def case(name, expect, mutate, also=(), absent=(), side=None, brief=None):
+def case(name, expect, mutate, also=(), absent=(), side=None, brief=None, cds=None):
     """expect: text of the ERROR the checker must print, or None for a pass. also / absent: text that must / must not be printed.
     side: a function that edits the default layout's side file of reads before the check."""
     runs, events = base()
@@ -194,6 +198,8 @@ def case(name, expect, mutate, also=(), absent=(), side=None, brief=None):
     files = {'runs.json': runs, 'events.json': events}
     if brief is not None:
         files[BRIEF] = brief
+    if cds is not None:
+        files[os.path.join('data', 'cds.json') if isinstance(cds, str) else 'cds.json'] = cds
     if side:
         reads = load(os.path.join('extra', 'reads.json'))
         side(reads)
@@ -338,6 +344,58 @@ case('a stale Oracle CDS print needs no provider', None, painted(then=lambda row
 case('a stale Oracle CDS print may keep the provider of its last print', None, painted(then=aged('C1', 11, True)))
 case('a provider on a signal other than C1', "'provider' belongs to C1 only", lambda row, *_: row['signals']['C3'].update(provider='FRED'))
 case('a provider that is not a name', "'provider' must be the name of the data provider", lambda row, *_: row['signals']['C1'].update(provider=''))
+
+
+def trade_record(*days):
+    """What scripts/cds.py stores: (trading days before the synthetic row, median in bp, number of five-year trades) for each day."""
+    out = []
+    for back, bp, n in days:
+        d = sessions_back(back)
+        x = {'date': d, 'maturity': '2031-12-20', 'trades': n, 'rows': 1000, 'oracle_rows': 20,
+             'file': 'https://kgc0418-tdw-data-0.s3.amazonaws.com/sec/eod/SEC_CUMULATIVE_CREDITS_%s.zip' % d.replace('-', '_')}
+        if n:
+            x.update(low=bp - 4, median=bp, high=bp + 6, last=bp + 1, last_time='20:32', stated=[], rate=0.046)
+        out.append(x)
+    return dict(NO_CDS, days=sorted(out, key=lambda x: x['date']))
+
+
+def oracle(back, color='R', provider='DTCC trades'):
+    """C1 in this color, observed `back` trading days before the row, from this provider."""
+    def m(row, runs, events):
+        paint(row, runs, **dict(CALM, C1=color))
+        row['signals']['C1'].update(as_of=sessions_back(back), provider=provider)
+        restage(row)
+    return m
+
+
+def broken(record, **fields):
+    record['days'][-1].update(fields)
+    return record
+
+
+case('Oracle CDS scored from the trade record', None, oracle(1), cds=trade_record((2, 394, 5), (1, 384, 8)))
+case('a trade-record reading on a day the record does not hold', 'has no day', oracle(0), cds=trade_record((2, 394, 5), (1, 384, 8)))
+case('a trade-record reading on a day with too few trades', 'or more five-year trades', oracle(1), cds=trade_record((2, 394, 5), (1, 384, 2)))
+case('a thin newest day does not bind the row', None, oracle(2), cds=trade_record((2, 394, 5), (1, 300, 2)))
+case('a trade-record reading scored outside its band', 'which is R under the bands', oracle(1, 'Y'), cds=trade_record((1, 384, 8)))
+case('a yellow level scored yellow', None, oracle(1, 'Y'), cds=trade_record((1, 190, 8)))
+case('a yellow level scored red', 'which is Y under the bands', oracle(1, 'R'), cds=trade_record((1, 190, 8)))
+case('near the red line the level may stay yellow', None, oracle(1, 'Y'), cds=trade_record((1, 256, 8)))
+case('near the red line the level may be red', None, oracle(1, 'R'), cds=trade_record((1, 256, 8)))
+case('near the red line the level is not green', 'which is R/Y under the bands', oracle(1, 'G'), cds=trade_record((1, 256, 8)))
+case('near the green line the level may stay green', None, oracle(1, 'G'), cds=trade_record((1, 157, 8)))
+case('clear of both lines by more than 10bp only one color stands', 'which is Y under the bands', oracle(1, 'G'), cds=trade_record((1, 161, 8)))
+case('an older trade-record day while the record holds a newer one', 'holds a newer one', oracle(3), cds=trade_record((3, 394, 5), (1, 384, 8)))
+case('an older provider print while the record holds a newer reading', 'holds a newer one', oracle(3, provider='Markit'), cds=trade_record((3, 394, 5), (1, 384, 8)))
+case('a stale print while the record holds a fresh reading', 'holds a newer one', painted(then=aged('C1', 11, True)), cds=trade_record((1, 384, 8)))
+case('a provider print on the day of the newest reading stands', None, oracle(1, provider='Markit'), cds=trade_record((1, 384, 8)))
+case('a provider print dated after the newest reading stands', None, oracle(0, provider='Markit'), cds=trade_record((2, 394, 5)))
+case('a stale trade-record reading keeps its mark and its provider', None, lambda row, runs, events: (oracle(11)(row, runs, events), aged('C1', 11, True)(row)),
+     cds=trade_record((11, 394, 5)))
+case('a trade record edited by hand', 'cds.json: the entry for', oracle(1), cds=broken(trade_record((1, 384, 8)), median=500))
+case('a trade record whose file is not DTCC\'s daily file', 'cds.json: the entry for', oracle(1), cds=broken(trade_record((1, 384, 8)), file='https://example.com/x.zip'))
+case('a trade record out of date order', 'cds.json: the entry for', oracle(1), cds=dict(NO_CDS, days=trade_record((2, 394, 5), (1, 384, 8))['days'][::-1]))
+case('a trade record that is not JSON', 'cds.json: not valid JSON', lambda row, *_: None, cds='{"fetched": ')
 case('a brief without the counter-evidence section', "has no '## Evidence against deflation' section", lambda row, *_: None, brief='## AI Bubble Check\n')
 
 

@@ -23,6 +23,10 @@ CUT_FROM = '2026-12-11'         # from this date the daily check writes read_par
 PAUSE_WINDOW = 20               # trading days in which two top-tier pauses make Stage 4
 BREADTH_FROM = '2026-12-11'     # from this date: Stages 3 and 4 need breadth, readings have age limits, A6 and E2 are steadier
 PROVIDER_FROM = '2026-12-15'    # from this date a C1 print inside its age limit names the data provider that produced it
+CDS_FROM = '2026-12-15'         # from this date C1 is held to the trade record that scripts/cds.py stores in data/cds.json
+CDS_PROVIDER = 'DTCC trades'    # C1's "provider" when its level is a day of that file
+CDS_MIN_TRADES = 3              # a day with fewer five-year trades is stored but carries no reading
+CDS_EDGE = 10                   # bp: this close to 150 or 250 the converted level cannot tell the two colors apart
 STAGE_RULES_FROM = '2026-11-11'  # the stage rule as it stood until BREADTH_FROM
 HYSTERESIS_FROM = '2026-11-09'   # first row whose previous row was also scored under the Nov 6 rules
 ALL34_FROM = '2026-11-06'
@@ -196,6 +200,47 @@ def staged(sig, stale, pauses=0):
                'capex_stress': not four and (c('B2') == 'R' or c('B4') == 'R')}
 
 
+def read_cds():
+    """{date: entry} from data/cds.json, the Oracle CDS trade record that scripts/cds.py writes; {} when the file is absent or broken."""
+    path = os.path.join(ROOT, 'data', 'cds.json')
+    if not os.path.exists(path):
+        return {}
+    hint = 'do not edit it by hand, run python3 scripts/cds.py --force'
+    try:
+        with open(path) as f:
+            d = json.load(f)
+    except ValueError:
+        err('cds.json: not valid JSON; ' + hint)
+        return {}
+    num = lambda v: isinstance(v, (int, float)) and not isinstance(v, bool)  # noqa: E731
+    days = d.get('days') if isinstance(d, dict) else None
+    if not isinstance(days, list) or not is_date(d.get('fetched')) or not num(d.get('rate')) or not 0.0 <= d['rate'] <= 0.12:
+        err("cds.json: not in the shape scripts/cds.py writes (a 'fetched' date, a 'rate' and a list of 'days'); " + hint)
+        return {}
+    out = {}
+    for x in days:
+        ok = isinstance(x, dict) and is_date(x.get('date')) and isinstance(x.get('trades'), int) and not isinstance(x.get('trades'), bool) and x['trades'] >= 0
+        ok = ok and ok_url(x.get('file')) and ('SEC_CUMULATIVE_CREDITS_' + x['date'].replace('-', '_')) in x['file'] and is_date(x.get('maturity'))
+        if ok and x['trades']:
+            ok = all(num(x.get(k)) for k in ('low', 'median', 'high', 'last')) and 1 <= x['low'] <= x['median'] <= x['high'] <= 10000 and x['low'] <= x['last'] <= x['high']
+        if not ok or x['date'] in out or (out and x['date'] < max(out)):
+            err(f"cds.json: the entry for {x.get('date') if isinstance(x, dict) else x!r} is not as scripts/cds.py writes it "
+                "(one entry a day in date order, its DTCC file, the trade count and, when there are trades, low <= median <= high in bp); " + hint)
+            return {}
+        out[x['date']] = x
+    return out
+
+
+def cds_colors(bp):
+    """The colors C1 may take at this level: its band, and both neighbours when the level is within CDS_EDGE of 150 or 250."""
+    allowed = {'R' if bp > 250 else 'Y' if bp >= 150 else 'G'}
+    if abs(bp - 250) <= CDS_EDGE:
+        allowed |= {'Y', 'R'}
+    if abs(bp - 150) <= CDS_EDGE:
+        allowed |= {'G', 'Y'}
+    return allowed
+
+
 def a6_color(rows, prev_color, sessions_between):
     """A6 from the stored closes: rout days in the last five sessions, held until the window is clean. None when it cannot be told."""
     sess = []
@@ -267,6 +312,8 @@ def main():
 
     def trading_day(d):
         return datetime.date.fromisoformat(d).weekday() < 5 and d not in holidays
+
+    cds_days = read_cds()
 
     def sessions_between(a, b):
         """Trading days after a, up to and including b."""
@@ -387,6 +434,25 @@ def main():
             elif c1.get('c') in ('R', 'Y', 'G') and 'C1' not in stale and 'provider' not in c1:
                 err(f"{tag} C1: a print inside its age limit must name its data provider in 'provider' (Markit, S&P Global, ICE and the like); "
                     "a level without one is a lead, so keep the last dated print and its as_of")
+
+        # Oracle's CDS from the trade record: a C1 that names DTCC must be a day of data/cds.json, in that day's band,
+        # and the newest row may not sit on an older reading than the file holds
+        if d >= CDS_FROM and cds_days:
+            c1 = sig.get('C1') if isinstance(sig.get('C1'), dict) else {}
+            seen = c1.get('as_of')
+            if c1.get('provider') == CDS_PROVIDER and is_date(seen) and seen >= min(cds_days):
+                x = cds_days.get(seen)
+                if not x or x['trades'] < CDS_MIN_TRADES:
+                    err(f"{tag} C1: provider {CDS_PROVIDER!r} with as_of {seen}, but data/cds.json has no day {seen} with {CDS_MIN_TRADES} or more five-year trades; "
+                        "use the day that python3 scripts/cds.py --print names")
+                elif c1.get('c') not in cds_colors(x['median']):
+                    err(f"{tag} C1: data/cds.json has {x['median']}bp on {seen}, which is {'/'.join(sorted(cds_colors(x['median'])))} under the bands "
+                        f"(<150 G, 150-250 Y, >250 R), not {c1.get('c')}")
+            good = sorted(k for k, x in cds_days.items() if x['trades'] >= CDS_MIN_TRADES and k <= d)
+            if n == len(runs) - 1 and good and is_date(seen) and seen < good[-1] and c1.get('c') in ('R', 'Y', 'G'):
+                x = cds_days[good[-1]]
+                err(f"{tag} C1: its reading is dated {seen}, but data/cds.json holds a newer one, {x['median']}bp on {good[-1]}: score C1 from it "
+                    f"(python3 scripts/cds.py --print gives the sentence; as_of {good[-1]}, provider {CDS_PROVIDER!r}) or from a named provider's print dated on or after it")
 
         col = lambda k: sig.get(k, {}).get('c')  # noqa: E731
         cnt = {x: sum(1 for k in sig if k[0] in 'ABCDE' and col(k) == x) for x in 'RYGN'}
