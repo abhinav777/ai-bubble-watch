@@ -494,10 +494,10 @@
     ],
     "resolve_if": "Anthropic's next filing (10-Q or further S-1 amendment) or IPO prospectus financials",
     "deadline": "2026-12-15",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "expired",
+    "resolved": "2026-12-15",
+    "outcome": "No Anthropic filing with new financials by Dec 15: its SEC index (read Dec 15) shows the Nov 25 8-K as the latest, after the Nov 19 prospectus. G4 stays yellow on the S-1/A's Q3 operating loss of $567mn and $895.4bn of commitments.",
+    "url": "https://data.sec.gov/submissions/CIK0002130357.json"
   },
   {
     "id": "c34",
@@ -1092,10 +1092,10 @@
     ],
     "resolve_if": "Oracle's Q2 FY27 10-Q read at source (RPO note, customer concentration, contract modification wording)",
     "deadline": "2026-12-31",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "did_not",
+    "resolved": "2026-12-15",
+    "outcome": "Oracle's Q2 FY27 10-Q (Dec 15) attributes the RPO reduction to contracts canceled or no longer expected to be served under a November US rule restricting advanced computing services to customers headquartered in designated locations; it describes no large-customer modification and does not mention OpenAI. Total RPO still fell, so G3 stays red.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm"
   },
   {
     "id": "c75",
@@ -1107,6 +1107,37 @@
     ],
     "resolve_if": "An opened T1-T3 secondary price for the notes in the week after Dec 11, or Dec 21 passing with none",
     "deadline": "2026-12-21",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c76",
+    "opened": "2026-12-15",
+    "concern": "A second credit signal (C3, C4 or C5) turns red on a fresh dated print while Oracle's five-year CDS in DTCC's trade record stays above 250bp, meeting Stage 5's breadth test",
+    "signals": [
+      "C1",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "resolve_if": "A second fresh credit red (HY OAS above 500bp, an AI deal trading below 95 in its first week, or neocloud bonds below 80) with C1 still red; or C1 falling below 250bp",
+    "deadline": "2027-01-14",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c77",
+    "opened": "2026-12-15",
+    "concern": "Oracle's 90-day review under the November advanced-computing rule removes further remaining performance obligations, so its next report shows total RPO falling again quarter on quarter",
+    "signals": [
+      "G3"
+    ],
+    "resolve_if": "Oracle's Q3 FY27 results or an 8-K stating RPO at Feb 28, 2027 or a further reduction under the rule",
+    "deadline": "2027-03-31",
     "status": "open",
     "resolved": null,
     "outcome": null,

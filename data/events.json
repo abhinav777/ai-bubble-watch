@@ -2810,5 +2810,63 @@
     "basis": "opened",
     "h": "Applied Digital sells $1.49bn of notes at 95.6",
     "dir": "neutral"
+  },
+  {
+    "date": "2026-12-15",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "G3",
+      "G2"
+    ],
+    "t": "Oracle's Q2 FY27 10-Q (filed Dec 15, read at source): RPO $638bn at Nov 30, about 15% due within 12 months. It says a US rule issued in November restricting advanced computing services to customers headquartered in designated locations led Oracle to reduce RPO for contracts it has canceled or no longer expects to serve, with its review continuing during a 90-day grace period. No large-customer contract modification is described and 'OpenAI' does not appear. G3 stays red (total RPO fell QoQ); settles concern c74 as did_not and removes the Oracle 10-Q calendar item.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "Oracle's 10-Q ties backlog cut to a US export rule",
+    "dir": "neutral"
+  },
+  {
+    "date": "2026-12-15",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "C1"
+    ],
+    "t": "First row scored on DTCC's public trade record: Oracle's on-the-run five-year CDS traded at a median of about 384bp on Dec 14 (8 trades, 381-389bp), after 394bp on Dec 11 and 396bp on Dec 10. C1's red is fresh for the first time since its Oct 15 print; it is the only credit red, so Stage 5's breadth test is not met.",
+    "url": "https://kgc0418-tdw-data-0.s3.amazonaws.com/sec/eod/SEC_CUMULATIVE_CREDITS_2026_12_14.zip",
+    "tag": null,
+    "basis": "opened",
+    "h": "Trade record puts Oracle's CDS near 384bp",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-15",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "D1",
+      "B1"
+    ],
+    "t": "Cloudflare's 8-K (filed Dec 14): on Dec 10 it agreed to provide a leading US-based AI company with CPU compute infrastructure services in tranches during 2027, each committed for 84 months, for about $7.9bn in aggregate payments, and expects about $2.3bn of related capex. The customer may stop paying for late capacity and terminate on certain delays.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1477333/000147733326000063/cloud-20261210.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "Cloudflare signs $7.9bn compute deal with an AI lab",
+    "dir": "against"
+  },
+  {
+    "date": "2026-12-15",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "E1"
+    ],
+    "t": "Calendar item 'Mid-Dec BofA FMS' passed. Lead only: relays of BofA's December Global Fund Manager Survey (Dec 15) give an AI bubble as the #1 tail risk at 35% (34% in November) with cash down to 3.5%, and Yahoo Finance's live blog cites 56% expecting a major AI spender to cut capex within six months and 42% seeing AI debt as the likeliest credit-event source. No T1-T3 copy could be opened (longbridge.com and roic.ai refused); E1 stays yellow either way, and concern c49 stays open.",
+    "url": "https://finance.yahoo.com/markets/live/stock-market-today-tuesday-december-15-dow-sp-500-nasdaq-ppi-bitcoin-135520987.html",
+    "tag": "conflicted: underwriter and strategist",
+    "basis": "snippet",
+    "h": "BofA December survey: AI bubble top tail risk, per relays",
+    "dir": "toward"
   }
 ]

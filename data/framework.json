@@ -406,10 +406,6 @@
       "what": "Whether Nscale closes its $30bn+ financing for Anthropic's West Virginia campus on clean terms (concern c71), and whether a second top neocloud discloses its own pause or financing gap (concern c72)."
     },
     {
-      "when": "Mid-Dec",
-      "what": "BofA's December Global Fund Manager Survey (E1, concern c49). OpenAI's round passed 90 days open on Dec 14 (G1 now yellow); a close of the remainder would bear on G1 and D2."
-    },
-    {
       "when": "~Dec 17",
       "what": "Next Census BTOS cycle (202625) -- tests whether D4's Dec3 plateau (24.6%) extends or reverses (concern c63)."
     },
@@ -422,12 +418,16 @@
       "what": "Concern c65 (second OpenAI revenue-stall corroboration) and c66 (Nvidia's overdue 10-Q) deadlines."
     },
     {
-      "when": "~Dec 15-21",
-      "what": "Oracle's Q2 FY27 10-Q: why total RPO fell $26bn quarter on quarter, any contract modification with its largest customer, current RPO share (G3, concern c74)."
-    },
-    {
       "when": "~Dec 18",
       "what": "First-week secondary trading of Applied Digital's $1.49bn 8.5% notes issued at 95.607 on Dec 11 (C4, concern c75)."
+    },
+    {
+      "when": "~Mar 2027",
+      "what": "Oracle's Q3 FY27 results: RPO after the 90-day review under the November advanced-computing rule (G3, concern c77)."
+    },
+    {
+      "when": "Dec 17-20",
+      "what": "BofA's December FMS seen only in relays (AI bubble 35%, cash 3.5%): a T1-T3 copy would settle concern c49 (E1)."
     }
   ],
   "changelog": [
