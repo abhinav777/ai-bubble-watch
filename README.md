@@ -77,6 +77,7 @@ Can be recomputed from the stored data, and is, on every push:
 - the colors of the price and rate signals (A1, A2, A3, A5, F1, F2) from the stored market numbers, including the two-close rule, since Nov 9, 2026
 - the list of changed signals, against the previous row
 - E2 and E3 from their stored inputs, for rows from Dec 11, 2026
+- that an Oracle CDS print inside its age limit names its data provider, for rows from Dec 15, 2026
 
 Cannot be reproduced:
 

@@ -136,6 +136,8 @@ def base(history=None, day=None):
         t['carried'] = False
     row['brief'] = os.path.join('briefs', day + '.md')
     row['pauses'] = []
+    if row['signals']['C1']['c'] != 'N':            # every reading is fresh, and a fresh Oracle CDS print names its data provider
+        row['signals']['C1']['provider'] = row['signals']['C1'].get('provider') or 'Markit'
     want = {}
     # level signals: the same number two closes running gives that number's band, even where the real row was one close short
     for k, (key, fn, lo, hi) in V.LEVELS.items():
@@ -331,6 +333,11 @@ case('an old red does not count toward a stage but keeps its flag', None,
      painted(D3='R', B3='R', then=lambda row: (aged('B3', 80, True)(row), expect_row(stage=row['stage'], revenue_stress=True)(row), expect_row(stage=min(row['stage'], 2))(row))))
 case('an old red counted toward Stage 3', 'but the colors give Stage',
      painted(D3='R', B3='R', then=lambda row: (aged('B3', 80, True)(row), row.update(stage=3, revenue_stress=False))))
+case('a fresh Oracle CDS print without its data provider', 'must name its data provider', lambda row, *_: row['signals']['C1'].pop('provider'))
+case('a stale Oracle CDS print needs no provider', None, painted(then=lambda row: (aged('C1', 11, True)(row), row['signals']['C1'].pop('provider'))))
+case('a stale Oracle CDS print may keep the provider of its last print', None, painted(then=aged('C1', 11, True)))
+case('a provider on a signal other than C1', "'provider' belongs to C1 only", lambda row, *_: row['signals']['C3'].update(provider='FRED'))
+case('a provider that is not a name', "'provider' must be the name of the data provider", lambda row, *_: row['signals']['C1'].update(provider=''))
 case('a brief without the counter-evidence section', "has no '## Evidence against deflation' section", lambda row, *_: None, brief='## AI Bubble Check\n')
 
 

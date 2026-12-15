@@ -55,6 +55,10 @@ for name, text in (('the prompt', stage_rule), ('framework.json', stages.get(3, 
     check('%s: Stage 4 has the third path, two top-tier pauses inside 20 trading days' % name, re.search(r'pauses at two or more different top-tier companies inside 20 trading days', text) is not None)
 check('the prompt asks for the counter-evidence section by the name the checker looks for', sum('## Evidence against deflation' in l for l in prompt) >= 3)
 check('the prompt puts the pauses list in the row', '"pauses":[{"company"' in '\n'.join(prompt))
+check("the prompt states C1's provider rule and puts the provider in the row", 'Provider rule (added Dec 15)' in in_prompt.get('C1', '') and '"provider":"<the data provider' in '\n'.join(prompt))
+check("Stage 5 lets C1's provider rule count, in the prompt, framework.json and the framework document",
+      "a print that meets C1's provider rule counts as read at source" in '\n'.join(prompt) and 'the data provider' in stages[5]
+      and 'a print that meets the provider rule above counts as read at source' in doc)
 check('the prompt names the three stress flags in the row', all(('"%s"' % f) in '\n'.join(prompt) for f in ('credit_stress', 'revenue_stress', 'capex_stress')))
 
 counted = sum(1 for sid in signals if sid[0] in 'ABCDE')

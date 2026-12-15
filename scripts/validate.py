@@ -22,6 +22,7 @@ RETIRED_TRACKER = ('boomorbubble', '2026-12-11')   # its publisher retired it; r
 CUT_FROM = '2026-12-11'         # from this date the daily check writes read_parts on its row and h and dir on its events
 PAUSE_WINDOW = 20               # trading days in which two top-tier pauses make Stage 4
 BREADTH_FROM = '2026-12-11'     # from this date: Stages 3 and 4 need breadth, readings have age limits, A6 and E2 are steadier
+PROVIDER_FROM = '2026-12-15'    # from this date a C1 print inside its age limit names the data provider that produced it
 STAGE_RULES_FROM = '2026-11-11'  # the stage rule as it stood until BREADTH_FROM
 HYSTERESIS_FROM = '2026-11-09'   # first row whose previous row was also scored under the Nov 6 rules
 ALL34_FROM = '2026-11-06'
@@ -373,6 +374,19 @@ def main():
                 elif bool(s.get('stale')) != (k in stale):
                     age = sessions_between(seen, upto) if is_date(seen) and seen <= upto else '?'
                     err(f"{tag} {k}: observed {seen}, {age} trading days before {upto}, age limit {lim}: 'stale' must be {'true' if k in stale else 'absent or false'}")
+
+        # Oracle's CDS is paid data that reaches a page through a carrier, so a print that counts names the provider that produced it
+        if d >= PROVIDER_FROM:
+            for k, s in sig.items():
+                if isinstance(s, dict) and 'provider' in s and k != 'C1':
+                    err(f"{tag} {k}: 'provider' belongs to C1 only")
+            c1 = sig.get('C1') if isinstance(sig.get('C1'), dict) else {}
+            pv = c1.get('provider')
+            if 'provider' in c1 and (not isinstance(pv, str) or not pv.strip() or len(pv) > 60 or '\n' in pv):
+                err(f"{tag} C1: 'provider' must be the name of the data provider, one line of at most 60 characters")
+            elif c1.get('c') in ('R', 'Y', 'G') and 'C1' not in stale and 'provider' not in c1:
+                err(f"{tag} C1: a print inside its age limit must name its data provider in 'provider' (Markit, S&P Global, ICE and the like); "
+                    "a level without one is a lead, so keep the last dated print and its as_of")
 
         col = lambda k: sig.get(k, {}).get('c')  # noqa: E731
         cnt = {x: sum(1 for k in sig if k[0] in 'ABCDE' and col(k) == x) for x in 'RYGN'}

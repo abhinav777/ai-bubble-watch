@@ -2,6 +2,10 @@
 
 Changes to the rules, the data sources and the dashboard, newest first. This file is written from the `changelog` array in `data/framework.json` by `scripts/changelog_md.py`; daily readings live in `data/runs.json` and the briefs.
 
+## 2026-12-15 (C1: a print that names its data provider counts as read)
+
+Oracle's credit default swap prices are sold by data providers and reach the public only when a wire quotes them. The wire pages could not be opened for eight weeks, so C1 sat on its Oct 15 print of 288 basis points, marked stale, while newspapers carried a Markit print of 384.87 on Dec 4. From Dec 15 a C1 print counts as read when the page opened states the level, the date it refers to and the data provider that produced it, even when that page is a newspaper or a relay of a wire story. A second publisher must give the same three facts. The row names the provider in a new field on C1, and the checker requires it whenever the print is within its 10-day age limit. Such a print also counts toward Stage 5, which still needs a second fresh credit red. A level with no date or no named provider stays a lead: reports of a level above 400 basis points give neither. The bands, the age limit and every other signal are unchanged.
+
 ## 2026-12-11 (Stage 4: a third path, two top-tier pauses inside 20 trading days)
 
 A third way to reach Stage 4, added the same day as the breadth rule, under which two confirmed pauses at different companies would not have counted. Stage 4 now needs B1 red, or B2 and B4 both red, or confirmed pauses at two or more different top-tier companies (a hyperscaler, Stargate, xAI or a top neocloud) inside 20 trading days. The reason: supply-chain revenue reflects orders placed months earlier, so the second path alone could miss a cliff that shows first as several builders stopping. Each row now carries a pauses list naming the companies that count, with the date and source of each, the checker holds the stage to it, and the dashboard's capex-stress line names them. With the Dec 10 facts the stage is unchanged: Nscale counts, and Rowan Digital does not, because it is a developer and B2 scores developer delays yellow.
