@@ -6,9 +6,9 @@
     "as_of": "close"
   },
   "overnight": {
-    "last_run_utc": "2026-12-15T13:05:27Z",
-    "date": "2026-12-15",
-    "result": "quiet",
-    "note": "Nothing crossed a threshold. ES +0.6%, NQ +0.7% vs Mon's close; Asia down: Kospi -2.4%, Taiex -2.5%, Nikkei -0.8%; Oracle +5.4% premkt."
+    "last_run_utc": "2026-12-16T13:05:33Z",
+    "date": "2026-12-16",
+    "result": "alert",
+    "note": "NQ +2.4%, ES +1.5%, SoftBank +7.2% overnight on an AI-stock bounce (bears on A1/A6); fresh NYT report on Huang's conduct also surfaced."
   }
 }

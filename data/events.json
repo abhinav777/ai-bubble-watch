@@ -2868,5 +2868,20 @@
     "basis": "snippet",
     "h": "BofA December survey: AI bubble top tail risk, per relays",
     "dir": "toward"
+  },
+  {
+    "date": "2026-12-16",
+    "type": "overnight",
+    "tier": "T2",
+    "signals": [
+      "A1",
+      "A6"
+    ],
+    "t": "US equity futures and SoftBank rallied overnight, reversing Tuesday's AI-stock rout: Nasdaq 100 futures rose 2.47% and S&P 500 futures 1.57% versus Monday's close, and SoftBank (9984.T) closed Tokyo trading up 7.23% versus its Dec15 close, with Reuters (via Yahoo Finance) tying the bounce to AI-linked names including Anthropic and rumors of Asian-authority market support, even as the same wire reported Nvidia falling to its lowest level since May 2025 on a fresh New York Times report that CEO Jensen Huang acknowledged more extramarital relationships with foreign nationals than previously disclosed.",
+    "url": "https://finance.yahoo.com/markets/articles/futures-climb-amid-ai-stock-093829905.html",
+    "tag": null,
+    "basis": "opened",
+    "h": "US futures, SoftBank jump on overnight AI rebound",
+    "dir": "against"
   }
 ]
