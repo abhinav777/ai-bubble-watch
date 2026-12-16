@@ -1655,6 +1655,21 @@
     "tag": null
   },
   {
+    "date": "2026-11-19",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "B3",
+      "G3"
+    ],
+    "t": "Logged late, on Dec 16, from the state's own release: California's attorney general served an investigative subpoena on Nvidia, asking whether its advanced chips or confidential information may have gone to China and whether it misled investors and the public. The answers will be used to judge whether California law was violated; a subpoena is a demand for information, not a finding. It changes no color.",
+    "url": "https://oag.ca.gov/node/633133",
+    "tag": null,
+    "basis": "opened",
+    "h": "California subpoenas Nvidia over China and disclosures",
+    "dir": "toward"
+  },
+  {
     "date": "2026-11-20",
     "type": "overnight",
     "tier": "T1",
@@ -2440,6 +2455,20 @@
     "tag": null
   },
   {
+    "date": "2026-12-08",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "B3"
+    ],
+    "t": "Logged late, on Dec 16, from the Justice Department's release: a superseding indictment unsealed in New York charges three people with conspiring to divert servers containing Nvidia chips to China, including on behalf of Megaspeed, a Singapore cloud company and Nvidia customer. Two of the three were first charged in March over about $2.5bn of servers; two are fugitives and one awaits trial. The release brings no charge against Nvidia or its staff, and an indictment is an accusation, not a finding. It changes no color.",
+    "url": "https://www.justice.gov/opa/pr/three-defendants-charged-superseding-indictment-conspiring-divert-us-technology-china",
+    "tag": null,
+    "basis": "opened",
+    "h": "US charges three over Nvidia servers sent to China",
+    "dir": "neutral"
+  },
+  {
     "date": "2026-12-09",
     "type": "hard",
     "tier": "T2",
@@ -2581,6 +2610,21 @@
     "basis": "opened",
     "h": "Broadcom AI chip revenue up 245%, guides higher",
     "dir": "against"
+  },
+  {
+    "date": "2026-12-09",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "B3",
+      "G3"
+    ],
+    "t": "Logged late, on Dec 16, from the same Nvidia 10-Q: Nvidia is reviewing certain deliveries of controlled products in Taiwan, involving one customer it does not name, for compliance with US export rules, and says it will self-report any violation. It calls fines and penalties reasonably possible and potentially material, and says it cannot yet estimate them. It changes no color.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1045810/000104581026000101/nvda-20261025.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "Nvidia reviews Taiwan deliveries under export rules",
+    "dir": "toward"
   },
   {
     "date": "2026-12-10",
@@ -2927,5 +2971,20 @@
     "basis": "opened",
     "h": "US futures, SoftBank jump on overnight AI rebound",
     "dir": "against"
+  },
+  {
+    "date": "2026-12-16",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "B3",
+      "G3"
+    ],
+    "t": "New York's attorney general is in the early stages of a civil investigation of Nvidia and subpoenaed it in November about what its board knew of CEO Jensen Huang's relationship with a former Megaspeed executive and his dealings with that company, ABC News reported, citing unnamed sources; the Wall Street Journal reported it first. ABC says Nvidia has not commented publicly on it. Nvidia's Dec 9 10-Q mentions multiple state authorities without naming them. It changes no color.",
+    "url": "https://finance.yahoo.com/technology/ai/articles/york-ag-investigating-nvidias-huang-153438680.html",
+    "tag": null,
+    "basis": "opened",
+    "h": "New York is investigating Nvidia, unnamed sources say",
+    "dir": "toward"
   }
 ]
