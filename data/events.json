@@ -2870,6 +2870,50 @@
     "dir": "toward"
   },
   {
+    "date": "2026-12-15",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "G3",
+      "C1"
+    ],
+    "t": "Logged by hand after the Dec 15 row was scored, from the same Oracle 10-Q: Oracle will refund some customer prepayments because of actions it took under the US rule issued in November. It carries $6.5bn of refundable prepayments in current liabilities and $6.8bn in non-current liabilities at Nov 30, $13.3bn together, against $33.9bn of cash. The filing names no customer. No color changes: G3 was already red on the fall in total RPO.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "Oracle owes customers $13.3bn in prepayment refunds",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-15",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "C1",
+      "G3"
+    ],
+    "t": "Logged by hand after the Dec 15 row was scored, from the same Oracle 10-Q: in the quarter to Nov 30 Oracle signed a secured loan agreement with a supplier, which the filing does not name, for up to $15.7bn at a fixed 5.50%, to buy equipment for data centers and secured on that equipment. It can draw until Mar 29, 2029 and had drawn nothing by Nov 30. It cuts both ways: funding secured, but from a vendor. No color changes.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "Supplier agrees to lend Oracle up to $15.7bn",
+    "dir": "neutral"
+  },
+  {
+    "date": "2026-12-15",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "B1"
+    ],
+    "t": "Logged by hand after the Dec 15 row was scored, from the same Oracle 10-Q: unconditional purchase and similar obligations of a year or longer, mainly for cloud components and data-center power, rose to $62.2bn at Nov 30 from $34.2bn at Aug 31 (prior 10-Q). It cuts both ways: no sign of a spending pause, but larger fixed commitments. No color changes.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1341439/000119312526497485/orcl-20261130.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "Oracle's purchase commitments rise to $62.2bn",
+    "dir": "neutral"
+  },
+  {
     "date": "2026-12-16",
     "type": "overnight",
     "tier": "T2",
