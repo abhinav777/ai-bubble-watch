@@ -642,10 +642,10 @@
     ],
     "resolve_if": "Two consecutive NDX closes past -20% from the Oct6 high (Yahoo ^NDX), or 30 days passing without it",
     "deadline": "2026-12-16",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "did_not",
+    "resolved": "2026-12-16",
+    "outcome": "NDX never closed 20% below its Oct6 high in the 30 days: its deepest closes were near -18% (Dec15 -17.96%), and it closed Dec16 at 26,252.68, -16.29%. A3 stayed yellow.",
+    "url": "briefs/2026-12-16.md"
   },
   {
     "id": "c44",
@@ -1137,6 +1137,36 @@
       "G3"
     ],
     "resolve_if": "Oracle's Q3 FY27 results or an 8-K stating RPO at Feb 28, 2027 or a further reduction under the rule",
+    "deadline": "2027-03-31",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c78",
+    "opened": "2026-12-16",
+    "concern": "Micron's fiscal Q1 2027 results (Dec 17) show revenue below the midpoint of its own guidance or guide fiscal Q2 revenue down quarter on quarter, the first sign of AI memory demand turning (B4)",
+    "signals": [
+      "B4",
+      "B3"
+    ],
+    "resolve_if": "Micron's Dec 17 8-K and release",
+    "deadline": "2026-12-18",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c79",
+    "opened": "2026-12-16",
+    "concern": "Oracle draws on its up-to-$15.7bn supplier equipment loan, which Broadcom's 10-K appears to describe from the lender's side, showing that AI rack purchases are being funded by the vendor (G3)",
+    "signals": [
+      "G3",
+      "C1"
+    ],
+    "resolve_if": "Oracle's Q3 FY27 10-Q or Broadcom's Q1 FY27 10-Q stating an amount drawn, or Mar 31, 2027 passing with nothing drawn",
     "deadline": "2027-03-31",
     "status": "open",
     "resolved": null,

@@ -2986,5 +2986,49 @@
     "basis": "opened",
     "h": "New York is investigating Nvidia, unnamed sources say",
     "dir": "toward"
+  },
+  {
+    "date": "2026-12-16",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "G3",
+      "C1"
+    ],
+    "t": "Broadcom's fiscal 2026 10-K (filed Dec 16, read at source) discloses a loan agreement with a customer for up to $15.7bn to fund the customer's AI rack purchases, drawable in five-year tranches from Oct 30, 2026 to Mar 29, 2029, secured on the racks, nothing drawn at Nov 1. The amount and end date match the unnamed supplier loan in Oracle's Dec 15 10-Q; neither filing names the other. The 10-K also says Broadcom may offer residual value guarantees, loans and deferred payment models for leased AI racks, and one customer holds 68% of its receivables (44% a year earlier). No color changes: G3 was already red.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "Broadcom lends a customer up to $15.7bn for AI racks",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-16",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "B3",
+      "B4"
+    ],
+    "t": "Broadcom's fiscal 2026 10-K (filed Dec 16, XBRL and text read at source): revenue $106.5bn for the year to Nov 1, up 67% from $63.9bn, operating income $54.7bn against $25.5bn, and unconditional purchase commitments of $130.5bn, $96.5bn of them in fiscal 2028; top five end customers about 50% of revenue (40% a year earlier); in compliance with all debt covenants.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1730168/000173016826000094/avgo-20261101.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "Broadcom's yearly revenue jumps 67% to $106.5bn",
+    "dir": "against"
+  },
+  {
+    "date": "2026-12-16",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "E3"
+    ],
+    "t": "Polymarket closed and resolved Yes both its 'AI bubble burst in 2026?' and 'AI bubble burst by June 30, 2027?' markets on Dec 16 (about 05:30 UTC), outcome prices 1/0. Its rules resolve Yes once three of six listed events occur within 90 days, among them Nvidia closing 50% below its all-time high, SOXX 40% below, and a major AI hardware supplier 50% below; Nvidia first closed more than 50% below its closing high on Dec 15. A market rule being met, not an independent judgment; E3 stays green.",
+    "url": "https://gamma-api.polymarket.com/events?slug=ai-bubble-burst-by",
+    "tag": null,
+    "basis": "opened",
+    "h": "Polymarket resolves its AI-bubble-burst markets Yes",
+    "dir": "toward"
   }
 ]
