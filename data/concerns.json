@@ -929,10 +929,10 @@
     ],
     "resolve_if": "The next published BTOS National.xlsx cycle (202625)",
     "deadline": "2027-01-02",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "materialized",
+    "resolved": "2026-12-17",
+    "outcome": "BTOS cycle 202625 (published Dec 17) read 24.7%, after 24.6% and 25.0%: the plateau extended, neither a rise above 25.0% nor a decline.",
+    "url": "https://www.census.gov/hfp/btos/downloads/National.xlsx"
   },
   {
     "id": "c64",
@@ -1153,10 +1153,10 @@
     ],
     "resolve_if": "Micron's Dec 17 8-K and release",
     "deadline": "2026-12-18",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "did_not",
+    "resolved": "2026-12-17",
+    "outcome": "Micron's fiscal Q1 revenue was $63.61bn, above the high end of its guidance, and it guided Q2 to $68.0bn, up quarter on quarter (8-K, Dec 17).",
+    "url": "https://www.sec.gov/Archives/edgar/data/723125/000072312526000042/a2027q1ex991-pressrelease.htm"
   },
   {
     "id": "c79",
@@ -1168,6 +1168,21 @@
     ],
     "resolve_if": "Oracle's Q3 FY27 10-Q or Broadcom's Q1 FY27 10-Q stating an amount drawn, or Mar 31, 2027 passing with nothing drawn",
     "deadline": "2027-03-31",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c80",
+    "opened": "2026-12-17",
+    "concern": "Anthropic's reported ~$17bn Nvidia-chip financing (Bloomberg, Dec 16) closes with Nvidia backstopping more than 25% of it, or on structured terms such as compute guarantees, confirming vendor-backed demand at a top lab (G1/G2)",
+    "signals": [
+      "G1",
+      "G2"
+    ],
+    "resolve_if": "An opened T1-T3 report or filing giving the closed deal's terms, or Jan 31, 2027 passing with no close",
+    "deadline": "2027-01-31",
     "status": "open",
     "resolved": null,
     "outcome": null,

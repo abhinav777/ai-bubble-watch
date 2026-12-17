@@ -1,5 +1,5 @@
 {
-  "fetched": "2026-12-16",
+  "fetched": "2026-12-17",
   "source": "DTCC Data Repository (U.S.), SEC public price dissemination, daily credit files",
   "page": "https://pddata.dtcc.com/ppd/secdashboard",
   "definition": "Median spread, in basis points, of the day's new trades in Oracle Corporation's on-the-run five-year senior CDS, from the daily files of DTCC's swap data repository (SEC public price dissemination). Each trade is reported as a 1% coupon plus an upfront payment and is converted with the standard quoting model at a 40% recovery and the flat interest rate in \"rate\". Good to about 10bp. A day with fewer than three trades is stored and not used.",
@@ -144,6 +144,21 @@
       "stated": [],
       "rate": 0.046,
       "file": "https://kgc0418-tdw-data-0.s3.amazonaws.com/sec/eod/SEC_CUMULATIVE_CREDITS_2026_12_15.zip"
+    },
+    {
+      "date": "2026-12-16",
+      "maturity": "2031-12-20",
+      "trades": 14,
+      "rows": 3862,
+      "oracle_rows": 23,
+      "low": 147.8,
+      "median": 376.1,
+      "high": 384.7,
+      "last": 384.7,
+      "last_time": "20:31",
+      "stated": [],
+      "rate": 0.046,
+      "file": "https://kgc0418-tdw-data-0.s3.amazonaws.com/sec/eod/SEC_CUMULATIVE_CREDITS_2026_12_16.zip"
     }
   ]
 }
