@@ -406,14 +406,6 @@
       "what": "Whether Nscale closes its $30bn+ financing for Anthropic's West Virginia campus on clean terms (concern c71), and whether a second top neocloud discloses its own pause or financing gap (concern c72)."
     },
     {
-      "when": "Dec 18",
-      "what": "Concern c65 (second OpenAI revenue-stall corroboration) and c66 (Nvidia's overdue 10-Q) deadlines."
-    },
-    {
-      "when": "~Dec 18",
-      "what": "First-week secondary trading of Applied Digital's $1.49bn 8.5% notes issued at 95.607 on Dec 11 (C4, concern c75)."
-    },
-    {
       "when": "~Mar 2027",
       "what": "Oracle's Q3 FY27 results: RPO after the 90-day review under the November advanced-computing rule (G3, concern c77)."
     },
@@ -428,6 +420,10 @@
     {
       "when": "~Jan 2027",
       "what": "Close of Anthropic's reported $17bn Nvidia-chip financing and Nvidia's backstop share (G1/G2, concern c80)."
+    },
+    {
+      "when": "Dec 21",
+      "what": "Concern c75 deadline: a first-week secondary price below 95 for Applied Digital's 8.5% notes would turn C4 red (and with C1 red meet Stage 5's breadth test, c76)."
     }
   ],
   "changelog": [

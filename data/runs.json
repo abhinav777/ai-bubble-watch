@@ -15914,5 +15914,335 @@
     },
     "run_url": null,
     "brief": "briefs/2026-12-17.md"
+  },
+  {
+    "date": "2026-12-18",
+    "as_of": "close",
+    "close_date": "2026-12-18",
+    "stage": 3,
+    "stage_label": "Revenue misses (Stage 3), with credit stress in the leveraged layer and capex stress",
+    "credit_stress": true,
+    "revenue_stress": false,
+    "capex_stress": true,
+    "pauses": [
+      {
+        "company": "Nscale",
+        "date": "2026-12-10",
+        "url": "https://finance.yahoo.com/news/nscale-axes-1-65-billion-092442824.html"
+      }
+    ],
+    "reds": 6,
+    "yellows": 12,
+    "greens": 7,
+    "amplifier": "MEDIUM",
+    "amplifier_note": "Unchanged at MEDIUM: F3 red on the carried Nov12 tailed 30-year auction, F1, F4 and F5 yellow, F2 green. The 10-year 4.98% and the 2-year 4.81%, 68.5bp over the Fed midpoint; Brent $88.23; MOVE 87.04.",
+    "read": "Every signal kept its color today: NVDA rose 2.50% to $141.22 and the Nasdaq-100 1.53% for a third day of gains, and the VIX closed at 17.39, its first close below 20, so A5 stays yellow until a second close confirms it. Micron fell 6.22% to $806.37 the day after its record quarter, on a guide below some analysts' hopes, which leaves B4 green because the results and the guide themselves rose. Oracle's five-year CDS stood near 364bp on Dec 17 in DTCC's trade record, down from 376bp but still red, while FRED refused this environment, so C3 carries 389bp from Dec 16. Anthropic's stock closed at a record $155.07, 86.8% above its IPO price, the strongest sign today that AI valuations are holding, and no second source corroborated OpenAI's reported revenue stall by its Dec 18 deadline, so concern c65 closes unconfirmed while D1's red stands on the dated WSJ report. Net: 6 red and 12 yellow, unchanged; Stage 3 with credit and capex stress, amplifier MEDIUM, circularity BREAKING.",
+    "read_parts": {
+      "headline": "Chip stocks rose for a third day and Micron fell after its record quarter, but no signal changed color; the stage holds at 3.",
+      "happened": [
+        {
+          "k": "Third day of gains",
+          "t": "Every signal kept its color today: NVDA rose 2.50% to $141.22 and the Nasdaq-100 1.53% for a third day of gains, and the VIX closed at 17.39, its first close below 20, so A5 stays yellow until a second close confirms it."
+        },
+        {
+          "k": "Micron falls on guide",
+          "t": "Micron fell 6.22% to $806.37 the day after its record quarter, on a guide below some analysts' hopes, which leaves B4 green because the results and the guide themselves rose."
+        }
+      ],
+      "changes": [
+        {
+          "k": "CDS eases, still red",
+          "t": "Oracle's five-year CDS stood near 364bp on Dec 17 in DTCC's trade record, down from 376bp but still red, while FRED refused this environment, so C3 carries 389bp from Dec 16."
+        }
+      ],
+      "against": [
+        {
+          "k": "Anthropic record, c65 closes",
+          "t": "Anthropic's stock closed at a record $155.07, 86.8% above its IPO price, the strongest sign today that AI valuations are holding, and no second source corroborated OpenAI's reported revenue stall by its Dec 18 deadline, so concern c65 closes unconfirmed while D1's red stands on the dated WSJ report."
+        }
+      ],
+      "net": [
+        {
+          "k": "Bottom line",
+          "t": "Net: 6 red and 12 yellow, unchanged; Stage 3 with credit and capex stress, amplifier MEDIUM, circularity BREAKING."
+        }
+      ]
+    },
+    "changed": [],
+    "signals": {
+      "A1": {
+        "c": "R",
+        "v": "NVDA $141.22 (Dec18 close, +2.50% day), -41.97% from its $243.37 intraday high (Oct6); -40.97% from its $239.24 closing high",
+        "basis": "opened",
+        "as_of": "2026-12-18"
+      },
+      "A2": {
+        "c": "R",
+        "v": "SOX 10,194.41 (Dec18, +0.14% day), -30.44% from 14,655.29 (Jun22)",
+        "basis": "opened",
+        "as_of": "2026-12-18"
+      },
+      "A3": {
+        "c": "Y",
+        "v": "NDX 27,826.76 (Dec18, +1.53% day), -11.27% from 31,361.37 (Oct6); inside the 10-20% band",
+        "basis": "opened",
+        "as_of": "2026-12-18"
+      },
+      "A4": {
+        "c": "Y",
+        "v": "20 sessions to Dec18 (from Nov19): RSP +1.61% (up); MSFT -9.26% lags by 10.9 pts, NVDA -3.26% by 4.9, TSM +0.84% by 0.8; PLTR +32.91%, META +19.50%, MU +16.79%, AVGO +12.81%, ORCL +8.94%, AMD +4.83%, GOOGL +3.61%, AMZN +2.72% ahead. Leaders mixed: most ahead, only MSFT lags more than 10 pts, so neither the green nor the red test is met cleanly",
+        "basis": "opened",
+        "as_of": "2026-12-18"
+      },
+      "A5": {
+        "c": "Y",
+        "v": "VIX 17.39 (Dec18, -14.67% day): first close beyond threshold (below 20) after 20.38 on Dec17; stays yellow until a second close confirms",
+        "basis": "opened",
+        "as_of": "2026-12-18"
+      },
+      "A6": {
+        "c": "G",
+        "v": "No rout day in the last five sessions (Dec14 to Dec18). NVDA moves: -3.07%, -3.56%, +3.41%, +11.75%, +2.50%; SOX: -3.07%, -0.52%, +5.99%, +8.65%, +0.14%",
+        "basis": "opened",
+        "as_of": "2026-12-18"
+      },
+      "B1": {
+        "c": "G",
+        "v": "Carried: Oracle's Q2 FY27 10-Q (Dec15) says fiscal 2027 capex will exceed fiscal 2026; $90-95bn reaffirmed Dec14. No hyperscaler capex cut or pause found Dec18. Free cash flow after capex, last four reported quarters (SEC data, fetched 2026-12-18): Microsoft $60.0bn, Alphabet $19.7bn, Amazon -$46.9bn, Meta $28.6bn, Oracle -$43.2bn; together $18.2bn on capex of $709.8bn, against $193.8bn on capex of $365.2bn a year earlier.",
+        "basis": "carried",
+        "as_of": "2026-12-15"
+      },
+      "B2": {
+        "c": "R",
+        "v": "Carried: Nscale's construction pause at Anthropic's West Virginia campus (Dec10) stands; reports put the financing close at a Q1 2027 target, no resumption found Dec18. One top-tier company in the pauses list, so capex stress, not Stage 4",
+        "basis": "carried",
+        "as_of": "2026-12-10"
+      },
+      "B3": {
+        "c": "G",
+        "v": "Carried: Nvidia's Nov17 beat and raise stands. Context: Micron fiscal Q1 2027 (8-K Dec17, 10-Q Dec18) revenue $63.61bn vs $62.12bn consensus, Q2 guide $68.0bn; shares fell 6.22% on Dec18; Broadcom FY26 10-K (Dec16) revenue +67%",
+        "basis": "carried",
+        "as_of": "2026-11-17"
+      },
+      "B4": {
+        "c": "G",
+        "v": "Carried: Micron fiscal Q1 2027 (8-K EX-99.1, Dec17; 10-Q filed Dec18, no 10% customer, no going-concern language): revenue $63.61bn vs $54.23bn prior quarter, Q2 guide $68.0bn +/- $1.5bn, up QoQ. Stock -6.22% Dec18 on a guide below some hopes, not a demand cut. TSMC November revenue +63.5% YoY (Dec10)",
+        "basis": "carried",
+        "as_of": "2026-12-17"
+      },
+      "B5": {
+        "c": "R",
+        "v": "Carried: Texas's grid-connection freeze stands (environmental permits moving again, energization still paused per Foley, Dec); Rowan Digital paused a Texas project on it (Dec10); no reversal found Dec18",
+        "basis": "carried",
+        "as_of": "2026-12-10"
+      },
+      "C1": {
+        "c": "R",
+        "v": "Oracle 5y CDS about 364bp on Dec 17 (DTCC trade record, read 2026-12-18: median of 5 five-year trades, 148 to 371bp, last 364bp at 21:08 UTC; converted from upfront payments, good to about 10bp); before that 376bp on Dec 16, 375bp on Dec 15. No named provider's print dated after Dec 17 found",
+        "basis": "opened",
+        "as_of": "2026-12-17",
+        "provider": "DTCC trades"
+      },
+      "C2": {
+        "c": "Y",
+        "v": "whalequant: 3.53% as of Dec17 (tech HY 8.52% minus 10y 4.99%), in the 3.5-5.0% band, just above 3.5%",
+        "basis": "opened",
+        "as_of": "2026-12-17"
+      },
+      "C3": {
+        "c": "Y",
+        "v": "Carried: US HY OAS 389bp (Dec16, FRED); Dec18 the FRED API failed (secret injection) and fred.stlouisfed.org refused the CSV (Access Denied). FINRA breadth could not be read (secret injection failed)",
+        "basis": "carried",
+        "as_of": "2026-12-16"
+      },
+      "C4": {
+        "c": "Y",
+        "v": "Carried: Applied Digital's $1.49bn 8.500% secured notes issued at 95.607 (Dec11): first-week secondary price still not found Dec18 (c75, Dec21). CoreWeave's Dec11 $4.347bn term loan at SOFR+3.00% closed",
+        "basis": "carried",
+        "as_of": "2026-12-14"
+      },
+      "C5": {
+        "c": "Y",
+        "v": "CRWV $55.51 (Dec18, +7.56%), -59.85% from its May6 high; NBIS +3.74%, IREN +7.51%, APLD +5.96%. No opened bond print below 80, no going-concern language found",
+        "basis": "opened",
+        "as_of": "2026-12-18"
+      },
+      "D1": {
+        "c": "R",
+        "v": "Carried: WSJ/CNBC Dec4 report of OpenAI's run-rate stalled near $50bn; no second source found by c65's Dec18 deadline. One of two Stage 3 reds with G3",
+        "basis": "carried",
+        "as_of": "2026-12-04"
+      },
+      "D2": {
+        "c": "G",
+        "v": "Anthropic (ANT) $155.07 (Dec18, +12.78%), a post-IPO closing high, 86.8% above its $83 IPO price; no down round or cancelled tender found",
+        "basis": "opened",
+        "as_of": "2026-12-18"
+      },
+      "D3": {
+        "c": "G",
+        "v": "Unconfirmed since Oct 24: last dated index reading Silicon Data H100 $2.88/hr (Oct24, via secondary reports). No dated December reading found Dec18; silicondata.com page shows early-November dailies of $2.94-2.99 (lead)",
+        "basis": "carried",
+        "as_of": "2026-10-24",
+        "stale": true
+      },
+      "D4": {
+        "c": "Y",
+        "v": "BTOS Q7 'Yes' (National.xlsx read Dec18, no new cycle): 24.7% (202625, published Dec17), 24.6% (202624), 25.0% (202623): flat within half a point over three readings",
+        "basis": "opened",
+        "as_of": "2026-12-17"
+      },
+      "D5": {
+        "c": "Y",
+        "v": "Carried: Scale AI cuts (Dec4), 'Anything' shutdown (Dec6), Rocket's planned Dec31 shutdown, Character.AI's Chapter 11 sale; a cluster, not a wave",
+        "basis": "carried",
+        "as_of": "2026-12-06"
+      },
+      "E1": {
+        "c": "Y",
+        "v": "Carried: BofA November FMS (Nov17) AI bubble #1 tail risk at 34%. Lead only: relays of the December survey (Dec15; Kitco off-the-wire copy refused by the network) give AI bubble 35% as #1 tail risk, a hyperscaler credit event 34%, cash 3.5%, net 51% overweight equities: inside the yellow band either way (c49, Dec20)",
+        "basis": "carried",
+        "as_of": "2026-11-17"
+      },
+      "E2": {
+        "c": "G",
+        "v": "Google News RSS 'AI bubble': 100 items (feed full) over 6.64 days (Dec12 06:00 to Dec18 21:22 UTC), 15.06/day = 1.10x the 13.7/day baseline",
+        "basis": "opened",
+        "as_of": "2026-12-18"
+      },
+      "E3": {
+        "c": "Y",
+        "v": "vs the Dec11 row: aibubble.watch 86 (vs 85.5, +0.5), aibubblemonitor 52.2 'Heating Up' (vs 41.8, +10.4), Polymarket 2027 market resolved Yes, 100% (vs 75%, +25): two of three deteriorating",
+        "basis": "opened",
+        "as_of": "2026-12-18"
+      },
+      "E4": {
+        "c": "Y",
+        "v": "Carried: CoreWeave's Dec9 offering with $95 warrants and Oracle's Nov2 stock sale ~11% below the prior close. Forms 3/4/5/144 since the last close: Alphabet 2, Broadcom 2, AMD 2",
+        "basis": "carried",
+        "as_of": "2026-12-09"
+      },
+      "F1": {
+        "c": "Y",
+        "v": "10y 4.98% (Dec18, Treasury CSV; ^TNX 4.98)",
+        "basis": "opened",
+        "as_of": "2026-12-18"
+      },
+      "F2": {
+        "c": "G",
+        "v": "MOVE 87.04 (Dec18)",
+        "basis": "opened",
+        "as_of": "2026-12-18"
+      },
+      "F3": {
+        "c": "R",
+        "v": "Carried: the Nov12 tailed 30-year auction. No 10y/30y auction since Dec10 (TreasuryDirect, read Dec18). Term premium 0.8474% (Dec11, FRED; FRED refused Dec18), yellow band",
+        "basis": "carried",
+        "as_of": "2026-11-12"
+      },
+      "F4": {
+        "c": "Y",
+        "v": "10y breakeven 2.14% (Dec18, Treasury CSV: 4.98% nominal minus 2.84% real), Brent $88.23 (Dec18), November CPI 3.7% headline (BLS, read Dec17): CPI and Brent in the yellow band",
+        "basis": "opened",
+        "as_of": "2026-12-18"
+      },
+      "F5": {
+        "c": "Y",
+        "v": "2-year 4.81% (Dec18, Treasury CSV) minus 4.125% (Dec9 FOMC statement, still the latest in the Fed feed) = +68.5bp",
+        "basis": "opened",
+        "as_of": "2026-12-18"
+      },
+      "G1": {
+        "c": "Y",
+        "v": "Carried: OpenAI's up-to-$20bn round, first reported Sep15, open 90+ days with no close beyond the $11bn first tranche (Nov6) found Dec18. Lead only: Bloomberg (Dec16) reports Anthropic in early talks with Goldman, Apollo and Blackstone on ~$17bn to buy Nvidia chips, Nvidia able to back up to 25%; no party has confirmed",
+        "basis": "carried",
+        "as_of": "2026-12-14"
+      },
+      "G2": {
+        "c": "Y",
+        "v": "Carried: OpenAI's reported revenue stall and Microsoft's reported capacity wind-down stand; Nscale/Anthropic sits outside G2's OpenAI scope",
+        "basis": "carried",
+        "as_of": "2026-12-04"
+      },
+      "G3": {
+        "c": "R",
+        "v": "Carried: Oracle Q2 FY27 10-Q (Dec15): total RPO $638bn, down from $664bn at Q1, removed under a November US advanced-computing rule; total RPO falling QoQ is red. New context: Broadcom's fiscal 2026 10-K (Dec16) discloses a loan agreement letting a customer borrow up to $15.7bn for AI racks, drawable Oct30 2026 to Mar29 2029, nothing drawn; the amount and end date match the unnamed supplier loan in Oracle's 10-Q. One customer holds 68% of Broadcom's receivables (44% a year earlier)",
+        "basis": "carried",
+        "as_of": "2026-12-15"
+      },
+      "G4": {
+        "c": "Y",
+        "v": "Carried: Anthropic Q3 operating loss of $567mn and commitments of $895.4bn (S-1/A); OpenAI run-rate restated and reportedly stalled",
+        "basis": "carried",
+        "as_of": "2026-11-17"
+      }
+    },
+    "circularity": "BREAKING",
+    "circularity_note": "BREAKING on G3 red (Oracle's total RPO fell QoQ). Anthropic's reported $17bn Nvidia-backstopped chip financing remains a lead. G1, G2 and G4 yellow, carried.",
+    "market": {
+      "spx": 7301.33,
+      "ndx": 27826.76,
+      "sox": 10194.41,
+      "sox_dd": -30.44,
+      "nvda": 141.22,
+      "nvda_dd": -41.97,
+      "ndx_dd": -11.27,
+      "tnx": 4.98,
+      "vix": 17.39,
+      "hy_oas": 389,
+      "move": 87.04,
+      "term_premium": 0.8474,
+      "breakeven": 2.14,
+      "brent": 88.23,
+      "orcl": 120.46,
+      "crwv": 55.51,
+      "e2_ratio": 1.1
+    },
+    "trackers": {
+      "aibubble_watch": {
+        "v": 86,
+        "label": "Extreme",
+        "date": "2026-12-18",
+        "carried": false
+      },
+      "aibubblemonitor": {
+        "v": 52.2,
+        "label": "Heating Up",
+        "date": "2026-12-18",
+        "carried": false
+      },
+      "polymarket_burst": {
+        "v": 100,
+        "v2027": 100,
+        "date": "2026-12-18",
+        "carried": false
+      }
+    },
+    "top": [
+      {
+        "kind": "HARD",
+        "t": "Oracle's five-year CDS traded near 364bp on Dec 17 in DTCC's trade record (5 trades), from 376bp on Dec 16: still above the 250bp red line.",
+        "url": "https://kgc0418-tdw-data-0.s3.amazonaws.com/sec/eod/SEC_CUMULATIVE_CREDITS_2026_12_17.zip"
+      },
+      {
+        "kind": "HARD",
+        "t": "Micron fell 6.22% to $806.37 on Dec 18 after a record quarter and higher guide, while NVDA rose 2.50% and the Nasdaq-100 1.53%.",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/MU?range=1y&interval=1d"
+      },
+      {
+        "kind": "HARD",
+        "t": "Anthropic (ANT) closed at a record $155.07 on Dec 18, up 12.78% and 86.8% above its $83 IPO price.",
+        "url": "https://query1.finance.yahoo.com/v8/finance/chart/ANT?range=1y&interval=1d"
+      }
+    ],
+    "sources": {
+      "T1": 10,
+      "T2": 0,
+      "T3": 1,
+      "T4": 4,
+      "T5": 2
+    },
+    "run_url": null,
+    "brief": "briefs/2026-12-18.md"
   }
 ]

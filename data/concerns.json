@@ -958,10 +958,10 @@
     ],
     "resolve_if": "A second independently-reported figure or company statement on OpenAI's run-rate, or a dated effect on the round/commitments, or 14 days passing with neither",
     "deadline": "2026-12-18",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "did_not",
+    "resolved": "2026-12-18",
+    "outcome": "By the Dec 18 deadline no second T1-T3 source, OpenAI statement or dated effect on its round or commitments corroborated the Dec 4 WSJ report of a run-rate stalled near $50bn; searches found only relays of that report.",
+    "url": "briefs/2026-12-18.md"
   },
   {
     "id": "c66",
