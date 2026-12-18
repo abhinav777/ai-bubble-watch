@@ -6,9 +6,9 @@
     "as_of": "close"
   },
   "overnight": {
-    "last_run_utc": "2026-12-17T13:10:08Z",
-    "date": "2026-12-17",
+    "last_run_utc": "2026-12-18T13:08:43Z",
+    "date": "2026-12-18",
     "result": "alert",
-    "note": "NQ +1.9%, SoftBank +11.2%, TWII +3.4% overnight, extending Dec16 chip rebound before Micron earnings (A1/A2/A6); no new catalyst found."
+    "note": "Micron 10-Q filed overnight (clean, B4 stays green); Asia/Europe/futures extend yesterday's rally, no threshold crossed."
   }
 }
