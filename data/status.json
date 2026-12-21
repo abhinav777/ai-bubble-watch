@@ -6,9 +6,9 @@
     "as_of": "close"
   },
   "overnight": {
-    "last_run_utc": "2026-12-18T13:08:43Z",
-    "date": "2026-12-18",
-    "result": "alert",
-    "note": "Micron 10-Q filed overnight (clean, B4 stays green); Asia/Europe/futures extend yesterday's rally, no threshold crossed."
+    "last_run_utc": "2026-12-21T13:05:29Z",
+    "date": "2026-12-21",
+    "result": "quiet",
+    "note": "Nothing crossed a threshold. ES +0.5%, NQ +0.4%; Asia extended Friday's rally (SoftBank +6.9%, TAIEX +2.8%, Nikkei +1.6%); no new SEC filings."
   }
 }
