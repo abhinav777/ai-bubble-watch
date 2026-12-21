@@ -3134,5 +3134,62 @@
     "basis": "opened",
     "h": "No secondary price found for Applied Digital notes",
     "dir": "neutral"
+  },
+  {
+    "date": "2026-12-21",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "A5"
+    ],
+    "t": "The VIX closed at 17.00 on Dec 21 after 17.39 on Dec 18, a second consecutive close below 20, so A5 turns green under the two-close rule.",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5EVIX?range=1y&interval=1d",
+    "tag": null,
+    "basis": "opened",
+    "h": "VIX closes below 20 for a second day",
+    "dir": "against"
+  },
+  {
+    "date": "2026-12-21",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "A4"
+    ],
+    "t": "Over the 20 sessions to Dec 21 every tracked AI leader but Microsoft rose more than the equal-weight S&P 500 (RSP +3.54%); Microsoft's lag narrowed to 8.9 points, so A4 turns green.",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSP?range=1y&interval=1d",
+    "tag": null,
+    "basis": "opened",
+    "h": "AI leaders outrun equal-weight S&P over 20 days",
+    "dir": "against"
+  },
+  {
+    "date": "2026-12-21",
+    "type": "framework",
+    "tier": "T1",
+    "signals": [
+      "C4",
+      "C5"
+    ],
+    "t": "Calendar item 'Dec 21' passed: no first-week secondary price for Applied Digital's $1.49bn 8.5% notes (issued at 95.607 on Dec 11) was found in any T1-T3 source; concern c75 expires and C4 stays yellow.",
+    "url": "briefs/2026-12-21.md",
+    "tag": null,
+    "basis": "opened",
+    "h": "No secondary price found for Applied Digital notes",
+    "dir": "neutral"
+  },
+  {
+    "date": "2026-12-21",
+    "type": "framework",
+    "tier": "T1",
+    "signals": [
+      "E1"
+    ],
+    "t": "Calendar item 'Dec 17-20' passed: BofA's December FMS was again found only in relays (AI bubble 35% top tail risk, cash 3.5%); the Kitco and Euronext copies of the Reuters story were refused by the network, so concern c49 expires and E1 stays yellow on November's 34%.",
+    "url": "briefs/2026-12-21.md",
+    "tag": null,
+    "basis": "opened",
+    "h": "BofA December survey still unconfirmed at source",
+    "dir": "neutral"
   }
 ]

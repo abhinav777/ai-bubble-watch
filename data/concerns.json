@@ -728,10 +728,10 @@
     ],
     "resolve_if": "The next published BofA Global Fund Manager Survey",
     "deadline": "2026-12-20",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "expired",
+    "resolved": "2026-12-21",
+    "outcome": "The December FMS (Dec 15) was seen only in relays: AI bubble the top tail risk at 35% and cash down to 3.5%, which, if confirmed, would mean neither 45% nor rising cash. No T1-T3 copy could be opened by Dec 20.",
+    "url": "briefs/2026-12-21.md"
   },
   {
     "id": "c50",
@@ -1107,10 +1107,10 @@
     ],
     "resolve_if": "An opened T1-T3 secondary price for the notes in the week after Dec 11, or Dec 21 passing with none",
     "deadline": "2026-12-21",
-    "status": "open",
-    "resolved": null,
-    "outcome": null,
-    "url": null
+    "status": "expired",
+    "resolved": "2026-12-21",
+    "outcome": "Dec 21 passed with no T1-T3 secondary price for Applied Digital's 8.5% notes; searches found only the 95.607 issue price (Dec 8 release). C4 stays yellow.",
+    "url": "briefs/2026-12-21.md"
   },
   {
     "id": "c76",
