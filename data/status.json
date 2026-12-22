@@ -6,9 +6,9 @@
     "as_of": "close"
   },
   "overnight": {
-    "last_run_utc": "2026-12-21T13:05:29Z",
-    "date": "2026-12-21",
+    "last_run_utc": "2026-12-22T13:05:31Z",
+    "date": "2026-12-22",
     "result": "quiet",
-    "note": "Nothing crossed a threshold. ES +0.5%, NQ +0.4%; Asia extended Friday's rally (SoftBank +6.9%, TAIEX +2.8%, Nikkei +1.6%); no new SEC filings."
+    "note": "Nothing crossed a threshold. ES -0.4%, NQ -1.4%; Nikkei -0.7%, SK Hynix -5.2%, SoftBank -2.0%. No filings overnight."
   }
 }
