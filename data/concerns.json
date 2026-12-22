@@ -1187,5 +1187,20 @@
     "resolved": null,
     "outcome": null,
     "url": null
+  },
+  {
+    "id": "c81",
+    "opened": "2026-12-22",
+    "concern": "The AI-chip export-control package Congress passed Dec 20-21 is signed into law and Nvidia, AMD or Broadcom then discloses a lower revenue outlook, a charge or a sequential data-center decline tied to it (B3 toward yellow or red)",
+    "signals": [
+      "B3",
+      "B4"
+    ],
+    "resolve_if": "A signed law plus an 8-K, results release or filing from Nvidia, AMD or Broadcom quantifying the effect; or Nvidia's Q4 FY27 results with no such effect",
+    "deadline": "2027-03-05",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
   }
 ]

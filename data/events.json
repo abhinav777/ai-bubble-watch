@@ -3191,5 +3191,77 @@
     "basis": "opened",
     "h": "BofA December survey still unconfirmed at source",
     "dir": "neutral"
+  },
+  {
+    "date": "2026-12-22",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "B3",
+      "G3"
+    ],
+    "t": "S&P Global Ratings cut Nvidia's long-term credit rating one notch to AA- from AA with a negative outlook, saying potential export-control violations and ongoing investigations pose downside credit risks and citing deficiencies in executive oversight (CNBC, Dec 22). No B3 or G3 color change: the rating stays investment grade and no impairment is involved.",
+    "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+    "tag": null,
+    "basis": "opened",
+    "h": "S&P cuts Nvidia to AA-, outlook negative",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-22",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "B3",
+      "B4"
+    ],
+    "t": "The Senate (Dec 20) and the House (Dec 21, unanimously) passed a package of AI-chip export-control bills headed to the President; chip stocks fell on Dec 22, SMH about -4%, and Vital Knowledge said it could shrink the addressable market for US suppliers (CNBC; Yahoo Finance live blog).",
+    "url": "https://www.cnbc.com/2026/12/21/stock-market-today-live-updates.html",
+    "tag": null,
+    "basis": "opened",
+    "h": "Congress passes AI-chip export-control package",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-22",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "A4"
+    ],
+    "t": "Over the 20 sessions to Dec 22 Nvidia fell 18.25% while the equal-weight S&P 500 rose 0.80%, a 19-point lag, with Microsoft and TSMC lagging 5-8 points: A4 returns to yellow.",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/RSP?range=1y&interval=1d",
+    "tag": null,
+    "basis": "opened",
+    "h": "Nvidia trails equal-weight S&P by 19 points",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-22",
+    "type": "hard",
+    "tier": "T3",
+    "signals": [
+      "C2"
+    ],
+    "t": "whalequant.io's HY-tech-minus-10y spread printed 3.39% as of Dec 21 (tech HY 8.41% minus 10-year 5.02%), a second close below 3.5% after 3.47% on Dec 18: C2 turns green.",
+    "url": "https://whalequant.io/en/tech-bubble-spread",
+    "tag": null,
+    "basis": "opened",
+    "h": "Tech high-yield spread holds below 3.5%",
+    "dir": "against"
+  },
+  {
+    "date": "2026-12-22",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "E3"
+    ],
+    "t": "Against the Dec 15 row only aibubblemonitor.com's score rose more than 3 points (42 to 53.1); aibubble.watch rose 1 to 85 and Polymarket's resolved 2027 market moved 0.15 points: one of three trackers deteriorating, so E3 turns green.",
+    "url": "https://aibubblemonitor.com/api/index/current",
+    "tag": null,
+    "basis": "opened",
+    "h": "Public bubble trackers mostly steady",
+    "dir": "against"
   }
 ]

@@ -416,6 +416,10 @@
     {
       "when": "~Jan 2027",
       "what": "Close of Anthropic's reported $17bn Nvidia-chip financing and Nvidia's backstop share (G1/G2, concern c80)."
+    },
+    {
+      "when": "~Early Jan 2027",
+      "what": "Presidential signature on the AI-chip export-control package and any guidance effect at Nvidia, AMD or Broadcom (B3/B4, concern c81)."
     }
   ],
   "changelog": [
