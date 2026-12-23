@@ -3277,5 +3277,34 @@
     "basis": "opened",
     "h": "Taiwan's TAIEX extends chip-bill selloff, falls 3.6%",
     "dir": "toward"
+  },
+  {
+    "date": "2026-12-23",
+    "type": "opinion",
+    "tier": "T2",
+    "signals": [
+      "B3",
+      "B4"
+    ],
+    "t": "CNBC (Dec 23) reports President Trump told the Wall Street Journal the AI-chip export-control package Congress passed would 'likely cause a large-scale trade war, and worse'; it still awaits his signature. Bears on concern c81; a remark relayed from an outlet not opened.",
+    "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
+    "tag": null,
+    "basis": "snippet",
+    "h": "Trump warns chip export bill could spark trade war",
+    "dir": "neutral"
+  },
+  {
+    "date": "2026-12-23",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "B3"
+    ],
+    "t": "CNBC (Dec 23) relays a New York Times report that SpaceX is on track to buy $250 billion of Nvidia chips, about a third of Nvidia's projected $700 billion in sales. Lead only: the Times report was not opened and no figure is confirmed.",
+    "url": "https://www.cnbc.com/2026/12/22/stock-market-today-live-updates.html",
+    "tag": null,
+    "basis": "snippet",
+    "h": "Report: SpaceX on track to buy $250bn of Nvidia chips",
+    "dir": "against"
   }
 ]
