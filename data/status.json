@@ -6,9 +6,9 @@
     "as_of": "close"
   },
   "overnight": {
-    "last_run_utc": "2026-12-22T13:05:31Z",
-    "date": "2026-12-22",
-    "result": "quiet",
-    "note": "Nothing crossed a threshold. ES -0.4%, NQ -1.4%; Nikkei -0.7%, SK Hynix -5.2%, SoftBank -2.0%. No filings overnight."
+    "last_run_utc": "2026-12-23T13:12:00Z",
+    "date": "2026-12-23",
+    "result": "alert",
+    "note": "TAIEX fell 3.6% to 37,271 (Dec23 close), extending Tue's chip-bill selloff; TSMC -3.7%. US futures flat (ES +0.2%), Nikkei -1.4%, Kospi +1.1%."
   }
 }

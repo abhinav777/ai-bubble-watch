@@ -3263,5 +3263,19 @@
     "basis": "opened",
     "h": "Public bubble trackers mostly steady",
     "dir": "against"
+  },
+  {
+    "date": "2026-12-23",
+    "type": "overnight",
+    "tier": "T1",
+    "signals": [
+      "B4"
+    ],
+    "t": "Taiwan's TAIEX fell 3.62% to 37,271.13 at its Dec 23 close, extending Tuesday's 2.16% drop, as chip stocks kept falling with the AI-chip export-control bill still awaiting President Trump's signature; TSMC fell a further 3.73% to NT$2,065. Bears on open concern c81 and the B4 supply-chain signal.",
+    "url": "https://query1.finance.yahoo.com/v8/finance/chart/%5ETWII?range=5d&interval=1d",
+    "tag": null,
+    "basis": "opened",
+    "h": "Taiwan's TAIEX extends chip-bill selloff, falls 3.6%",
+    "dir": "toward"
   }
 ]
