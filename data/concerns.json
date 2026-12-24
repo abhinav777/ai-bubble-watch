@@ -1202,5 +1202,19 @@
     "resolved": null,
     "outcome": null,
     "url": null
+  },
+  {
+    "id": "c82",
+    "opened": "2026-12-24",
+    "concern": "TeraWulf's $5.25bn 10.250% Raylan Finance notes due 2031, issued at 97.5 and closing Dec 28 with Anthropic subsidising the coupon, trade below 95 in their first week of secondary trading, which would turn C4 red",
+    "signals": [
+      "C4"
+    ],
+    "resolve_if": "An opened T1-T3 report of where the notes trade in the week after the Dec 28 close (below 95 materialized; 95-98 partly; at or above 97.5 did_not), or Jan 15 passing with no dated print",
+    "deadline": "2027-01-15",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
   }
 ]

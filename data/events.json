@@ -3306,5 +3306,19 @@
     "basis": "snippet",
     "h": "Report: SpaceX on track to buy $250bn of Nvidia chips",
     "dir": "against"
+  },
+  {
+    "date": "2026-12-24",
+    "type": "hard",
+    "tier": "T4",
+    "signals": [
+      "C4"
+    ],
+    "t": "Lead only: relays of TeraWulf's Dec 16 release say its subsidiary Raylan Finance priced $5.25bn of 10.250% senior secured notes due 2031 at 97.5, closing Dec 28, with Anthropic, the campus tenant, covering the interest above about 8.56%. The release itself (finviz) was refused; no first-week secondary price exists yet.",
+    "url": "https://stockanalysis.com/news/anthropic-terawulf-bond-interest-subsidy/",
+    "tag": null,
+    "basis": "snippet",
+    "h": "TeraWulf prices $5.25bn notes; Anthropic covers interest",
+    "dir": "neutral"
   }
 ]
