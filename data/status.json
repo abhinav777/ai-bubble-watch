@@ -7,9 +7,9 @@
     "note": "market holiday, no scoring"
   },
   "overnight": {
-    "last_run_utc": "2026-12-25T13:05:36Z",
-    "date": "2026-12-25",
+    "last_run_utc": "2026-12-28T13:08:12Z",
+    "date": "2026-12-28",
     "result": "quiet",
-    "note": "US market holiday, no watch"
+    "note": "Nothing crossed a threshold: ES/NQ futures -0.6%/-1.0%; Nikkei -0.5%, KOSPI -2.0%, SoftBank -2.3%, SK Hynix -3.7%"
   }
 }
