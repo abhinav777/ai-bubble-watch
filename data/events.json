@@ -3320,5 +3320,36 @@
     "basis": "snippet",
     "h": "TeraWulf prices $5.25bn notes; Anthropic covers interest",
     "dir": "neutral"
+  },
+  {
+    "date": "2026-12-24",
+    "type": "hard",
+    "tier": "T4",
+    "signals": [
+      "B3",
+      "B4"
+    ],
+    "t": "Lead only: relays of NBC (Dec 24) say President Trump will sign the Export Controls Modernization Act (S. 6088) despite saying it 'can cause lots of problems'; one report says it becomes law Jan 2 even unsigned. No signing found by Dec 28. Bears on concern c81.",
+    "url": "https://cryptobriefing.com/trump-sign-ai-chip-export-bill-china/",
+    "tag": null,
+    "basis": "snippet",
+    "h": "Trump says he will sign AI-chip export bill",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-28",
+    "type": "hard",
+    "tier": "T4",
+    "signals": [
+      "D1",
+      "G2",
+      "G4"
+    ],
+    "t": "Lead only: an Investing.com story syndicated on Yahoo Finance (Dec 27-28) relays a Financial Times report that OpenAI's Q4 2026 results missed internal targets, revenue growth slowed after a ~$50bn annualized run-rate in the summer, and it burned $13.5bn of cash in the quarter while planning ~$600bn of compute through 2030. The FT was not opened; no color change (D1 already red).",
+    "url": "https://finance.yahoo.com/technology/ai/articles/openai-revenue-growth-slows-q4-054830540.html",
+    "tag": null,
+    "basis": "snippet",
+    "h": "FT: OpenAI missed Q4 targets, burned $13.5bn",
+    "dir": "toward"
   }
 ]

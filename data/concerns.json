@@ -1216,5 +1216,21 @@
     "resolved": null,
     "outcome": null,
     "url": null
+  },
+  {
+    "id": "c83",
+    "opened": "2026-12-28",
+    "concern": "CoreWeave, Nebius, Oracle or Microsoft confirms a deferral, downsizing or renegotiation of OpenAI compute commitments within 30 days of the FT's Dec 28 report that OpenAI missed its Q4 targets, which would turn G2 red",
+    "signals": [
+      "G2",
+      "D1",
+      "C5"
+    ],
+    "resolve_if": "A company-confirmed deferral, downsizing or renegotiation in a filing, release or opened T1-T3 report; or Jan 27 passing with none",
+    "deadline": "2027-01-27",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
   }
 ]
