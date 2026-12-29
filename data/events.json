@@ -3351,5 +3351,48 @@
     "basis": "snippet",
     "h": "FT: OpenAI missed Q4 targets, burned $13.5bn",
     "dir": "toward"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "B1"
+    ],
+    "t": "Alphabet filed an 8-K under item 1.05 (Dec 29): on Dec 24-25 an attacker used an employee credential to copy code of two Gemini 4 models from a standalone cloud testing environment; Google reports no customer or training data accessed and normal operations. No capex or AI-demand content.",
+    "url": "https://www.sec.gov/Archives/edgar/data/1652044/000165204426000091/goog-20261224.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "Alphabet discloses Gemini model-code intrusion",
+    "dir": "neutral"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "hard",
+    "tier": "T4",
+    "signals": [
+      "B3",
+      "B4"
+    ],
+    "t": "Lead only: AP, relayed by stockanalysis.com and CTV (Dec 27), reports the President said he will not sign the AI-chip export-control package but will not veto it, so it becomes law on Jan 1; Yahoo Finance's Dec 29 live blog says the bill is 'set to become law' and weighed on chip stocks. Bears on concern c81.",
+    "url": "https://stockanalysis.com/news/trump-lets-chip-export-bill-become-law/",
+    "tag": null,
+    "basis": "snippet",
+    "h": "Chip export bill to become law unsigned on Jan 1",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-29",
+    "type": "framework",
+    "tier": "T1",
+    "signals": [
+      "C4"
+    ],
+    "t": "Calendar item 'Dec 28' passed: no closing release for TeraWulf's $5.25bn Raylan Finance notes and no first-week secondary price was found by Dec 29; concern c82 stays open to Jan 15.",
+    "url": "briefs/2026-12-29.md",
+    "tag": null,
+    "basis": "opened",
+    "h": "TeraWulf notes closing not yet confirmed",
+    "dir": "neutral"
   }
 ]
