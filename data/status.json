@@ -6,9 +6,9 @@
     "as_of": "close"
   },
   "overnight": {
-    "last_run_utc": "2026-12-29T13:12:00Z",
-    "date": "2026-12-29",
+    "last_run_utc": "2026-12-30T13:08:17Z",
+    "date": "2026-12-30",
     "result": "quiet",
-    "note": "Nothing crossed a threshold: ES/NQ futures -0.05%/-0.20%; Nikkei +1.35%, KOSPI +1.93%, SK Hynix +2.03%"
+    "note": "Nothing crossed a threshold: ES/NQ futures +0.21%/+0.59%; Nikkei +0.50%, KOSPI -1.16%, SK Hynix -2.85%"
   }
 }
