@@ -1232,5 +1232,19 @@
     "resolved": null,
     "outcome": null,
     "url": null
+  },
+  {
+    "id": "c84",
+    "opened": "2026-12-30",
+    "concern": "The 2-year Treasury yield closes at or above 4.875% on two consecutive trading days, more than 75bp over the Fed midpoint of 4.125%, after the Dec 30 minutes showed almost all officials expecting further hikes, which would turn F5 red and lift the amplifier toward HIGH",
+    "signals": [
+      "F5"
+    ],
+    "resolve_if": "Two consecutive Treasury CSV 2-year closes at or above 4.875% (materialized), or Jan 29, 2027 passing without them",
+    "deadline": "2027-01-29",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
   }
 ]

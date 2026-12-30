@@ -3394,5 +3394,47 @@
     "basis": "opened",
     "h": "TeraWulf notes closing not yet confirmed",
     "dir": "neutral"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "F5"
+    ],
+    "t": "Minutes of the Dec 8-9 FOMC meeting (released Dec 30) say almost all participants judged further increases in the target range likely appropriate, and that some saw merit in a 50bp increase at that meeting; the staff noted the data-center buildout boosting business investment and imports. F5 stays yellow at +70.5bp.",
+    "url": "https://www.federalreserve.gov/monetarypolicy/fomcminutes20261209.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "Fed minutes: almost all officials see more hikes",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "C4"
+    ],
+    "t": "TeraWulf's 8-K (filed Dec 28, read Dec 30) confirms Raylan Finance sold $5.25bn of 10.250% senior secured notes due 2031 at 97.500% of principal, closing Dec 28, to fund the Justified Data Campus in Hawesville, Kentucky under 20-year leases; the equity portion was funded at closing. No first-week secondary price yet (concern c82).",
+    "url": "https://www.sec.gov/Archives/edgar/data/1083301/000162828026081321/wulf-20261228.htm",
+    "tag": null,
+    "basis": "opened",
+    "h": "TeraWulf closes $5.25bn notes for Kentucky campus",
+    "dir": "against"
+  },
+  {
+    "date": "2026-12-30",
+    "type": "hard",
+    "tier": "T4",
+    "signals": [
+      "G3"
+    ],
+    "t": "Lead only: Yahoo Finance's Dec 30 live blog relays The Information that Broadcom, not Nvidia, is the lender behind Oracle's up-to-$15.7bn financing for the Jalapeno chips Broadcom co-designed with OpenAI, matching the unnamed loan in both companies' filings. The Information was not opened; G3 already red.",
+    "url": "https://finance.yahoo.com/markets/live/stock-market-today-wednesday-december-30-dow-sp-500-nasdaq-123530806.html",
+    "tag": null,
+    "basis": "snippet",
+    "h": "Report: Broadcom is lender on Oracle's $15.7bn chip loan",
+    "dir": "toward"
   }
 ]
