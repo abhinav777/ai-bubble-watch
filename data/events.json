@@ -3436,5 +3436,35 @@
     "basis": "snippet",
     "h": "Report: Broadcom is lender on Oracle's $15.7bn chip loan",
     "dir": "toward"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "hard",
+    "tier": "T2",
+    "signals": [
+      "F1",
+      "F5",
+      "F4"
+    ],
+    "t": "CNBC (Dec 31): the 10-year Treasury yield rose more than 14bp to 5.20% and the 2-year more than 14bp to 4.983% as Brent jumped about 7% to $90.33 on a New York Times report that the White House was considering fresh strikes on Iran. Treasury's CSV closes: 2-year 4.98%, 85.5bp over the Fed midpoint, a first close beyond F5's 75bp line (concern c84).",
+    "url": "https://www.cnbc.com/2026/12/31/treasury-yields-iran-war.html",
+    "tag": null,
+    "basis": "opened",
+    "h": "Yields jump on report of possible Iran strikes",
+    "dir": "toward"
+  },
+  {
+    "date": "2026-12-31",
+    "type": "hard",
+    "tier": "T1",
+    "signals": [
+      "D4"
+    ],
+    "t": "FRED's Ramp AI Index (RAMPAIALL) shows overall US business AI adoption at 57.76% in November 2026, up from 56.74% in October and 55.76% in September, a third straight monthly rise.",
+    "url": "https://fred.stlouisfed.org/data/RAMPAIALL",
+    "tag": null,
+    "basis": "opened",
+    "h": "Ramp: business AI adoption rises to 57.8% in November",
+    "dir": "against"
   }
 ]

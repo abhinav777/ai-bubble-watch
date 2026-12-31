@@ -1246,5 +1246,33 @@
     "resolved": null,
     "outcome": null,
     "url": null
+  },
+  {
+    "id": "c85",
+    "opened": "2026-12-31",
+    "concern": "The 10-year Treasury yield closes above 5.25% on two consecutive trading days, turning F1 red and, with F3's red, lifting the macro amplifier to HIGH",
+    "signals": [
+      "F1"
+    ],
+    "resolve_if": "Two consecutive Treasury CSV 10-year closes above 5.25% (materialized), or Jan 29, 2027 passing without them",
+    "deadline": "2027-01-29",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
+  },
+  {
+    "id": "c86",
+    "opened": "2026-12-31",
+    "concern": "The MOVE index closes above 100 on two consecutive trading days by Jan 15, after its first such close (100.29) on Dec 31, turning F2 yellow",
+    "signals": [
+      "F2"
+    ],
+    "resolve_if": "Two consecutive ^MOVE closes above 100 by Jan 15, 2027 (materialized), or Jan 15 passing without them (did_not)",
+    "deadline": "2027-01-15",
+    "status": "open",
+    "resolved": null,
+    "outcome": null,
+    "url": null
   }
 ]
