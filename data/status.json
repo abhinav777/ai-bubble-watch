@@ -6,9 +6,9 @@
     "as_of": "close"
   },
   "overnight": {
-    "last_run_utc": "2026-12-31T13:11:00Z",
-    "date": "2026-12-31",
+    "last_run_utc": "2027-01-01T13:05:31Z",
+    "date": "2027-01-01",
     "result": "quiet",
-    "note": "Nothing crossed a threshold: ES/NQ futures -0.46%/-0.56%; KOSPI -1.16%, TWII -0.62%, SK Hynix -2.85%, no premarket yet"
+    "note": "US market holiday, no watch"
   }
 }
