@@ -1,9 +1,10 @@
 {
   "daily": {
-    "last_run_utc": "2026-12-31T23:07:16Z",
+    "last_run_utc": "2027-01-01T23:03:07Z",
     "row_date": "2026-12-31",
     "scored_through": "2026-12-31",
-    "as_of": "close"
+    "as_of": "close",
+    "note": "market holiday, no scoring"
   },
   "overnight": {
     "last_run_utc": "2027-01-01T13:05:31Z",
